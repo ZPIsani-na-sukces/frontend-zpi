@@ -1,1 +1,166 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: 'Atkinson Hyperlegible', sans-serif;
+
+  --color-primary: #0067B8;
+  --color-primary-variant: #004E8C;
+  --color-secondary: #C9950A;
+  --color-secondary-variant: #997107;
+  --color-background: #F4F6F6;
+  --color-surface: #FFFFFF;
+  --color-success: #2E7D32;
+  --color-warning: #FFCC00;
+  --color-warning-variant: #7A5B00;
+  --color-error: #C62828;
+  --color-error-hover: #A31F1F;
+  --color-error-active: #801717;
+
+  --color-on-primary: #FFFFFF;
+  --color-on-secondary: #FFFFFF;
+  --color-on-background: #1C2833;
+  --color-on-surface: #1C2833;
+  --color-on-success: #FFFFFF;
+  --color-on-warning: #1C2833;
+  --color-on-error: #FFFFFF;
+
+  --color-input-border: #D1D5DB;
+  --color-input-border-subtle: #CBD5E1;
+  --color-input-border-filled: #64748B;
+  --color-input-border-disabled: #E2E8F0;
+  --color-input-placeholder: #718096;
+  --color-input-helper: #596573;
+  --color-input-error-bg: #FFF5F5;
+  --color-input-success-bg: #F6FFF8;
+  --color-input-readonly-bg: #F8FAFC;
+  --color-input-text-disabled: #94A3B8;
+  --color-button-disabled-bg: #E0E0E0;
+  --color-button-disabled-text: #9E9E9E;
+  --color-button-pressed-bg: #EAECEE;
+
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 22px;
+  --space-xl: 30px;
+  --space-xxl: 42px;
+  --space-xxxl: 64px;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  --shadow-xs: 0px 1px 2px 0px rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0px 2px 4px -1px rgba(0, 0, 0, 0.06), 0px 4px 6px -1px rgba(0, 0, 0, 0.10);
+  --shadow-md: 0px 4px 8px -2px rgba(0, 0, 0, 0.05), 0px 10px 15px -3px rgba(0, 0, 0, 0.10);
+  --shadow-lg: 0px 8px 10px -6px rgba(0, 0, 0, 0.05), 0px 20px 25px -5px rgba(0, 0, 0, 0.10);
+  --shadow-xl: 0px 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+@layer utilities {
+  .text-display-large {
+    font-size: 57px;
+    line-height: 64px;
+    font-weight: 700;
+    letter-spacing: -0.25px;
+  }
+  .text-display-medium {
+    font-size: 45px;
+    line-height: 52px;
+    font-weight: 700;
+    letter-spacing: 0px;
+  }
+  .text-display-small {
+    font-size: 36px;
+    line-height: 44px;
+    font-weight: 700;
+    letter-spacing: 0px;
+  }
+  .text-headline-large {
+    font-size: 32px;
+    line-height: 40px;
+    font-weight: 700;
+    letter-spacing: 0px;
+  }
+  .text-headline-medium {
+    font-size: 28px;
+    line-height: 36px;
+    font-weight: 700;
+    letter-spacing: 0px;
+  }
+  .text-headline-small {
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 700;
+    letter-spacing: 0px;
+  }
+  .text-title-large {
+    font-size: 22px;
+    line-height: 28px;
+    font-weight: 700;
+    letter-spacing: 0px;
+  }
+  .text-title-medium {
+    font-size: 18px;
+    line-height: 24px;
+    font-weight: 700;
+    letter-spacing: 0.15px;
+  }
+  .text-title-small {
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 700;
+    letter-spacing: 0.1px;
+  }
+  .text-body-large {
+    font-size: 18px;
+    line-height: 28px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+  }
+  .text-body-medium {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 400;
+    letter-spacing: 0.25px;
+  }
+  .text-body-small {
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+    letter-spacing: 0.4px;
+  }
+  .text-label-large {
+    font-size: 16px;
+    line-height: 20px;
+    font-weight: 700;
+    letter-spacing: 0.1px;
+  }
+  .text-label-medium {
+    font-size: 14px;
+    line-height: 18px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .text-label-small {
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .text-caption {
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 400;
+    letter-spacing: 0.4px;
+  }
+  .text-overline {
+    font-size: 11px;
+    line-height: 16px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+  }
+}
