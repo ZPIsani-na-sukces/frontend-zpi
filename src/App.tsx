@@ -1,10 +1,19 @@
+import { useState } from 'react'
+import { AppLayout, navItems } from './components/layout'
+
 function App() {
+  const [activePageId, setActivePageId] = useState<string>(navItems[0]?.id ?? '')
+
+  const CurrentPage = navItems.find((item) => item.id === activePageId)?.component
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-900 text-white">
-      <h1 className="text-5xl font-extrabold ">
-        Welcome to the ZPI
-      </h1>
-    </div>
+    <AppLayout
+      sidebarItems={navItems}
+      activeItemId={activePageId}
+      onSelectItem={setActivePageId}
+    >
+      {CurrentPage && <CurrentPage />}
+    </AppLayout>
   )
 }
 
