@@ -1,0 +1,48 @@
+import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { useSeniors } from '../hooks/queries/useCare';
+import type { SeniorSummaryDto, UUID } from '../types/care.types';
+
+interface ActiveSeniorContextValue {
+  activeSeniorId: UUID | null;
+  setActiveSeniorId: (id: UUID) => void;
+  activeSenior: SeniorSummaryDto | null;
+  isLoadingSeniors: boolean;
+}
+
+const ActiveSeniorContext = createContext<ActiveSeniorContextValue | undefined>(undefined);
+
+export const ActiveSeniorProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+  const [activeSeniorId, setActiveSeniorId] = useState<UUID | null>(null);
+  
+  const { data, isLoading } = useSeniors();
+  const seniors = data?.items || [];
+
+  useEffect(() => {
+    if (!activeSeniorId && seniors.length > 0) {
+      setActiveSeniorId(seniors[0].senior.userId);
+    }
+  }, [activeSeniorId, seniors]);
+
+  const activeSenior = seniors.find((s) => s.senior.userId === activeSeniorId) || null;
+
+  const value: ActiveSeniorContextValue = {
+    activeSeniorId,
+    setActiveSeniorId,
+    activeSenior,
+    isLoadingSeniors: isLoading,
+  };
+
+  return (
+    <ActiveSeniorContext.Provider value={value}>
+      {children}
+    </ActiveSeniorContext.Provider>
+  );
+};
+
+export const useActiveSenior = (): ActiveSeniorContextValue => {
+  const context = useContext(ActiveSeniorContext);
+  if (context === undefined) {
+    throw new Error('useActiveSenior must be used within an ActiveSeniorProvider');
+  }
+  return context;
+};

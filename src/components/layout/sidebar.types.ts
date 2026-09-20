@@ -6,4 +6,5 @@ export interface SidebarNavItem {
   label: string
   icon: LucideIcon
   component?: ComponentType
+  requiresSeniorSelection?: boolean
 }

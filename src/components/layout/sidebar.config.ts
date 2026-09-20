@@ -8,5 +8,6 @@ export const navItems: SidebarNavItem[] = [
     label: 'Podopieczni',
     icon: Users,
     component: CareInvitationsPage,
+    requiresSeniorSelection: false
   }
 ];
