@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { Sidebar } from './Sidebar'
+import { Topbar } from './Topbar'
 import { type SidebarNavItem } from './sidebar.types'
 
 export interface AppLayoutProps {
@@ -8,6 +9,7 @@ export interface AppLayoutProps {
   activeItemId: string
   onSelectItem: (id: string) => void
   sidebarTitle?: string
+  showSeniorSelector?: boolean
 }
 
 export const AppLayout: React.FC<AppLayoutProps> = ({
@@ -16,6 +18,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
   activeItemId,
   onSelectItem,
   sidebarTitle,
+  showSeniorSelector = false,
 }) => {
   const [isCollapsed, setIsCollapsed] = useState(false)
 
@@ -29,9 +32,12 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
         onToggleCollapse={() => setIsCollapsed((prev) => !prev)}
         title={sidebarTitle}
       />
-      <main className="flex-1 overflow-y-auto p-6 md:p-10">
-        {children}
-      </main>
+      <div className="flex flex-1 flex-col overflow-hidden">
+        <Topbar showSeniorSelector={showSeniorSelector} />
+        <main className="flex-1 overflow-y-auto p-6 md:p-10">
+          {children}
+        </main>
+      </div>
     </div>
   )
 }
