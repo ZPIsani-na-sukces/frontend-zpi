@@ -7,10 +7,6 @@ export const contactsApi = {
     return apiClient.get<PageDto<ContactDto>>(`/seniors/${seniorId}/contacts`, { search, isActive, sort });
   },
 
-  getContact: (seniorId: string, contactId: string): Promise<ContactDto> => {
-    return apiClient.get<ContactDto>(`/seniors/${seniorId}/contacts/${contactId}`);
-  },
-
   createContact: (seniorId: string, data: SaveContactRequest): Promise<ContactDto> => {
     return apiClient.post<ContactDto, SaveContactRequest>(`/seniors/${seniorId}/contacts`, data);
   },

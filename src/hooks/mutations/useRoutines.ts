@@ -21,9 +21,8 @@ export const useUpdateRoutineTask = (seniorId: string) => {
   return useMutation({
     mutationFn: ({ taskId, data }: { taskId: string; data: SaveRoutineTaskRequest }) => 
       routinesService.updateRoutineTask(seniorId, taskId, data),
-    onSuccess: (_, variables) => {
+    onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: routinesKeys.lists() });
-      queryClient.invalidateQueries({ queryKey: routinesKeys.detail(seniorId, variables.taskId) });
       queryClient.invalidateQueries({ queryKey: routinesKeys.occurrencesLists() });
     },
   });
@@ -34,9 +33,8 @@ export const useDeleteRoutineTask = (seniorId: string) => {
 
   return useMutation({
     mutationFn: (taskId: string) => routinesService.deleteRoutineTask(seniorId, taskId),
-    onSuccess: (_, taskId) => {
+    onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: routinesKeys.lists() });
-      queryClient.invalidateQueries({ queryKey: routinesKeys.detail(seniorId, taskId) });
       queryClient.invalidateQueries({ queryKey: routinesKeys.occurrencesLists() });
     },
   });

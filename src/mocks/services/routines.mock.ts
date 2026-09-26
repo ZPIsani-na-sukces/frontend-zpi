@@ -24,13 +24,6 @@ export const routinesMockService = {
     };
   },
 
-  getRoutineTask: async (seniorId: string, taskId: string): Promise<RoutineTaskDto> => {
-    await delay(300);
-    const task = mockRoutineTasks.find(t => t.seniorId === seniorId && t.taskId === taskId);
-    if (!task) throw new Error('Task not found');
-    return task;
-  },
-
   createRoutineTask: async (seniorId: string, data: SaveRoutineTaskRequest): Promise<RoutineTaskDto> => {
     await delay(500);
     const newTask: RoutineTaskDto = {

@@ -5,8 +5,6 @@ export const routinesKeys = {
   all: ['routines'] as const,
   lists: () => [...routinesKeys.all, 'list'] as const,
   list: (seniorId: string, type?: string, isActive?: boolean) => [...routinesKeys.lists(), seniorId, type, isActive] as const,
-  details: () => [...routinesKeys.all, 'detail'] as const,
-  detail: (seniorId: string, taskId: string) => [...routinesKeys.details(), seniorId, taskId] as const,
   occurrencesLists: () => [...routinesKeys.all, 'occurrencesList'] as const,
   occurrencesList: (seniorId: string, from: string, to: string, type?: string, taskId?: string) => [...routinesKeys.occurrencesLists(), seniorId, from, to, type, taskId] as const,
 };

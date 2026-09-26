@@ -8,10 +8,6 @@ export const routinesService = {
     return env.USE_MOCKS ? routinesMockService.getRoutineTasks(seniorId, type, isActive) : routinesApi.getRoutineTasks(seniorId, type, isActive);
   },
 
-  getRoutineTask: (seniorId: string, taskId: string): Promise<RoutineTaskDto> => {
-    return env.USE_MOCKS ? routinesMockService.getRoutineTask(seniorId, taskId) : routinesApi.getRoutineTask(seniorId, taskId);
-  },
-
   createRoutineTask: (seniorId: string, data: SaveRoutineTaskRequest): Promise<RoutineTaskDto> => {
     return env.USE_MOCKS ? routinesMockService.createRoutineTask(seniorId, data) : routinesApi.createRoutineTask(seniorId, data);
   },

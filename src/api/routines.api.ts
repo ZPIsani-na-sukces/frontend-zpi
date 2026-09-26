@@ -6,10 +6,6 @@ export const routinesApi = {
     return apiClient.get<PageDto<RoutineTaskDto>>(`/seniors/${seniorId}/routine-tasks`, { type, isActive });
   },
 
-  getRoutineTask: (seniorId: string, taskId: string): Promise<RoutineTaskDto> => {
-    return apiClient.get<RoutineTaskDto>(`/seniors/${seniorId}/routine-tasks/${taskId}`);
-  },
-
   createRoutineTask: (seniorId: string, data: SaveRoutineTaskRequest): Promise<RoutineTaskDto> => {
     return apiClient.post<RoutineTaskDto, SaveRoutineTaskRequest>(`/seniors/${seniorId}/routine-tasks`, data);
   },

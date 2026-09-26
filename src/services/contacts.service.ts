@@ -9,10 +9,6 @@ export const contactsService = {
     return env.USE_MOCKS ? contactsMockService.getContacts(seniorId, search, isActive, sort) : contactsApi.getContacts(seniorId, search, isActive, sort);
   },
 
-  getContact: (seniorId: string, contactId: string): Promise<ContactDto> => {
-    return env.USE_MOCKS ? contactsMockService.getContact(seniorId, contactId) : contactsApi.getContact(seniorId, contactId);
-  },
-
   createContact: (seniorId: string, data: SaveContactRequest): Promise<ContactDto> => {
     return env.USE_MOCKS ? contactsMockService.createContact(seniorId, data) : contactsApi.createContact(seniorId, data);
   },

@@ -28,13 +28,6 @@ export const contactsMockService = {
     };
   },
 
-  getContact: async (seniorId: string, contactId: string): Promise<ContactDto> => {
-    await delay(300);
-    const contact = mockContacts.find(c => c.seniorId === seniorId && c.contactId === contactId);
-    if (!contact) throw new Error('Contact not found');
-    return contact;
-  },
-
   createContact: async (seniorId: string, data: SaveContactRequest): Promise<ContactDto> => {
     await delay(500);
     const newContact: ContactDto = {
