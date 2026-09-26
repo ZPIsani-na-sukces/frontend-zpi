@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Modal } from '../../../components/ui/Modal';
 import { Button } from '../../../components/ui/Button';
 import { Input } from '../../../components/ui/Input';
-import { useCreateCareInvitation } from '../../../hooks/queries/useCare';
+import { useCreateCareInvitation } from '../../../hooks/mutations/useCare';
 
 interface InviteModalProps {
   isOpen: boolean;

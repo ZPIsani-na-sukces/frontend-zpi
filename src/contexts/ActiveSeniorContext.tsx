@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
 import { useSeniors } from '../hooks/queries/useCare';
 import type { SeniorSummaryDto, UUID } from '../types/care.types';
 
