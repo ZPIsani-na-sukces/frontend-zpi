@@ -1,5 +1,5 @@
-import { Users, Contact } from 'lucide-react';
-import { CareInvitationsPage, ContactsPage } from '../../pages';
+import { Users, Contact, ListTodo } from 'lucide-react';
+import { CareInvitationsPage, ContactsPage, RoutinesPage } from '../../pages';
 import { type SidebarNavItem } from './sidebar.types';
 
 export const navItems: SidebarNavItem[] = [
@@ -9,6 +9,13 @@ export const navItems: SidebarNavItem[] = [
     icon: Users,
     component: CareInvitationsPage,
     requiresSeniorSelection: false
+  },
+  {
+    id: 'routines',
+    label: 'Zadania',
+    icon: ListTodo,
+    component: RoutinesPage,
+    requiresSeniorSelection: true
   },
   {
     id: 'contacts',
