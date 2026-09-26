@@ -1,0 +1,80 @@
+import { useState } from 'react';
+import { useActiveSenior } from '../../contexts/ActiveSeniorContext';
+import { useRoutineTasks } from '../../hooks/queries/useRoutines';
+import { useCreateRoutineTask, useUpdateRoutineTask, useDeleteRoutineTask } from '../../hooks/mutations/useRoutines';
+import { RoutineModal } from './components/RoutineModal';
+import { TaskOccurrencesLive } from './components/TaskOccurrencesLive';
+import { RoutineTasksList } from './components/RoutineTasksList';
+import { Button } from '../../components/ui/Button';
+import type { RoutineTaskDto, SaveRoutineTaskRequest, RoutineType } from '../../types/routines.types';
+
+export function RoutinesContainer() {
+  const { activeSenior } = useActiveSenior();
+  const seniorId = activeSenior?.senior.userId;
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [editingTask, setEditingTask] = useState<RoutineTaskDto | null>(null);
+  const [activeTab, setActiveTab] = useState<RoutineType | 'all'>('all');
+
+  const { data: tasksData, isLoading: tasksLoading } = useRoutineTasks(seniorId, activeTab === 'all' ? undefined : activeTab, true);
+  
+  const createTask = useCreateRoutineTask(seniorId!);
+  const updateTask = useUpdateRoutineTask(seniorId!);
+  const deleteTask = useDeleteRoutineTask(seniorId!);
+
+  if (!seniorId) {
+    return <div className="text-gray-500">Wybierz seniora, aby zarządzać zadaniami.</div>;
+  }
+
+  const handleSaveTask = async (data: SaveRoutineTaskRequest) => {
+    if (editingTask) {
+      await updateTask.mutateAsync({ taskId: editingTask.taskId, data });
+    } else {
+      await createTask.mutateAsync(data);
+    }
+  };
+
+  const handleDelete = async (taskId: string) => {
+    if (window.confirm('Czy na pewno chcesz usunąć to zadanie?')) {
+      await deleteTask.mutateAsync(taskId);
+    }
+  };
+
+  const openModalForNew = () => {
+    setEditingTask(null);
+    setIsModalOpen(true);
+  };
+
+  const openModalForEdit = (task: RoutineTaskDto) => {
+    setEditingTask(task);
+    setIsModalOpen(true);
+  };
+
+  return (
+    <div className="space-y-8">
+      <div className="flex justify-between items-center">
+        <h1 className="text-2xl font-semibold">Zarządzanie zadaniami</h1>
+        <Button onClick={openModalForNew}>Dodaj zadanie</Button>
+      </div>
+
+      <TaskOccurrencesLive 
+        seniorId={seniorId}
+      />
+
+      <RoutineTasksList
+        isLoading={tasksLoading}
+        data={tasksData}
+        activeTab={activeTab}
+        onTabChange={setActiveTab}
+        onEdit={openModalForEdit}
+        onDelete={handleDelete}
+      />
+
+      <RoutineModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        onSave={handleSaveTask}
+        task={editingTask}
+      />
+    </div>
+  );
+}
