@@ -1,6 +1,6 @@
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { careService } from '../../services/care.service';
-import type { InvitationStatus, CreateCareInvitationRequest } from '../../types/care.types';
+import type { InvitationStatus } from '../../types/care.types';
 
 export const careKeys = {
   all: ['care'] as const,
@@ -23,13 +23,3 @@ export const useCareInvitations = (direction: 'received' | 'sent' = 'received', 
   });
 };
 
-export const useCreateCareInvitation = () => {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (data: CreateCareInvitationRequest) => careService.createCareInvitation(data),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: careKeys.invitations('sent') });
-    },
-  });
-};
