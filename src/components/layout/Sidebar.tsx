@@ -6,11 +6,8 @@ import { type SidebarNavItem } from './sidebar.types'
 
 export type { SidebarNavItem }
 
-
 export interface SidebarProps {
   items: SidebarNavItem[]
-  activeId: string
-  onSelect: (id: string) => void
   isCollapsed: boolean
   onToggleCollapse: () => void
   title?: string
@@ -19,8 +16,6 @@ export interface SidebarProps {
 
 export const Sidebar: React.FC<SidebarProps> = ({
   items,
-  activeId,
-  onSelect,
   isCollapsed,
   onToggleCollapse,
   title = 'ZPI Opiekun',
@@ -79,11 +74,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <SidebarItem
               key={item.id}
               id={item.id}
+              path={item.path}
               label={item.label}
               icon={item.icon}
-              isActive={item.id === activeId}
               isCollapsed={isCollapsed}
-              onClick={() => onSelect(item.id)}
             />
           ))}
         </nav>

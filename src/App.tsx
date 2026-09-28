@@ -1,25 +1,27 @@
-import { useState } from 'react'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { AppLayout, navItems } from './components/layout'
 import { ActiveSeniorProvider } from './contexts/ActiveSeniorContext'
 
 function App() {
-  const [activePageId, setActivePageId] = useState<string>(navItems[0]?.id ?? '')
-
-  const activeNavItem = navItems.find((item) => item.id === activePageId)
-  const CurrentPage = activeNavItem?.component
-  const showSeniorSelector = activeNavItem?.requiresSeniorSelection ?? false
-
   return (
-    <ActiveSeniorProvider>
-      <AppLayout
-        sidebarItems={navItems}
-        activeItemId={activePageId}
-        onSelectItem={setActivePageId}
-        showSeniorSelector={showSeniorSelector}
-      >
-        {CurrentPage && <CurrentPage />}
-      </AppLayout>
-    </ActiveSeniorProvider>
+    <BrowserRouter>
+      <ActiveSeniorProvider>
+        <Routes>
+          <Route element={<AppLayout sidebarItems={navItems} />}>
+            {navItems.map((item) => {
+              const Component = item.component
+              return Component ? (
+                <Route key={item.id} path={item.path} element={<Component />} />
+              ) : null
+            })}
+            {navItems[0] && (
+              <Route path="/" element={<Navigate to={navItems[0].path} replace />} />
+            )}
+            <Route path="*" element={<Navigate to={navItems[0]?.path ?? '/'} replace />} />
+          </Route>
+        </Routes>
+      </ActiveSeniorProvider>
+    </BrowserRouter>
   )
 }
 
