@@ -7,7 +7,7 @@ const memorySeniors = [...mockSeniors];
 const memoryInvitations = [...mockSentInvitations];
 
 export const careMockService = {
-  getSeniors: async (search?: string): Promise<PageDto<SeniorSummaryDto>> => {
+  getSeniors: async (search?: string, cursor?: string, limit: number = 5): Promise<PageDto<SeniorSummaryDto>> => {
     await delay(500);
     let items = memorySeniors;
     if (search) {
@@ -17,13 +17,16 @@ export const careMockService = {
         i.senior.lastName.toLowerCase().includes(s)
       );
     }
+        let startIndex = 0;
+    if (cursor) startIndex = parseInt(cursor, 10);
+    const pageItems = items.slice(startIndex, startIndex + limit);
     return {
-      items,
-      nextCursor: null
+      items: pageItems,
+      nextCursor: startIndex + limit < items.length ? (startIndex + limit).toString() : null
     };
   },
 
-  getCareInvitations: async (direction: 'received' | 'sent' = 'received', status?: InvitationStatus): Promise<PageDto<CareInvitationDto>> => {
+  getCareInvitations: async (direction: 'received' | 'sent' = 'received', status?: InvitationStatus, cursor?: string, limit: number = 5): Promise<PageDto<CareInvitationDto>> => {
     await delay(500);
     let items = memoryInvitations.filter(i => 
       direction === 'sent' 
@@ -33,9 +36,12 @@ export const careMockService = {
     if (status) {
       items = items.filter(i => i.status === status);
     }
+        let startIndex = 0;
+    if (cursor) startIndex = parseInt(cursor, 10);
+    const pageItems = items.slice(startIndex, startIndex + limit);
     return {
-      items,
-      nextCursor: null
+      items: pageItems,
+      nextCursor: startIndex + limit < items.length ? (startIndex + limit).toString() : null
     };
   },
 

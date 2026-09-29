@@ -6,7 +6,7 @@ import { mockCurrentUser } from '../data/care.mock';
 const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
 export const contactsMockService = {
-  getContacts: async (seniorId: string, search?: string, isActive: boolean = true, sort: 'displayName' | '-createdAt' = 'displayName'): Promise<PageDto<ContactDto>> => {
+  getContacts: async (seniorId: string, search?: string, isActive: boolean = true, sort: 'displayName' | '-createdAt' = 'displayName', cursor?: string, limit: number = 5): Promise<PageDto<ContactDto>> => {
     await delay(500);
     let filtered = mockContacts.filter(c => c.seniorId === seniorId && c.isActive === isActive);
     
@@ -22,9 +22,16 @@ export const contactsMockService = {
       return a.displayName.localeCompare(b.displayName);
     });
 
+    let startIndex = 0;
+    if (cursor) {
+      startIndex = parseInt(cursor, 10);
+    }
+    const pageItems = filtered.slice(startIndex, startIndex + limit);
+    const hasMore = startIndex + limit < filtered.length;
+
     return {
-      items: filtered,
-      nextCursor: null
+      items: pageItems,
+      nextCursor: hasMore ? (startIndex + limit).toString() : null
     };
   },
 

@@ -5,8 +5,8 @@ import type { ContactDto, SaveContactRequest } from '../types/contacts.types';
 import type { PageDto } from '../types/care.types';
 
 export const contactsService = {
-  getContacts: (seniorId: string, search?: string, isActive: boolean = true, sort: 'displayName' | '-createdAt' = 'displayName'): Promise<PageDto<ContactDto>> => {
-    return env.USE_MOCKS ? contactsMockService.getContacts(seniorId, search, isActive, sort) : contactsApi.getContacts(seniorId, search, isActive, sort);
+  getContacts: (seniorId: string, search?: string, isActive: boolean = true, sort: 'displayName' | '-createdAt' = 'displayName', cursor?: string, limit?: number): Promise<PageDto<ContactDto>> => {
+    return env.USE_MOCKS ? contactsMockService.getContacts(seniorId, search, isActive, sort, cursor, limit) : contactsApi.getContacts(seniorId, search, isActive, sort, cursor, limit);
   },
 
   createContact: (seniorId: string, data: SaveContactRequest): Promise<ContactDto> => {

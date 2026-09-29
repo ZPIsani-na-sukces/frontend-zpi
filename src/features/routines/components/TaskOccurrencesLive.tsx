@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { getStatusBadge, translateType } from '../utils';
 import { useTaskOccurrences } from '../../../hooks/queries/useRoutines';
 import { Button } from '../../../components/ui/Button';
+import { LoadMoreButton } from '../../../components/ui/LoadMoreButton';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface TaskOccurrencesLiveProps {
@@ -19,7 +20,7 @@ export function TaskOccurrencesLive({ seniorId }: TaskOccurrencesLiveProps) {
   const endOfDay = new Date(selectedDate);
   endOfDay.setHours(23, 59, 59, 999);
   
-  const { data, isLoading } = useTaskOccurrences(
+  const { data, isLoading, fetchNextPage, hasNextPage, isFetchingNextPage } = useTaskOccurrences(
     seniorId, 
     startOfDay.toISOString(), 
     endOfDay.toISOString()
@@ -61,21 +62,33 @@ export function TaskOccurrencesLive({ seniorId }: TaskOccurrencesLiveProps) {
       
       {isLoading ? (
           <div>Ładowanie...</div>
-      ) : data?.items && data.items.length > 0 ? (
-          <div className="space-y-3">
-              {data.items.map(occ => {
-                  const time = new Date(occ.scheduledAt).toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' });
-                  return (
-                      <div key={occ.occurrenceId} className="flex items-center justify-between p-3 border rounded bg-gray-50">
-                          <div>
-                              <div className="font-medium">{time} - {occ.title}</div>
-                              <div className="text-sm text-gray-500">{translateType(occ.type)}</div>
-                          </div>
-                          <div>{getStatusBadge(occ.status)}</div>
-                      </div>
-                  );
-              })}
-          </div>
+      ) : data?.pages[0]?.items && data.pages[0].items.length > 0 ? (
+          <>
+            <div className="space-y-3">
+                {data.pages.map((page, i) => (
+                  <React.Fragment key={i}>
+                    {page.items.map(occ => {
+                    const time = new Date(occ.scheduledAt).toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' });
+                    return (
+                        <div key={occ.occurrenceId} className="flex items-center justify-between p-3 border rounded bg-gray-50">
+                            <div>
+                                <div className="font-medium">{time} - {occ.title}</div>
+                                <div className="text-sm text-gray-500">{translateType(occ.type)}</div>
+                            </div>
+                            <div>{getStatusBadge(occ.status)}</div>
+                        </div>
+                    );
+                    })}
+                  </React.Fragment>
+                ))}
+            </div>
+            {hasNextPage && (
+              <LoadMoreButton 
+                onClick={() => fetchNextPage()} 
+                isLoading={isFetchingNextPage} 
+              />
+            )}
+          </>
       ) : (
           <div className="text-gray-500">Brak zadań zaplanowanych na wybrany dzień.</div>
       )}

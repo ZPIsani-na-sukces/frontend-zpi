@@ -5,7 +5,7 @@ import { mockCurrentUser } from '../data/care.mock';
 const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
 export const routinesMockService = {
-  getRoutineTasks: async (seniorId: string, type?: string, isActive?: boolean): Promise<PageDto<RoutineTaskDto>> => {
+  getRoutineTasks: async (seniorId: string, type?: string, isActive?: boolean, cursor?: string, limit: number = 5): Promise<PageDto<RoutineTaskDto>> => {
     await delay(300);
     let filtered = mockRoutineTasks.filter(t => t.seniorId === seniorId);
     
@@ -18,9 +18,12 @@ export const routinesMockService = {
 
     filtered.sort((a, b) => a.title.localeCompare(b.title));
 
+        let startIndex = 0;
+    if (cursor) startIndex = parseInt(cursor, 10);
+    const pageItems = filtered.slice(startIndex, startIndex + limit);
     return {
-      items: filtered,
-      nextCursor: null
+      items: pageItems,
+      nextCursor: startIndex + limit < filtered.length ? (startIndex + limit).toString() : null
     };
   },
 
@@ -72,7 +75,7 @@ export const routinesMockService = {
     setMockRoutineTasks(newTasks);
   },
 
-  getTaskOccurrences: async (seniorId: string, from: string, to: string, type?: string, taskId?: string): Promise<PageDto<TaskOccurrenceDto>> => {
+  getTaskOccurrences: async (seniorId: string, from: string, to: string, type?: string, taskId?: string, cursor?: string, limit: number = 5): Promise<PageDto<TaskOccurrenceDto>> => {
     await delay(300);
     let filtered = mockTaskOccurrences.filter(o => o.seniorId === seniorId);
     
@@ -94,9 +97,12 @@ export const routinesMockService = {
 
     filtered.sort((a, b) => new Date(a.scheduledAt).getTime() - new Date(b.scheduledAt).getTime());
 
+        let startIndex = 0;
+    if (cursor) startIndex = parseInt(cursor, 10);
+    const pageItems = filtered.slice(startIndex, startIndex + limit);
     return {
-      items: filtered,
-      nextCursor: null
+      items: pageItems,
+      nextCursor: startIndex + limit < filtered.length ? (startIndex + limit).toString() : null
     };
   }
 };

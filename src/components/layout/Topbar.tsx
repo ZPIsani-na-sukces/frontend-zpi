@@ -11,7 +11,7 @@ export interface TopbarProps {
 export const Topbar: React.FC<TopbarProps> = ({ showSeniorSelector = false }) => {
   const { activeSeniorId, setActiveSeniorId } = useActiveSenior();
   const { data, isLoading } = useSeniors();
-  const seniors = data?.items || [];
+  const seniors = data?.pages.flatMap(p => p.items) || [];
 
   const seniorOptions = seniors.map((s) => ({
     value: s.senior.userId,

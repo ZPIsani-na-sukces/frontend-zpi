@@ -15,7 +15,7 @@ export const ActiveSeniorProvider: React.FC<{ children: ReactNode }> = ({ childr
   const [activeSeniorId, setActiveSeniorId] = useState<UUID | null>(null);
   
   const { data, isLoading } = useSeniors();
-  const seniors = data?.items || [];
+  const seniors = data?.pages.flatMap(p => p.items) || [];
 
   useEffect(() => {
     if (!activeSeniorId && seniors.length > 0) {

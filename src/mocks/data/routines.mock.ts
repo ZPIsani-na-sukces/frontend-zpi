@@ -58,6 +58,33 @@ export let mockRoutineTasks: RoutineTaskDto[] = [
   }
 ];
 
+
+
+for (let i = 3; i <= 25; i++) {
+  mockRoutineTasks.push({
+    taskId: `task-${i}`,
+    seniorId: 'sen-1',
+    type: i % 2 === 0 ? 'meal' : 'hydration',
+    title: `Zadanie rutynowe ${i}`,
+    instructions: `Instrukcja do zadania ${i}`,
+    startsOn: yesterday,
+    endsOn: null,
+    isActive: true,
+    schedule: {
+      timeZone: 'Europe/Warsaw',
+      daysOfWeek: [1, 2, 3, 4, 5, 6, 7],
+      times: [`10:00:00`]
+    },
+    scheduleRevision: 1,
+    reminderOffsetsMinutes: [15, 0],
+    createdBy: mockCurrentUser,
+    createdAt: new Date(now.getTime() - i * 86400000).toISOString(),
+    updatedAt: new Date(now.getTime() - i * 86400000).toISOString(),
+    version: 1
+  });
+}
+
+
 export const setMockRoutineTasks = (tasks: RoutineTaskDto[]) => {
   mockRoutineTasks = tasks;
 };
@@ -129,6 +156,31 @@ export let mockTaskOccurrences: TaskOccurrenceDto[] = [
     updatedAt: today2000.toISOString()
   }
 ];
+
+
+for (let i = 4; i <= 30; i++) {
+  const occTime = new Date(todayDate);
+  occTime.setHours(8 + (i % 10), 0, 0, 0);
+  
+  mockTaskOccurrences.push({
+    occurrenceId: `occ-${i}`,
+    seniorId: 'sen-1',
+    taskId: `task-${i % 25 + 1}`,
+    scheduleRevision: 1,
+    type: i % 2 === 0 ? 'meal' : 'hydration',
+    title: `Wykonanie zadania ${i}`,
+    instructions: `Instrukcja ${i}`,
+    scheduledAt: occTime.toISOString(),
+    timeZone: 'Europe/Warsaw',
+    status: occTime < now ? 'missed' : 'pending',
+    reminderAt: [
+      new Date(occTime.getTime() - 15 * 60000).toISOString(),
+      occTime.toISOString()
+    ],
+    decision: null,
+    updatedAt: occTime.toISOString()
+  });
+}
 
 export const setMockTaskOccurrences = (occurrences: TaskOccurrenceDto[]) => {
   mockTaskOccurrences = occurrences;

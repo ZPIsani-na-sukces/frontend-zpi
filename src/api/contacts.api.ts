@@ -3,8 +3,8 @@ import type { ContactDto, SaveContactRequest } from '../types/contacts.types';
 import type { PageDto } from '../types/care.types';
 
 export const contactsApi = {
-  getContacts: (seniorId: string, search?: string, isActive: boolean = true, sort: 'displayName' | '-createdAt' = 'displayName'): Promise<PageDto<ContactDto>> => {
-    return apiClient.get<PageDto<ContactDto>>(`/seniors/${seniorId}/contacts`, { search, isActive, sort });
+  getContacts: (seniorId: string, search?: string, isActive: boolean = true, sort: 'displayName' | '-createdAt' = 'displayName', cursor?: string, limit?: number): Promise<PageDto<ContactDto>> => {
+    return apiClient.get<PageDto<ContactDto>>(`/seniors/${seniorId}/contacts`, { search, isActive, sort, cursor, limit });
   },
 
   createContact: (seniorId: string, data: SaveContactRequest): Promise<ContactDto> => {
