@@ -5,6 +5,7 @@ import { type SidebarNavItem } from './sidebar.types';
 export const navItems: SidebarNavItem[] = [
   {
     id: 'invitations',
+    path: '/invitations',
     label: 'Podopieczni',
     icon: Users,
     component: CareInvitationsPage,
@@ -12,6 +13,7 @@ export const navItems: SidebarNavItem[] = [
   },
   {
     id: 'routines',
+    path: '/routines',
     label: 'Zadania',
     icon: ListTodo,
     component: RoutinesPage,
@@ -19,6 +21,7 @@ export const navItems: SidebarNavItem[] = [
   },
   {
     id: 'contacts',
+    path: '/contacts',
     label: 'Kontakty',
     icon: Contact,
     component: ContactsPage,

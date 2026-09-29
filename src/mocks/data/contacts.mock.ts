@@ -32,6 +32,25 @@ export let mockContacts: ContactDto[] = [
   }
 ];
 
+
+
+for (let i = 3; i <= 30; i++) {
+  mockContacts.push({
+    contactId: `contact-${i}`,
+    seniorId: 'sen-1',
+    displayName: `Kontakt ${i}`,
+    firstName: `Imię ${i}`,
+    lastName: `Nazwisko ${i}`,
+    relationshipLabel: 'Znajomy',
+    phoneNumber: `+481234567${(i%100).toString().padStart(2, '0')}`,
+    isActive: true,
+    createdBy: mockCurrentUser,
+    createdAt: new Date(Date.now() - i * 1000000).toISOString(),
+    updatedAt: new Date(Date.now() - i * 1000000).toISOString(),
+    version: 1
+  });
+}
+
 export const setMockContacts = (contacts: ContactDto[]) => {
   mockContacts = contacts;
 };

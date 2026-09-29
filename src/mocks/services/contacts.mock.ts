@@ -6,7 +6,7 @@ import { mockCurrentUser } from '../data/care.mock';
 const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
 export const contactsMockService = {
-  getContacts: async (seniorId: string, search?: string, isActive: boolean = true, sort: 'displayName' | '-createdAt' = 'displayName'): Promise<PageDto<ContactDto>> => {
+  getContacts: async (seniorId: string, search?: string, isActive: boolean = true, sort: 'displayName' | '-createdAt' = 'displayName', cursor?: string, limit: number = 5): Promise<PageDto<ContactDto>> => {
     await delay(500);
     let filtered = mockContacts.filter(c => c.seniorId === seniorId && c.isActive === isActive);
     
@@ -22,17 +22,17 @@ export const contactsMockService = {
       return a.displayName.localeCompare(b.displayName);
     });
 
-    return {
-      items: filtered,
-      nextCursor: null
-    };
-  },
+    let startIndex = 0;
+    if (cursor) {
+      startIndex = parseInt(cursor, 10);
+    }
+    const pageItems = filtered.slice(startIndex, startIndex + limit);
+    const hasMore = startIndex + limit < filtered.length;
 
-  getContact: async (seniorId: string, contactId: string): Promise<ContactDto> => {
-    await delay(300);
-    const contact = mockContacts.find(c => c.seniorId === seniorId && c.contactId === contactId);
-    if (!contact) throw new Error('Contact not found');
-    return contact;
+    return {
+      items: pageItems,
+      nextCursor: hasMore ? (startIndex + limit).toString() : null
+    };
   },
 
   createContact: async (seniorId: string, data: SaveContactRequest): Promise<ContactDto> => {

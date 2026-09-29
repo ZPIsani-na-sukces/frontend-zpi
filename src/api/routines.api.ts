@@ -2,12 +2,8 @@ import { apiClient } from './client';
 import type { PageDto, RoutineTaskDto, SaveRoutineTaskRequest, TaskOccurrenceDto } from '../types/routines.types';
 
 export const routinesApi = {
-  getRoutineTasks: (seniorId: string, type?: string, isActive?: boolean): Promise<PageDto<RoutineTaskDto>> => {
-    return apiClient.get<PageDto<RoutineTaskDto>>(`/seniors/${seniorId}/routine-tasks`, { type, isActive });
-  },
-
-  getRoutineTask: (seniorId: string, taskId: string): Promise<RoutineTaskDto> => {
-    return apiClient.get<RoutineTaskDto>(`/seniors/${seniorId}/routine-tasks/${taskId}`);
+  getRoutineTasks: (seniorId: string, type?: string, isActive?: boolean, cursor?: string, limit?: number): Promise<PageDto<RoutineTaskDto>> => {
+    return apiClient.get<PageDto<RoutineTaskDto>>(`/seniors/${seniorId}/routine-tasks`, { type, isActive, cursor, limit });
   },
 
   createRoutineTask: (seniorId: string, data: SaveRoutineTaskRequest): Promise<RoutineTaskDto> => {
@@ -22,7 +18,7 @@ export const routinesApi = {
     return apiClient.delete(`/seniors/${seniorId}/routine-tasks/${taskId}`);
   },
 
-  getTaskOccurrences: (seniorId: string, from: string, to: string, type?: string, taskId?: string): Promise<PageDto<TaskOccurrenceDto>> => {
-    return apiClient.get<PageDto<TaskOccurrenceDto>>(`/seniors/${seniorId}/task-occurrences`, { from, to, type, taskId });
+  getTaskOccurrences: (seniorId: string, from: string, to: string, type?: string, taskId?: string, cursor?: string, limit?: number): Promise<PageDto<TaskOccurrenceDto>> => {
+    return apiClient.get<PageDto<TaskOccurrenceDto>>(`/seniors/${seniorId}/task-occurrences`, { from, to, type, taskId, cursor, limit });
   }
 };

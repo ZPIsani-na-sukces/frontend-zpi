@@ -15,7 +15,7 @@ export function RoutinesContainer() {
   const [editingTask, setEditingTask] = useState<RoutineTaskDto | null>(null);
   const [activeTab, setActiveTab] = useState<RoutineType | 'all'>('all');
 
-  const { data: tasksData, isLoading: tasksLoading } = useRoutineTasks(seniorId, activeTab === 'all' ? undefined : activeTab, true);
+  const { data: tasksData, isLoading: tasksLoading, fetchNextPage, hasNextPage, isFetchingNextPage } = useRoutineTasks(seniorId, activeTab === 'all' ? undefined : activeTab, true);
   
   const createTask = useCreateRoutineTask(seniorId!);
   const updateTask = useUpdateRoutineTask(seniorId!);
@@ -63,6 +63,9 @@ export function RoutinesContainer() {
       <RoutineTasksList
         isLoading={tasksLoading}
         data={tasksData}
+        fetchNextPage={fetchNextPage}
+        hasNextPage={hasNextPage}
+        isFetchingNextPage={isFetchingNextPage}
         activeTab={activeTab}
         onTabChange={setActiveTab}
         onEdit={openModalForEdit}

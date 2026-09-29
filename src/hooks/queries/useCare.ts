@@ -1,25 +1,28 @@
-import { useQuery } from '@tanstack/react-query';
+import { useInfiniteQuery } from '@tanstack/react-query';
 import { careService } from '../../services/care.service';
 import type { InvitationStatus } from '../../types/care.types';
 
 export const careKeys = {
   all: ['care'] as const,
-  seniors: (search?: string) => [...careKeys.all, 'seniors', search] as const,
-  invitations: (direction?: 'received' | 'sent', status?: InvitationStatus) => 
-    [...careKeys.all, 'invitations', direction, status] as const,
+  seniors: (search?: string, limit?: number) => [...careKeys.all, 'seniors', search, limit] as const,
+  invitations: (direction?: 'received' | 'sent', status?: InvitationStatus, limit?: number) => 
+    [...careKeys.all, 'invitations', direction, status, limit] as const,
 };
 
-export const useSeniors = (search?: string) => {
-  return useQuery({
-    queryKey: careKeys.seniors(search),
-    queryFn: () => careService.getSeniors(search),
+export const useSeniors = (search?: string, limit: number = 10) => {
+  return useInfiniteQuery({
+    queryKey: careKeys.seniors(search, limit),
+    queryFn: ({ pageParam }) => careService.getSeniors(search, pageParam as string | undefined, limit),
+    getNextPageParam: (lastPage) => lastPage.nextCursor || undefined,
+    initialPageParam: undefined as string | undefined,
   });
 };
 
-export const useCareInvitations = (direction: 'received' | 'sent' = 'received', status?: InvitationStatus) => {
-  return useQuery({
-    queryKey: careKeys.invitations(direction, status),
-    queryFn: () => careService.getCareInvitations(direction, status),
+export const useCareInvitations = (direction: 'received' | 'sent' = 'received', status?: InvitationStatus, limit: number = 10) => {
+  return useInfiniteQuery({
+    queryKey: careKeys.invitations(direction, status, limit),
+    queryFn: ({ pageParam }) => careService.getCareInvitations(direction, status, pageParam as string | undefined, limit),
+    getNextPageParam: (lastPage) => lastPage.nextCursor || undefined,
+    initialPageParam: undefined as string | undefined,
   });
 };
-

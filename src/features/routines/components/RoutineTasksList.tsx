@@ -1,10 +1,16 @@
+import React from 'react';
 import { Edit, Trash2 } from 'lucide-react';
+import type { InfiniteData } from '@tanstack/react-query';
 import type { PageDto, RoutineTaskDto, RoutineType } from '../../../types/routines.types';
 import { translateType } from '../utils';
+import { LoadMoreButton } from '../../../components/ui/LoadMoreButton';
 
 interface RoutineTasksListProps {
   isLoading: boolean;
-  data: PageDto<RoutineTaskDto> | undefined;
+  data: InfiniteData<PageDto<RoutineTaskDto>> | undefined;
+  fetchNextPage: () => void;
+  hasNextPage: boolean;
+  isFetchingNextPage: boolean;
   activeTab: RoutineType | 'all';
   onTabChange: (tab: RoutineType | 'all') => void;
   onEdit: (task: RoutineTaskDto) => void;
@@ -17,7 +23,10 @@ export function RoutineTasksList({
   activeTab,
   onTabChange,
   onEdit,
-  onDelete
+  onDelete,
+  fetchNextPage,
+  hasNextPage,
+  isFetchingNextPage
 }: RoutineTasksListProps) {
   return (
     <div className="space-y-4">
@@ -45,59 +54,71 @@ export function RoutineTasksList({
       {isLoading ? (
         <div>Ładowanie zadań...</div>
       ) : (
-        <div className="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden">
-          <table className="w-full text-left border-collapse">
-            <thead className="bg-gray-50 border-b border-gray-200">
-              <tr>
-                <th className="px-6 py-3 text-sm font-medium text-gray-500">Zadanie</th>
-                <th className="px-6 py-3 text-sm font-medium text-gray-500">Typ</th>
-                <th className="px-6 py-3 text-sm font-medium text-gray-500">Godzina</th>
-                <th className="px-6 py-3 text-sm font-medium text-gray-500 text-right">Akcje</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-200">
-              {data?.items.map((task: RoutineTaskDto) => (
-                <tr key={task.taskId} className="hover:bg-gray-50">
-                  <td className="px-6 py-4">
-                    <div className="font-medium text-gray-900">{task.title}</div>
-                    {task.instructions && (
-                      <div className="text-sm text-gray-500 line-clamp-1">{task.instructions}</div>
-                    )}
-                  </td>
-                  <td className="px-6 py-4 text-gray-600">
-                      {translateType(task.type)}
-                  </td>
-                  <td className="px-6 py-4 text-gray-600">
-                      {task.schedule.times.map(t => t.substring(0, 5)).join(', ')}
-                  </td>
-                  <td className="px-6 py-4 text-right space-x-3">
-                    <button
-                      onClick={() => onEdit(task)}
-                      className="text-gray-500 hover:text-gray-700"
-                      title="Edytuj"
-                    >
-                      <Edit className="w-5 h-5" />
-                    </button>
-                    <button
-                      onClick={() => onDelete(task.taskId)}
-                      className="text-red-500 hover:text-red-700"
-                      title="Usuń"
-                    >
-                      <Trash2 className="w-5 h-5" />
-                    </button>
-                  </td>
-                </tr>
-              ))}
-              {data?.items.length === 0 && (
+        <>
+          <div className="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden">
+            <table className="w-full text-left border-collapse">
+              <thead className="bg-gray-50 border-b border-gray-200">
                 <tr>
-                  <td colSpan={4} className="px-6 py-8 text-center text-gray-500">
-                    Brak zadań dla wybranego filtru.
-                  </td>
+                  <th className="px-6 py-3 text-sm font-medium text-gray-500">Zadanie</th>
+                  <th className="px-6 py-3 text-sm font-medium text-gray-500">Typ</th>
+                  <th className="px-6 py-3 text-sm font-medium text-gray-500">Godzina</th>
+                  <th className="px-6 py-3 text-sm font-medium text-gray-500 text-right">Akcje</th>
                 </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody className="divide-y divide-gray-200">
+                {data?.pages.map((page, i) => (
+                  <React.Fragment key={i}>
+                    {page.items.map((task: RoutineTaskDto) => (
+                      <tr key={task.taskId} className="hover:bg-gray-50">
+                        <td className="px-6 py-4">
+                          <div className="font-medium text-gray-900">{task.title}</div>
+                          {task.instructions && (
+                            <div className="text-sm text-gray-500 line-clamp-1">{task.instructions}</div>
+                          )}
+                        </td>
+                        <td className="px-6 py-4 text-gray-600">
+                            {translateType(task.type)}
+                        </td>
+                        <td className="px-6 py-4 text-gray-600">
+                            {task.schedule.times.map(t => t.substring(0, 5)).join(', ')}
+                        </td>
+                        <td className="px-6 py-4 text-right space-x-3">
+                          <button
+                            onClick={() => onEdit(task)}
+                            className="text-gray-500 hover:text-gray-700"
+                            title="Edytuj"
+                          >
+                            <Edit className="w-5 h-5" />
+                          </button>
+                          <button
+                            onClick={() => onDelete(task.taskId)}
+                            className="text-red-500 hover:text-red-700"
+                            title="Usuń"
+                          >
+                            <Trash2 className="w-5 h-5" />
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </React.Fragment>
+                ))}
+                {data?.pages[0]?.items.length === 0 && (
+                  <tr>
+                    <td colSpan={4} className="px-6 py-8 text-center text-gray-500">
+                      Brak zadań dla wybranego filtru.
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+          {hasNextPage && (
+            <LoadMoreButton 
+              onClick={() => fetchNextPage()} 
+              isLoading={isFetchingNextPage} 
+            />
+          )}
+        </>
       )}
     </div>
   );

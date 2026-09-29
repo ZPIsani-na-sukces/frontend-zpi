@@ -44,3 +44,31 @@ export const mockSentInvitations: CareInvitationDto[] = [
     respondedAt: null
   }
 ];
+
+
+for (let i = 3; i <= 25; i++) {
+  mockSeniors.push({
+    relationshipId: `rel-${i}`,
+    senior: {
+      userId: `sen-${i}`,
+      firstName: `Senior ${i}`,
+      lastName: `Nazwisko ${i}`,
+      role: 'senior'
+    }
+  });
+
+  mockSentInvitations.push({
+    invitationId: `inv-${i}`,
+    sender: mockCurrentUser,
+    recipient: {
+      userId: `sen-inv-${i}`,
+      firstName: `Oczekujący ${i}`,
+      lastName: `Senior ${i}`,
+      role: 'senior'
+    },
+    status: 'pending',
+    createdAt: new Date(Date.now() - i * 86400000).toISOString(),
+    expiresAt: new Date(Date.now() + i * 86400000).toISOString(),
+    respondedAt: null
+  });
+}

@@ -9,18 +9,12 @@ import type {
 } from '../types/care.types';
 
 export const careApi = {
-  getSeniors: (search?: string) => {
-    const query = search ? `?search=${encodeURIComponent(search)}` : '';
-    return apiClient.get<PageDto<SeniorSummaryDto>>(`/me/seniors${query}`);
+  getSeniors: (search?: string, cursor?: string, limit?: number) => {
+    return apiClient.get<PageDto<SeniorSummaryDto>>(`/me/seniors`, { search, cursor, limit });
   },
 
-  getCareInvitations: (direction: 'received' | 'sent' = 'received', status?: InvitationStatus) => {
-    const params = new URLSearchParams();
-    params.append('direction', direction);
-    if (status) {
-      params.append('status', status);
-    }
-    return apiClient.get<PageDto<CareInvitationDto>>(`/me/care-invitations?${params.toString()}`);
+  getCareInvitations: (direction: 'received' | 'sent' = 'received', status?: InvitationStatus, cursor?: string, limit?: number) => {
+    return apiClient.get<PageDto<CareInvitationDto>>(`/me/care-invitations`, { direction, status, cursor, limit });
   },
 
   createCareInvitation: (data: CreateCareInvitationRequest) => {
