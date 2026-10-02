@@ -3,7 +3,9 @@ import type {
   HomeAddressDto, 
   SaveHomeAddressRequest, 
   GeoZoneDto, 
-  SaveGeoZoneRequest 
+  SaveGeoZoneRequest,
+  DetectAddressRequest,
+  DetectedAddressDto
 } from '../types/geozones.types';
 
 export const geozonesApi = {
@@ -13,6 +15,10 @@ export const geozonesApi = {
 
   updateHomeAddress: async (seniorId: string, data: SaveHomeAddressRequest): Promise<HomeAddressDto> => {
     return apiClient.put(`/seniors/${seniorId}/home-address`, data);
+  },
+
+  detectAddress: async (seniorId: string, data: DetectAddressRequest): Promise<DetectedAddressDto> => {
+    return apiClient.post(`/seniors/${seniorId}/home-address/detect`, data);
   },
 
   getGeozones: async (seniorId: string, isActive?: boolean): Promise<GeoZoneDto[]> => {

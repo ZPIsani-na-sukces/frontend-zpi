@@ -6,7 +6,7 @@ import { HomeAddressForm } from './components/HomeAddressForm';
 import { GeozonesMap } from './components/GeozonesMap';
 import { GeozoneModal } from './components/GeozoneModal';
 import { Button } from '../../components/ui/Button';
-import { Plus } from 'lucide-react';
+
 import type { GeoZoneDto, SaveGeoZoneRequest, SaveHomeAddressRequest } from '../../types/geozones.types';
 import { cn } from '../../lib/utils';
 

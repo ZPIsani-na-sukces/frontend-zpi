@@ -6,7 +6,7 @@ import { renderToString } from 'react-dom/server';
 import { Home } from 'lucide-react';
 import type { GeoZoneDto, HomeAddressDto } from '../../../types/geozones.types';
 
-const createCustomIcon = (IconComponent: any, color: string) => {
+const createCustomIcon = (IconComponent: React.ElementType, color: string) => {
   const html = renderToString(<IconComponent color={color} size={32} fill="white" className="drop-shadow-md" />);
   
   return L.divIcon({

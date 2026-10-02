@@ -37,3 +37,27 @@ export interface GeoZoneDto extends SaveGeoZoneRequest {
   updatedAt: Instant;
   version: number;
 }
+
+export interface DetectAddressRequest {
+  latitude: number;
+  longitude: number;
+}
+
+export interface GeocodedAddressDto {
+  road: string | null;
+  houseNumber: string | null;
+  postcode: string | null;
+  city: string | null;
+  town: string | null;
+  village: string | null;
+  state: string | null;
+  country: string | null;
+  countryCode: string | null;
+}
+
+export interface DetectedAddressDto {
+  displayName: string;
+  coordinates: CoordinatesDto;
+  address: GeocodedAddressDto;
+}
+

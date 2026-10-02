@@ -1,7 +1,7 @@
 import { env } from '../config/env';
 import { geozonesApi } from '../api/geozones.api';
 import { geozonesMockService } from '../mocks/services/geozones.mock';
-import type { GeoZoneDto, HomeAddressDto, SaveGeoZoneRequest, SaveHomeAddressRequest } from '../types/geozones.types';
+import type { GeoZoneDto, HomeAddressDto, SaveGeoZoneRequest, SaveHomeAddressRequest, DetectAddressRequest, DetectedAddressDto } from '../types/geozones.types';
 
 export const geozonesService = {
   getHomeAddress: (seniorId: string): Promise<HomeAddressDto> => {
@@ -10,6 +10,10 @@ export const geozonesService = {
 
   updateHomeAddress: (seniorId: string, data: SaveHomeAddressRequest): Promise<HomeAddressDto> => {
     return env.USE_MOCKS ? geozonesMockService.updateHomeAddress(seniorId, data) : geozonesApi.updateHomeAddress(seniorId, data);
+  },
+
+  detectAddress: (seniorId: string, data: DetectAddressRequest): Promise<DetectedAddressDto> => {
+    return env.USE_MOCKS ? geozonesMockService.detectAddress(seniorId, data) : geozonesApi.detectAddress(seniorId, data);
   },
 
   getGeozones: (seniorId: string, isActive?: boolean): Promise<GeoZoneDto[]> => {

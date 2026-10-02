@@ -1,5 +1,5 @@
 import { mockGeozones, mockHomeAddresses } from '../data/geozones.mock';
-import type { GeoZoneDto, HomeAddressDto, SaveGeoZoneRequest, SaveHomeAddressRequest } from '../../types/geozones.types';
+import type { GeoZoneDto, HomeAddressDto, SaveGeoZoneRequest, SaveHomeAddressRequest, DetectAddressRequest, DetectedAddressDto } from '../../types/geozones.types';
 
 const withDelay = <T>(fn: () => T): Promise<T> => 
   new Promise((resolve, reject) => setTimeout(() => {
@@ -8,8 +8,8 @@ const withDelay = <T>(fn: () => T): Promise<T> =>
 const generateUUID = () => crypto.randomUUID();
 const getCurrentInstant = () => new Date().toISOString();
 
-let geozones = [...mockGeozones];
-let homeAddresses = { ...mockHomeAddresses };
+const geozones = [...mockGeozones];
+const homeAddresses = { ...mockHomeAddresses };
 
 export const geozonesMockService = {
   getHomeAddress: async (seniorId: string): Promise<HomeAddressDto> => {
@@ -33,6 +33,26 @@ export const geozonesMockService = {
       };
       homeAddresses[seniorId] = newAddress;
       return newAddress;
+    });
+  },
+
+  detectAddress: async (seniorId: string, data: DetectAddressRequest): Promise<DetectedAddressDto> => {
+    return withDelay(() => {
+      return {
+        displayName: 'Test Address',
+        coordinates: { latitude: data.latitude, longitude: data.longitude },
+        address: {
+          road: 'Marszalkowska',
+          houseNumber: '1',
+          postcode: '00-001',
+          city: 'Warszawa',
+          town: null,
+          village: null,
+          state: 'mazowieckie',
+          country: 'Poland',
+          countryCode: 'PL'
+        }
+      };
     });
   },
 

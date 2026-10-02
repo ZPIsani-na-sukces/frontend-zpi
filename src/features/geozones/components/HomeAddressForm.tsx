@@ -3,6 +3,8 @@ import { Card, CardHeader, CardTitle, CardContent } from '../../../components/ui
 import { Input } from '../../../components/ui/Input';
 import { Button } from '../../../components/ui/Button';
 import type { HomeAddressDto, SaveHomeAddressRequest } from '../../../types/geozones.types';
+import { useDetectAddress } from '../../../hooks/mutations/useGeozones';
+import { useActiveSenior } from '../../../contexts/ActiveSeniorContext';
 import { Home, MapPin, Loader2 } from 'lucide-react';
 import { MapContainer, TileLayer, Marker, Popup, useMapEvents } from 'react-leaflet';
 import L from 'leaflet';
@@ -45,7 +47,8 @@ export const HomeAddressForm: React.FC<HomeAddressFormProps> = ({
     coordinates: { latitude: 52.2297, longitude: 21.0122 }
   });
 
-  const [isGeocoding, setIsGeocoding] = useState(false);
+  const { activeSeniorId } = useActiveSenior();
+  const { mutateAsync: detectAddress, isPending: isDetecting } = useDetectAddress();
   const [showMap, setShowMap] = useState(false);
 
   useEffect(() => {
@@ -72,37 +75,28 @@ export const HomeAddressForm: React.FC<HomeAddressFormProps> = ({
     setFormData(prev => ({ ...prev, coordinates: { latitude: lat, longitude: lng } }));
   };
 
-  const handleGeocode = async () => {
-    if (!formData.city || !formData.buildingNumber) {
-      toast.error('Wypełnij przynajmniej miasto i numer budynku, aby wyszukać.');
-      return;
-    }
-    
-    setIsGeocoding(true);
+  const handleDetectAddress = async () => {
+    if (!activeSeniorId) return;
     try {
-      const queryParts = [];
-      if (formData.street) queryParts.push(`${formData.street} ${formData.buildingNumber}`);
-      queryParts.push(formData.city);
-      queryParts.push(formData.countryCode);
+      const data = await detectAddress({
+        seniorId: activeSeniorId,
+        data: {
+          latitude: formData.coordinates.latitude,
+          longitude: formData.coordinates.longitude
+        }
+      });
       
-      const q = encodeURIComponent(queryParts.join(', '));
-      const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${q}&limit=1`);
-      const data = await res.json();
-      
-      if (data && data.length > 0) {
-        const lat = parseFloat(data[0].lat);
-        const lon = parseFloat(data[0].lon);
-        setFormData(prev => ({ ...prev, coordinates: { latitude: lat, longitude: lon } }));
-        setShowMap(true);
-        toast.success('Znaleziono współrzędne dla tego adresu!');
-      } else {
-        toast.error('Nie udało się odnaleźć adresu na mapie. Wskaż dom ręcznie.');
-        setShowMap(true);
-      }
-    } catch (e) {
-      toast.error('Błąd połączenia z serwisem map.');
-    } finally {
-      setIsGeocoding(false);
+      setFormData(prev => ({
+        ...prev,
+        countryCode: data.address.countryCode || prev.countryCode,
+        postalCode: data.address.postcode || prev.postalCode,
+        city: data.address.city || data.address.town || data.address.village || prev.city,
+        street: data.address.road || prev.street,
+        buildingNumber: data.address.houseNumber || prev.buildingNumber,
+      }));
+      toast.success('Pomyślnie pobrano adres na podstawie mapy!');
+    } catch {
+      toast.error('Nie udało się pobrać adresu z mapy.');
     }
   };
 
@@ -159,19 +153,10 @@ export const HomeAddressForm: React.FC<HomeAddressFormProps> = ({
                 onChange={handleChange}
                 required
               />
-              <Button 
-                type="button" 
-                variant="secondary" 
-                className="w-full flex items-center gap-2 justify-center"
-                onClick={handleGeocode}
-                disabled={isGeocoding}
-              >
-                {isGeocoding ? <Loader2 className="w-4 h-4 animate-spin" /> : <MapPin className="w-4 h-4" />}
-                Pobierz współrzędne z adresu
-              </Button>
             </div>
             
-            <div className="h-full min-h-[250px] border border-black/10 rounded-lg overflow-hidden relative z-0 flex flex-col items-center justify-center bg-surface-variant/20">
+            <div className="space-y-4 flex flex-col h-full">
+              <div className="flex-1 min-h-[250px] border border-black/10 rounded-lg overflow-hidden relative z-0 flex flex-col items-center justify-center bg-surface-variant/20">
               {!showMap ? (
                 <div className="text-center p-4 text-on-surface-variant text-sm">
                   <MapPin className="w-8 h-8 mx-auto mb-2 opacity-50" />
@@ -193,6 +178,17 @@ export const HomeAddressForm: React.FC<HomeAddressFormProps> = ({
                   </Marker>
                 </MapContainer>
               )}
+              </div>
+              <Button
+                type="button"
+                variant="secondary"
+                className="w-full flex items-center gap-2 justify-center"
+                onClick={handleDetectAddress}
+                disabled={isDetecting || !showMap}
+              >
+                {isDetecting ? <Loader2 className="w-4 h-4 animate-spin" /> : <MapPin className="w-4 h-4" />}
+                Pobierz dane adresu dla punktu na mapie
+              </Button>
             </div>
           </div>
           <div className="flex justify-end pt-2">
