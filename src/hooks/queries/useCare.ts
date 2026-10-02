@@ -9,7 +9,7 @@ export const careKeys = {
     [...careKeys.all, 'invitations', direction, status, limit] as const,
 };
 
-export const useSeniors = (search?: string, limit: number = 10) => {
+export const useSeniors = (search?: string, limit: number = 5) => {
   return useInfiniteQuery({
     queryKey: careKeys.seniors(search, limit),
     queryFn: ({ pageParam }) => careService.getSeniors(search, pageParam as string | undefined, limit),
@@ -18,7 +18,7 @@ export const useSeniors = (search?: string, limit: number = 10) => {
   });
 };
 
-export const useCareInvitations = (direction: 'received' | 'sent' = 'received', status?: InvitationStatus, limit: number = 10) => {
+export const useCareInvitations = (direction: 'received' | 'sent' = 'received', status?: InvitationStatus, limit: number = 5) => {
   return useInfiniteQuery({
     queryKey: careKeys.invitations(direction, status, limit),
     queryFn: ({ pageParam }) => careService.getCareInvitations(direction, status, pageParam as string | undefined, limit),

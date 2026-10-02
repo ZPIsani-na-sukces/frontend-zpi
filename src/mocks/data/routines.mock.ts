@@ -1,7 +1,6 @@
 import type { RoutineTaskDto, TaskOccurrenceDto } from '../../types/routines.types';
 import { mockCurrentUser } from './care.mock';
 
-// Generate some mock dates
 const now = new Date();
 const today = now.toISOString().split('T')[0];
 const todayDate = new Date(today);
@@ -16,7 +15,7 @@ const yesterday = yesterdayDate.toISOString().split('T')[0];
 export let mockRoutineTasks: RoutineTaskDto[] = [
   {
     taskId: 'task-1',
-    seniorId: 'sen-1', // Assuming this is mockSenior.userId
+    seniorId: 'sen-1',
     type: 'medication',
     title: 'Aspiryna',
     instructions: 'Jedna tabletka po posiłku',
@@ -89,8 +88,7 @@ export const setMockRoutineTasks = (tasks: RoutineTaskDto[]) => {
   mockRoutineTasks = tasks;
 };
 
-// Generate some occurrences based on the tasks for today
-const today0800 = new Date(`${today}T08:00:00.000Z`); // Using UTC for simplicity in mock
+const today0800 = new Date(`${today}T08:00:00.000Z`);
 const today1400 = new Date(`${today}T14:00:00.000Z`);
 const today2000 = new Date(`${today}T20:00:00.000Z`);
 

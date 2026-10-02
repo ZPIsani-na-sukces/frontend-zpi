@@ -7,7 +7,7 @@ export const contactsKeys = {
   list: (seniorId: string, search?: string, isActive?: boolean, sort?: string, limit?: number) => [...contactsKeys.lists(), seniorId, search, isActive, sort, limit] as const,
 };
 
-export const useContacts = (seniorId: string | undefined, search?: string, isActive: boolean = true, sort: 'displayName' | '-createdAt' = 'displayName', limit: number = 10) => {
+export const useContacts = (seniorId: string | undefined, search?: string, isActive: boolean = true, sort: 'displayName' | '-createdAt' = 'displayName', limit: number = 5) => {
   return useInfiniteQuery({
     queryKey: contactsKeys.list(seniorId!, search, isActive, sort, limit),
     queryFn: ({ pageParam }) => contactsService.getContacts(seniorId!, search, isActive, sort, pageParam as string | undefined, limit),
