@@ -172,9 +172,9 @@ export const HomeAddressForm: React.FC<HomeAddressFormProps> = ({
                 className="w-full flex items-center gap-2 justify-center"
                 onClick={handleDetectAddress}
                 disabled={isDetecting || !showMap}
-              >{isDetecting ? <Loader2 className="w-4 h-4 animate-spin" /> :  "Pobierz dane adresu dla punktu na mapie"
- }
-                             </Button>
+              >
+                {isDetecting ? <Loader2 className="w-4 h-4 animate-spin" /> :  "Pobierz dane adresu dla punktu na mapie"}
+              </Button>
               
             </div>
           </div>
