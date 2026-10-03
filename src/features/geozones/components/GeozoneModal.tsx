@@ -4,7 +4,9 @@ import { Input } from '../../../components/ui/Input';
 import { Button } from '../../../components/ui/Button';
 import { Checkbox } from '../../../components/ui/Checkbox';
 import type { GeoZoneDto, SaveGeoZoneRequest } from '../../../types/geozones.types';
-import { MapContainer, TileLayer, Circle, useMapEvents } from 'react-leaflet';
+import { MapContainer, TileLayer } from 'react-leaflet';
+import { LocationPicker } from './LocationPicker';
+import { DEFAULT_MAP_CENTER } from '../constants';
 
 interface GeozoneModalProps {
   isOpen: boolean;
@@ -14,25 +16,13 @@ interface GeozoneModalProps {
   isLoading?: boolean;
 }
 
-const LocationPicker: React.FC<{
-  position: { latitude: number; longitude: number };
-  radius: number;
-  onChange: (lat: number, lng: number) => void;
-}> = ({ position, radius, onChange }) => {
-  useMapEvents({
-    click(e) {
-      onChange(e.latlng.lat, e.latlng.lng);
-    },
-  });
-
-  return (
-    <Circle
-      center={[position.latitude, position.longitude]}
-      radius={radius}
-      pathOptions={{ color: '#2563eb', fillColor: '#3b82f6', fillOpacity: 0.3 }}
-    />
-  );
-};
+const getDefaultFormData = (): SaveGeoZoneRequest => ({
+  name: '',
+  center: { ...DEFAULT_MAP_CENTER },
+  radiusMeters: 500,
+  isActive: true,
+  smsOnExitEnabled: true,
+});
 
 export const GeozoneModal: React.FC<GeozoneModalProps> = ({
   isOpen,
@@ -41,15 +31,11 @@ export const GeozoneModal: React.FC<GeozoneModalProps> = ({
   initialData,
   isLoading
 }) => {
-  const [formData, setFormData] = useState<SaveGeoZoneRequest>({
-    name: '',
-    center: { latitude: 52.2297, longitude: 21.0122 },
-    radiusMeters: 500,
-    isActive: true,
-    smsOnExitEnabled: true,
-  });
+  const [formData, setFormData] = useState<SaveGeoZoneRequest>(getDefaultFormData());
 
   useEffect(() => {
+    if (!isOpen) return;
+
     if (initialData) {
       setFormData({
         name: initialData.name,
@@ -59,13 +45,7 @@ export const GeozoneModal: React.FC<GeozoneModalProps> = ({
         smsOnExitEnabled: initialData.smsOnExitEnabled,
       });
     } else {
-      setFormData({
-        name: '',
-        center: { latitude: 52.2297, longitude: 21.0122 },
-        radiusMeters: 500,
-        isActive: true,
-        smsOnExitEnabled: true,
-      });
+      setFormData(getDefaultFormData());
     }
   }, [initialData, isOpen]);
 

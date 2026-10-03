@@ -6,31 +6,17 @@ import type { HomeAddressDto, SaveHomeAddressRequest } from '../../../types/geoz
 import { useDetectAddress } from '../../../hooks/mutations/useGeozones';
 import { useActiveSenior } from '../../../contexts/ActiveSeniorContext';
 import { Home, MapPin, Loader2 } from 'lucide-react';
-import { MapContainer, TileLayer, Marker, Popup, useMapEvents } from 'react-leaflet';
-import L from 'leaflet';
+import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import toast from 'react-hot-toast';
+import { LocationPicker } from './LocationPicker';
+import { homeIcon } from '../utils/mapIcons';
+import { DEFAULT_MAP_CENTER } from '../constants';
 
 interface HomeAddressFormProps {
   initialData?: HomeAddressDto;
   onSave: (data: SaveHomeAddressRequest) => void;
   isLoading?: boolean;
 }
-
-const homeIcon = L.divIcon({
-  html: `<div style="background-color: #2563eb; width: 24px; height: 24px; border-radius: 50%; border: 3px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.3);"></div>`,
-  className: 'bg-transparent border-none',
-  iconSize: [24, 24],
-  iconAnchor: [12, 12],
-});
-
-const LocationPicker: React.FC<{ onChange: (lat: number, lng: number) => void }> = ({ onChange }) => {
-  useMapEvents({
-    click(e) {
-      onChange(e.latlng.lat, e.latlng.lng);
-    },
-  });
-  return null;
-};
 
 export const HomeAddressForm: React.FC<HomeAddressFormProps> = ({
   initialData,
@@ -44,7 +30,7 @@ export const HomeAddressForm: React.FC<HomeAddressFormProps> = ({
     street: '',
     buildingNumber: '',
     apartmentNumber: '',
-    coordinates: { latitude: 52.2297, longitude: 21.0122 }
+    coordinates: { ...DEFAULT_MAP_CENTER }
   });
 
   const { activeSeniorId } = useActiveSenior();
@@ -179,16 +165,17 @@ export const HomeAddressForm: React.FC<HomeAddressFormProps> = ({
                 </MapContainer>
               )}
               </div>
+               
               <Button
                 type="button"
                 variant="secondary"
                 className="w-full flex items-center gap-2 justify-center"
                 onClick={handleDetectAddress}
                 disabled={isDetecting || !showMap}
-              >
-                {isDetecting ? <Loader2 className="w-4 h-4 animate-spin" /> : <MapPin className="w-4 h-4" />}
-                Pobierz dane adresu dla punktu na mapie
-              </Button>
+              >{isDetecting ? <Loader2 className="w-4 h-4 animate-spin" /> :  "Pobierz dane adresu dla punktu na mapie"
+ }
+                             </Button>
+              
             </div>
           </div>
           <div className="flex justify-end pt-2">

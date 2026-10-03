@@ -2,23 +2,9 @@ import React, { useEffect } from 'react';
 import 'leaflet/dist/leaflet.css';
 import { MapContainer, TileLayer, Circle, Marker, Popup, useMap } from 'react-leaflet';
 import L from 'leaflet';
-import { renderToString } from 'react-dom/server';
-import { Home } from 'lucide-react';
 import type { GeoZoneDto, HomeAddressDto } from '../../../types/geozones.types';
-
-const createCustomIcon = (IconComponent: React.ElementType, color: string) => {
-  const html = renderToString(<IconComponent color={color} size={32} fill="white" className="drop-shadow-md" />);
-  
-  return L.divIcon({
-    html: html,
-    className: 'custom-leaflet-icon bg-transparent border-none',
-    iconSize: [32, 32],
-    iconAnchor: [16, 32],
-    popupAnchor: [0, -32],
-  });
-};
-
-const homeIcon = createCustomIcon(Home, '#2563eb');
+import { homeIcon } from '../utils/mapIcons';
+import { DEFAULT_MAP_CENTER, MAP_COLORS } from '../constants';
 
 const MapBoundsFitter: React.FC<{ geozones: GeoZoneDto[]; homeAddress?: HomeAddressDto }> = ({ geozones, homeAddress }) => {
   const map = useMap();
@@ -47,7 +33,7 @@ export interface MapViewProps {
 }
 
 export const MapView: React.FC<MapViewProps> = ({ geozones, homeAddress }) => {
-  const defaultCenter: L.LatLngTuple = [52.2297, 21.0122];
+  const defaultCenter: L.LatLngTuple = [DEFAULT_MAP_CENTER.latitude, DEFAULT_MAP_CENTER.longitude];
 
   return (
     <div className="w-full h-[400px] border border-black/10 rounded-lg relative overflow-hidden z-0">
@@ -75,25 +61,28 @@ export const MapView: React.FC<MapViewProps> = ({ geozones, homeAddress }) => {
           </Marker>
         )}
 
-        {geozones.map(zone => (
-          <React.Fragment key={zone.zoneId}>
-            <Circle
-              center={[zone.center.latitude, zone.center.longitude]}
-              radius={zone.radiusMeters}
-              pathOptions={{ 
-                color: zone.isActive ? '#16a34a' : '#9ca3af',
-                fillColor: zone.isActive ? '#22c55e' : '#e5e7eb',
-                fillOpacity: 0.3
-              }}
-            >
-              <Popup>
-                <strong>{zone.name}</strong><br/>
-                Promień: {zone.radiusMeters}m<br/>
-                Status: {zone.isActive ? 'Aktywna' : 'Nieaktywna'}
-              </Popup>
-            </Circle>
-          </React.Fragment>
-        ))}
+        {geozones.map(zone => {
+          const colors = zone.isActive ? MAP_COLORS.activeZone : MAP_COLORS.inactiveZone;
+          return (
+            <React.Fragment key={zone.zoneId}>
+              <Circle
+                center={[zone.center.latitude, zone.center.longitude]}
+                radius={zone.radiusMeters}
+                pathOptions={{ 
+                  color: colors.stroke,
+                  fillColor: colors.fill,
+                  fillOpacity: 0.3
+                }}
+              >
+                <Popup>
+                  <strong>{zone.name}</strong><br/>
+                  Promień: {zone.radiusMeters}m<br/>
+                  Status: {zone.isActive ? 'Aktywna' : 'Nieaktywna'}
+                </Popup>
+              </Circle>
+            </React.Fragment>
+          );
+        })}
       </MapContainer>
     </div>
   );
