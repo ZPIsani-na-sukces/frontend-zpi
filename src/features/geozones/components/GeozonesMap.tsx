@@ -1,11 +1,10 @@
 import React from 'react';
 import 'leaflet/dist/leaflet.css';
 import { Card, CardHeader, CardTitle, CardContent } from '../../../components/ui/Card';
-import { Button } from '../../../components/ui/Button';
-import { Badge } from '../../../components/ui/Badge';
-import { Map as MapIcon, MapPin, Navigation, Trash2, Edit, Home } from 'lucide-react';
+import { Map as MapIcon, Home } from 'lucide-react';
 import type { GeoZoneDto, HomeAddressDto } from '../../../types/geozones.types';
 import { MapView } from './MapView';
+import { GeozoneListItem } from './GeozoneListItem';
 
 interface GeozonesMapProps {
   geozones: GeoZoneDto[];
@@ -31,52 +30,32 @@ export const GeozonesMap: React.FC<GeozonesMapProps> = ({
       <CardContent className="space-y-4">
         <MapView geozones={geozones} homeAddress={homeAddress} />
 
-        <div className="flex flex-wrap items-center gap-2 max-w-lg mb-4">
-          {homeAddress && (
-            <Badge variant="primary" className="flex items-center gap-1 bg-primary text-on-primary">
-              <Home className="w-3 h-3" />
-              Dom
-            </Badge>
-          )}
-          {geozones.map(zone => (
-            <Badge key={zone.zoneId} variant={zone.isActive ? 'primary' : 'neutral'} className="flex items-center gap-1">
-              <Navigation className="w-3 h-3" />
-              {zone.name} ({zone.radiusMeters}m)
-            </Badge>
-          ))}
-        </div>
-
-        <div className="space-y-3 mt-4">
-          <h3 className="font-semibold text-on-surface">Zdefiniowane geostrefy</h3>
-          {geozones.length === 0 ? (
-            <p className="text-sm text-on-surface-variant">Brak zdefiniowanych stref.</p>
-          ) : (
-            <div className="grid gap-3 grid-cols-1 md:grid-cols-2">
-              {geozones.map((zone) => (
-                <div key={zone.zoneId} className="flex items-center justify-between p-3 border border-black/10 rounded-lg bg-surface">
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <MapPin className="w-4 h-4 text-primary" />
-                      <span className="font-medium">{zone.name}</span>
-                      {!zone.isActive && <Badge variant="neutral">Nieaktywna</Badge>}
-                    </div>
-                    <div className="text-sm text-on-surface-variant mt-1">
-                      Promień: {zone.radiusMeters}m {zone.smsOnExitEnabled && '• SMS aktywny'}
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-1">
-                    <Button variant="text" size="sm" onClick={() => onEdit(zone)}>
-                      <Edit className="w-4 h-4" />
-                    </Button>
-                    <Button variant="text" size="sm" onClick={() => onDelete(zone.zoneId)} className="text-error">
-                      <Trash2 className="w-4 h-4" />
-                    </Button>
-                  </div>
-                </div>
-              ))}
+        {homeAddress && (
+          <div className="flex items-center gap-3 p-3 rounded-lg bg-primary/5 border border-primary/15">
+            <Home className="w-4 h-4 text-primary shrink-0" />
+            <div className="min-w-0">
+              <span className="text-sm font-medium text-on-surface">Adres domowy</span>
+              <p className="text-sm text-on-surface-variant truncate">{homeAddress.formattedAddress}</p>
             </div>
-          )}
-        </div>
+          </div>
+        )}
+
+        {geozones.length === 0 ? (
+          <p className="text-sm text-on-surface-variant text-center py-4">
+            Brak zdefiniowanych stref. Kliknij „Dodaj geostrefę", aby utworzyć pierwszą.
+          </p>
+        ) : (
+          <div className="grid gap-2 grid-cols-1 md:grid-cols-2">
+            {geozones.map((zone) => (
+              <GeozoneListItem
+                key={zone.zoneId}
+                zone={zone}
+                onEdit={onEdit}
+                onDelete={onDelete}
+              />
+            ))}
+          </div>
+        )}
       </CardContent>
     </Card>
   );

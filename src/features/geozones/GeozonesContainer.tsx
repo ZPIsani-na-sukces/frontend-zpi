@@ -6,9 +6,9 @@ import { HomeAddressForm } from './components/HomeAddressForm';
 import { GeozonesMap } from './components/GeozonesMap';
 import { GeozoneModal } from './components/GeozoneModal';
 import { Button } from '../../components/ui/Button';
+import { MapPin, Home } from 'lucide-react';
 
 import type { GeoZoneDto, SaveGeoZoneRequest, SaveHomeAddressRequest } from '../../types/geozones.types';
-import { cn } from '../../lib/utils';
 
 export const GeozonesContainer: React.FC = () => {
   const { activeSenior } = useActiveSenior();
@@ -93,25 +93,25 @@ export const GeozonesContainer: React.FC = () => {
         )}
       </div>
 
-      <div className="flex border-b border-black/10 mb-4">
-        <button 
-          className={cn(
-            "px-4 py-2 font-medium text-sm transition-colors border-b-2",
-            activeTab === 'geozones' ? "border-primary text-primary" : "border-transparent text-on-surface-variant hover:text-on-surface hover:border-black/20"
-          )}
+      <div className="flex gap-2">
+        <Button
+          variant={activeTab === 'geozones' ? 'primary' : 'secondary'}
+          size="lg"
+          leftIcon={<MapPin className="w-5 h-5" />}
           onClick={() => setActiveTab('geozones')}
+          className="flex-1"
         >
           Geostrefy
-        </button>
-        <button 
-          className={cn(
-            "px-4 py-2 font-medium text-sm transition-colors border-b-2",
-            activeTab === 'home' ? "border-primary text-primary" : "border-transparent text-on-surface-variant hover:text-on-surface hover:border-black/20"
-          )}
+        </Button>
+        <Button
+          variant={activeTab === 'home' ? 'primary' : 'secondary'}
+          size="lg"
+          leftIcon={<Home className="w-5 h-5" />}
           onClick={() => setActiveTab('home')}
+          className="flex-1"
         >
           Adres domowy
-        </button>
+        </Button>
       </div>
 
       {activeTab === 'home' && (
