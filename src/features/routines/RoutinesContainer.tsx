@@ -6,6 +6,7 @@ import { RoutineModal } from './components/RoutineModal';
 import { TaskOccurrencesLive } from './components/TaskOccurrencesLive';
 import { RoutineTasksList } from './components/RoutineTasksList';
 import { Button } from '../../components/ui/Button';
+import { PageHeader } from '../../components/ui/PageHeader';
 import type { RoutineTaskDto, SaveRoutineTaskRequest, RoutineType } from '../../types/routines.types';
 
 export function RoutinesContainer() {
@@ -51,15 +52,15 @@ export function RoutinesContainer() {
 
   return (
     <div className="space-y-8 max-w-7xl mx-auto p-4 md:p-8">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
-        <div>
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 tracking-tight mb-2">Zarządzanie zadaniami</h1>
-          <p className="text-lg text-gray-500">Planuj leki, posiłki i przypomnienia dla swojego podopiecznego.</p>
-        </div>
-        <Button onClick={openModalForNew} className="px-6 py-3">
-          Dodaj zadanie
-        </Button>
-      </div>
+      <PageHeader 
+        title="Zarządzanie zadaniami" 
+        description="Planuj leki, posiłki i przypomnienia dla swojego podopiecznego."
+        action={
+          <Button onClick={openModalForNew} className="px-6 py-3">
+            Dodaj zadanie
+          </Button>
+        }
+      />
 
       <TaskOccurrencesLive 
         seniorId={seniorId}

@@ -4,6 +4,7 @@ import { useSeniors, useCareInvitations } from '../../hooks/queries/useCare';
 import { Button } from '../../components/ui/Button';
 import { LoadMoreButton } from '../../components/ui/LoadMoreButton';
 import { Card, CardHeader, CardTitle, CardContent } from '../../components/ui/Card';
+import { PageHeader } from '../../components/ui/PageHeader';
 import { Badge } from '../../components/ui/Badge';
 import { UserPlus, User, Clock } from 'lucide-react';
 import { InviteModal } from './components/InviteModal';
@@ -34,15 +35,15 @@ export const CareInvitationsContainer: React.FC = () => {
 
   return (
     <div className="space-y-6 max-w-7xl mx-auto p-4 md:p-8">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Podopieczni</h1>
-          <p className="text-gray-500">Zarządzaj swoimi seniorami i zaproszeniami</p>
-        </div>
-        <Button leftIcon={<UserPlus size={18} />} onClick={() => setIsModalOpen(true)}>
-          Dodaj seniora
-        </Button>
-      </div>
+      <PageHeader 
+        title="Podopieczni" 
+        description="Zarządzaj swoimi seniorami i wysłanymi zaproszeniami."
+        action={
+          <Button leftIcon={<UserPlus size={18} />} onClick={() => setIsModalOpen(true)}>
+            Dodaj seniora
+          </Button>
+        }
+      />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
         <Card className="h-full shadow-sm">

@@ -5,6 +5,7 @@ import { useCreateContact, useUpdateContact, useDeleteContact } from '../../hook
 import { ContactModal } from './components/ContactModal';
 import { Button } from '../../components/ui/Button';
 import { LoadMoreButton } from '../../components/ui/LoadMoreButton';
+import { PageHeader } from '../../components/ui/PageHeader';
 import type { ContactDto, SaveContactRequest } from '../../types/contacts.types';
 import { Phone, Edit, Trash2 } from 'lucide-react';
 
@@ -48,11 +49,14 @@ export function ContactsContainer() {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex justify-between items-center">
-        <h1 className="text-2xl font-semibold">Kontakty seniora</h1>
-        <Button onClick={openModalForNew}>Dodaj kontakt</Button>
-      </div>
+    <div className="space-y-6 max-w-7xl mx-auto p-4 md:p-8">
+      <PageHeader 
+        title="Kontakty seniora" 
+        description="Zarządzaj książką adresową i numerami ICE swojego podopiecznego."
+        action={
+          <Button onClick={openModalForNew}>Dodaj kontakt</Button>
+        }
+      />
 
       {isLoading ? (
         <div>Ładowanie kontaktów...</div>

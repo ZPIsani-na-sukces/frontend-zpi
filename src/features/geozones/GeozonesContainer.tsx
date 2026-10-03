@@ -6,6 +6,7 @@ import { HomeAddressForm } from './components/HomeAddressForm';
 import { GeozonesMap } from './components/GeozonesMap';
 import { GeozoneModal } from './components/GeozoneModal';
 import { Button } from '../../components/ui/Button';
+import { PageHeader } from '../../components/ui/PageHeader';
 import { MapPin, Home } from 'lucide-react';
 
 import type { GeoZoneDto, SaveGeoZoneRequest, SaveHomeAddressRequest } from '../../types/geozones.types';
@@ -78,20 +79,18 @@ export const GeozonesContainer: React.FC = () => {
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex justify-between items-center">
-        <div>
-          <h2 className="text-title-large font-bold">Zarządzanie geostrefami</h2>
-          <p className="text-body-medium text-on-surface-variant">
-            Skonfiguruj adres domowy oraz obszary bezpieczne dla seniora.
-          </p>
-        </div>
-        {activeTab === 'geozones' && (
-          <Button onClick={handleOpenCreateModal} className="flex items-center gap-2">
-            Dodaj geostrefę
-          </Button>
-        )}
-      </div>
+    <div className="space-y-6 max-w-7xl mx-auto p-4 md:p-8">
+      <PageHeader 
+        title="Zarządzanie geostrefami" 
+        description="Skonfiguruj adres domowy oraz obszary bezpieczne dla seniora."
+        action={
+          activeTab === 'geozones' && (
+            <Button onClick={handleOpenCreateModal} className="flex items-center gap-2">
+              Dodaj geostrefę
+            </Button>
+          )
+        }
+      />
 
       <div className="flex gap-2">
         <Button
