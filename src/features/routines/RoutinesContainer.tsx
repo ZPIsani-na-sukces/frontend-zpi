@@ -50,10 +50,15 @@ export function RoutinesContainer() {
   };
 
   return (
-    <div className="space-y-8">
-      <div className="flex justify-between items-center">
-        <h1 className="text-2xl font-semibold">Zarządzanie zadaniami</h1>
-        <Button onClick={openModalForNew}>Dodaj zadanie</Button>
+    <div className="space-y-8 max-w-7xl mx-auto p-4 md:p-8">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+        <div>
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 tracking-tight mb-2">Zarządzanie zadaniami</h1>
+          <p className="text-lg text-gray-500">Planuj leki, posiłki i przypomnienia dla swojego podopiecznego.</p>
+        </div>
+        <Button onClick={openModalForNew} className="px-6 py-3">
+          Dodaj zadanie
+        </Button>
       </div>
 
       <TaskOccurrencesLive 
