@@ -1,5 +1,5 @@
-import { Users, Contact, ListTodo } from 'lucide-react';
-import { CareInvitationsPage, ContactsPage, RoutinesPage } from '../../pages';
+import { Users, Contact, ListTodo, MapPin } from 'lucide-react';
+import { CareInvitationsPage, ContactsPage, RoutinesPage, GeozonesPage } from '../../pages';
 import { type SidebarNavItem } from './sidebar.types';
 
 export const navItems: SidebarNavItem[] = [
@@ -17,6 +17,14 @@ export const navItems: SidebarNavItem[] = [
     label: 'Zadania',
     icon: ListTodo,
     component: RoutinesPage,
+    requiresSeniorSelection: true
+  },
+  {
+    id: 'geozones',
+    path: '/geozones',
+    label: 'Geostrefy',
+    icon: MapPin,
+    component: GeozonesPage,
     requiresSeniorSelection: true
   },
   {

@@ -43,7 +43,6 @@ export const CareInvitationsContainer: React.FC = () => {
       </div>
 
       <div className="grid gap-6 md:grid-cols-2">
-        {/* Połączeni seniorzy */}
         <Card>
           <CardHeader>
             <CardTitle className="text-lg flex items-center gap-2">
@@ -86,7 +85,6 @@ export const CareInvitationsContainer: React.FC = () => {
           </CardContent>
         </Card>
 
-        {/* Wysłane zaproszenia */}
         <Card>
           <CardHeader>
             <CardTitle className="text-lg flex items-center gap-2">
