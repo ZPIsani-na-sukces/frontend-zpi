@@ -86,7 +86,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
 
         <div
           className={cn(
-            'relative flex items-center w-full h-14 px-4 rounded-md border transition-all duration-200 ease-in-out',
+            'relative flex items-center w-full h-14 px-4 rounded-xl border transition-all duration-200 ease-in-out',
             stateContainerStyles
           )}
         >

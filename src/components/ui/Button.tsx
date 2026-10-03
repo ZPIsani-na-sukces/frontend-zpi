@@ -33,9 +33,9 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       'inline-flex items-center justify-center font-bold transition-all duration-200 ease-in-out cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed'
 
     const sizeStyles: Record<ButtonSize, string> = {
-      sm: 'h-9 px-3.5 text-label-medium rounded-md gap-1.5',
-      md: 'h-12 px-[22px] text-label-large rounded-lg gap-2',
-      lg: 'h-14 px-7 text-label-large rounded-lg gap-2.5',
+      sm: 'h-9 px-3.5 text-label-medium rounded-lg gap-1.5',
+      md: 'h-12 px-[22px] text-label-large rounded-xl gap-2',
+      lg: 'h-14 px-7 text-label-large rounded-xl gap-2.5',
     }
 
     const variantStyles: Record<ButtonVariant, string> = {

@@ -110,7 +110,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
 
         <div
           className={cn(
-            'flex items-center w-full h-14 px-4 py-2 rounded-md border transition-all duration-200 ease-in-out gap-2',
+            'flex items-center w-full h-14 px-4 py-2 rounded-xl border transition-all duration-200 ease-in-out gap-2',
             stateContainerStyles,
             className
           )}
