@@ -7,6 +7,8 @@ import { Card, CardHeader, CardTitle, CardContent } from '../../components/ui/Ca
 import { Badge } from '../../components/ui/Badge';
 import { UserPlus, User, Clock } from 'lucide-react';
 import { InviteModal } from './components/InviteModal';
+import { SeniorListItem } from './components/SeniorListItem';
+import { InvitationListItem } from './components/InvitationListItem';
 
 export const CareInvitationsContainer: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -43,7 +45,7 @@ export const CareInvitationsContainer: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-        <Card>
+        <Card className="h-full shadow-sm">
           <CardHeader>
             <CardTitle className="text-lg flex items-center gap-2">
               <User size={20} className="text-primary-600" />
@@ -57,22 +59,11 @@ export const CareInvitationsContainer: React.FC = () => {
               </div>
             ) : hasSeniors ? (
               <>
-                <ul className="space-y-3">
+                <ul className="flex flex-col">
                   {seniorsData?.pages.map((page, i) => (
                     <React.Fragment key={i}>
                       {page.items.map((item) => (
-                        <li key={item.relationshipId} className="flex items-center justify-between p-4 bg-gray-50/50 hover:bg-gray-50 rounded-lg border border-gray-200 transition-colors">
-                          <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 rounded-full bg-primary-100 flex items-center justify-center text-primary-700 font-bold text-sm">
-                              {item.senior.firstName.charAt(0)}{item.senior.lastName.charAt(0)}
-                            </div>
-                            <div>
-                              <p className="font-semibold text-gray-900">{item.senior.firstName} {item.senior.lastName}</p>
-                              <p className="text-sm text-gray-500">Aktywny podopieczny</p>
-                            </div>
-                          </div>
-                          <Badge variant="success">Aktywny</Badge>
-                        </li>
+                        <SeniorListItem key={item.relationshipId} item={item} />
                       ))}
                     </React.Fragment>
                   ))}
@@ -87,7 +78,7 @@ export const CareInvitationsContainer: React.FC = () => {
                 )}
               </>
             ) : (
-              <div className="text-center py-8 text-gray-500 border-2 border-dashed border-gray-200 rounded-lg">
+              <div className="text-center py-8 text-gray-500 border-2 border-dashed border-gray-200 rounded-xl bg-gray-50/50">
                 <User className="mx-auto h-10 w-10 text-gray-400 mb-2" />
                 <p>Nie masz jeszcze połączonych seniorów.</p>
               </div>
@@ -95,7 +86,7 @@ export const CareInvitationsContainer: React.FC = () => {
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="h-full shadow-sm">
           <CardHeader>
             <CardTitle className="text-lg flex items-center gap-2">
               <Clock size={20} className="text-orange-500" />
@@ -109,22 +100,11 @@ export const CareInvitationsContainer: React.FC = () => {
               </div>
             ) : hasInvitations ? (
               <>
-                <ul className="space-y-3">
+                <ul className="flex flex-col">
                   {invitationsData?.pages.map((page, i) => (
                     <React.Fragment key={i}>
                       {page.items.map((invitation) => (
-                        <li key={invitation.invitationId} className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 bg-gray-50/50 hover:bg-gray-50 rounded-lg border border-gray-200 gap-3 transition-colors">
-                          <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center text-orange-700 font-bold text-sm">
-                              {invitation.recipient.firstName.charAt(0)}{invitation.recipient.lastName.charAt(0)}
-                            </div>
-                            <div>
-                              <p className="font-semibold text-gray-900">{invitation.recipient.firstName} {invitation.recipient.lastName}</p>
-                              <p className="text-sm text-gray-500">Wysłano: {new Date(invitation.createdAt).toLocaleDateString()}</p>
-                            </div>
-                          </div>
-                          <Badge variant="warning">Oczekujące</Badge>
-                        </li>
+                        <InvitationListItem key={invitation.invitationId} invitation={invitation} />
                       ))}
                     </React.Fragment>
                   ))}
@@ -139,7 +119,7 @@ export const CareInvitationsContainer: React.FC = () => {
                 )}
               </>
             ) : (
-              <div className="text-center py-8 text-gray-500 border-2 border-dashed border-gray-200 rounded-lg">
+              <div className="text-center py-8 text-gray-500 border-2 border-dashed border-gray-200 rounded-xl bg-gray-50/50">
                 <Clock className="mx-auto h-10 w-10 text-gray-400 mb-2" />
                 <p>Brak oczekujących zaproszeń.</p>
               </div>
