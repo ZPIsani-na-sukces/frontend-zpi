@@ -11,6 +11,8 @@ import { MapPin, Home } from 'lucide-react';
 
 import type { GeoZoneDto, SaveGeoZoneRequest, SaveHomeAddressRequest } from '../../types/geozones.types';
 
+import { PageLayout } from '../../components/layout/PageLayout';
+
 export const GeozonesContainer: React.FC = () => {
   const { activeSenior } = useActiveSenior();
   const seniorId = activeSenior?.senior.userId;
@@ -79,7 +81,7 @@ export const GeozonesContainer: React.FC = () => {
   }
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto p-4 md:p-8">
+    <PageLayout>
       <PageHeader 
         title="Zarządzanie geostrefami" 
         description="Skonfiguruj adres domowy oraz obszary bezpieczne dla seniora."
@@ -137,6 +139,6 @@ export const GeozonesContainer: React.FC = () => {
         initialData={editingZone}
         isLoading={createMutation.isPending || updateMutation.isPending}
       />
-    </div>
+    </PageLayout>
   );
 };

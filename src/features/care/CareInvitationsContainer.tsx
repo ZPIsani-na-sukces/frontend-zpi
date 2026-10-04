@@ -11,6 +11,8 @@ import { InviteModal } from './components/InviteModal';
 import { SeniorListItem } from './components/SeniorListItem';
 import { InvitationListItem } from './components/InvitationListItem';
 
+import { PageLayout } from '../../components/layout/PageLayout';
+
 export const CareInvitationsContainer: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -34,7 +36,7 @@ export const CareInvitationsContainer: React.FC = () => {
   const hasInvitations = invitationsData?.pages?.[0]?.items?.length ? invitationsData.pages[0].items.length > 0 : false;
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto p-4 md:p-8">
+    <PageLayout>
       <PageHeader 
         title="Podopieczni" 
         description="Zarządzaj swoimi seniorami i wysłanymi zaproszeniami."
@@ -130,6 +132,6 @@ export const CareInvitationsContainer: React.FC = () => {
       </div>
 
       <InviteModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
-    </div>
+    </PageLayout>
   );
 };

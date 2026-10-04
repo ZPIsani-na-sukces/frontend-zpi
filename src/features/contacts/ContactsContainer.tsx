@@ -9,6 +9,7 @@ import { PageHeader } from '../../components/ui/PageHeader';
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell, TableEmpty } from '../../components/ui/Table';
 import type { ContactDto, SaveContactRequest } from '../../types/contacts.types';
 import { Phone, Edit, Trash2 } from 'lucide-react';
+import { PageLayout } from '../../components/layout/PageLayout';
 
 export function ContactsContainer() {
   const { activeSenior } = useActiveSenior();
@@ -50,7 +51,7 @@ export function ContactsContainer() {
   };
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto p-4 md:p-8">
+    <PageLayout>
       <PageHeader 
         title="Kontakty seniora" 
         description="Zarządzaj książką adresową i numerami ICE swojego podopiecznego."
@@ -143,6 +144,6 @@ export function ContactsContainer() {
         onSave={handleSaveContact}
         contact={editingContact}
       />
-    </div>
+    </PageLayout>
   );
 }

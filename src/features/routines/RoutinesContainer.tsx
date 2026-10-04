@@ -9,6 +9,8 @@ import { Button } from '../../components/ui/Button';
 import { PageHeader } from '../../components/ui/PageHeader';
 import type { RoutineTaskDto, SaveRoutineTaskRequest, RoutineType } from '../../types/routines.types';
 
+import { PageLayout } from '../../components/layout/PageLayout';
+
 export function RoutinesContainer() {
   const { activeSenior } = useActiveSenior();
   const seniorId = activeSenior?.senior.userId;
@@ -51,7 +53,7 @@ export function RoutinesContainer() {
   };
 
   return (
-    <div className="space-y-8 max-w-7xl mx-auto p-4 md:p-8">
+    <PageLayout>
       <PageHeader 
         title="Zarządzanie zadaniami" 
         description="Planuj leki, posiłki i przypomnienia dla swojego podopiecznego."
@@ -84,6 +86,6 @@ export function RoutinesContainer() {
         onSave={handleSaveTask}
         task={editingTask}
       />
-    </div>
+    </PageLayout>
   );
 }
