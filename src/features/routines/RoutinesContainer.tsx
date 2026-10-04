@@ -7,6 +7,7 @@ import { TaskOccurrencesLive } from './components/TaskOccurrencesLive';
 import { RoutineTasksList } from './components/RoutineTasksList';
 import { Button } from '../../components/ui/Button';
 import { PageHeader } from '../../components/ui/PageHeader';
+import { CalendarClock, ListTodo } from 'lucide-react';
 import type { RoutineTaskDto, SaveRoutineTaskRequest, RoutineType } from '../../types/routines.types';
 
 import { PageLayout } from '../../components/layout/PageLayout';
@@ -17,6 +18,7 @@ export function RoutinesContainer() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingTask, setEditingTask] = useState<RoutineTaskDto | null>(null);
   const [activeTab, setActiveTab] = useState<RoutineType | 'all'>('all');
+  const [activeViewTab, setActiveViewTab] = useState<'live' | 'list'>('live');
 
   const { data: tasksData, isLoading: tasksLoading, fetchNextPage, hasNextPage, isFetchingNextPage } = useRoutineTasks(seniorId, activeTab === 'all' ? undefined : activeTab, true);
   
@@ -58,27 +60,54 @@ export function RoutinesContainer() {
         title="Zarządzanie zadaniami" 
         description="Planuj leki, posiłki i przypomnienia dla swojego podopiecznego."
         action={
-          <Button onClick={openModalForNew} className="px-6 py-3">
-            Dodaj zadanie
-          </Button>
+          activeViewTab === 'list' && (
+            <Button onClick={openModalForNew} className="px-6 py-3">
+              Dodaj zadanie
+            </Button>
+          )
         }
       />
 
-      <TaskOccurrencesLive 
-        seniorId={seniorId}
-      />
+      <div className="flex gap-2">
+        <Button
+          variant={activeViewTab === 'live' ? 'primary' : 'secondary'}
+          size="lg"
+          leftIcon={<CalendarClock className="w-5 h-5" />}
+          onClick={() => setActiveViewTab('live')}
+          className="flex-1"
+        >
+          Realizacja zadań
+        </Button>
+        <Button
+          variant={activeViewTab === 'list' ? 'primary' : 'secondary'}
+          size="lg"
+          leftIcon={<ListTodo className="w-5 h-5" />}
+          onClick={() => setActiveViewTab('list')}
+          className="flex-1"
+        >
+          Zasady realizacji zadań seniora
+        </Button>
+      </div>
 
-      <RoutineTasksList
-        isLoading={tasksLoading}
-        data={tasksData}
-        fetchNextPage={fetchNextPage}
-        hasNextPage={hasNextPage}
-        isFetchingNextPage={isFetchingNextPage}
-        activeTab={activeTab}
-        onTabChange={setActiveTab}
-        onEdit={openModalForEdit}
-        onDelete={handleDelete}
-      />
+      {activeViewTab === 'live' && (
+        <TaskOccurrencesLive 
+          seniorId={seniorId}
+        />
+      )}
+
+      {activeViewTab === 'list' && (
+        <RoutineTasksList
+          isLoading={tasksLoading}
+          data={tasksData}
+          fetchNextPage={fetchNextPage}
+          hasNextPage={hasNextPage}
+          isFetchingNextPage={isFetchingNextPage}
+          activeTab={activeTab}
+          onTabChange={setActiveTab}
+          onEdit={openModalForEdit}
+          onDelete={handleDelete}
+        />
+      )}
 
       <RoutineModal
         isOpen={isModalOpen}
