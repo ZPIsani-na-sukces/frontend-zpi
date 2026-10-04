@@ -65,9 +65,9 @@ export function RoutineTasksList({
                     {page.items.map((task: RoutineTaskDto) => (
                       <TableRow key={task.taskId}>
                         <TableCell>
-                          <div className="font-semibold text-gray-900">{task.title}</div>
+                          <div className="text-label-large text-gray-900">{task.title}</div>
                           {task.instructions && (
-                            <div className="text-sm text-gray-500 line-clamp-1">{task.instructions}</div>
+                            <div className="text-body-small text-gray-500 line-clamp-1">{task.instructions}</div>
                           )}
                         </TableCell>
                         <TableCell className="text-gray-600 font-medium">

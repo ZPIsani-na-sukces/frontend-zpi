@@ -51,7 +51,7 @@ export const Default: Story = {
 }
 
 export const Sizes: Story = {
-  render: (args) => {
+  render: () => {
     const [openModal, setOpenModal] = useState<string | null>(null)
     return (
       <div className="flex gap-4">

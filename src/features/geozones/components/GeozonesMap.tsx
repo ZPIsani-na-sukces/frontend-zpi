@@ -34,14 +34,14 @@ export const GeozonesMap: React.FC<GeozonesMapProps> = ({
           <div className="flex items-center gap-3 p-3 rounded-lg bg-primary/5 border border-primary/15">
             <Home className="w-4 h-4 text-primary shrink-0" />
             <div className="min-w-0">
-              <span className="text-sm font-medium text-on-surface">Adres domowy</span>
-              <p className="text-sm text-on-surface-variant truncate">{homeAddress.formattedAddress}</p>
+              <span className="text-label-medium text-on-surface">Adres domowy</span>
+              <p className="text-body-small text-on-surface-variant truncate">{homeAddress.formattedAddress}</p>
             </div>
           </div>
         )}
 
         {geozones.length === 0 ? (
-          <p className="text-sm text-on-surface-variant text-center py-4">
+          <p className="text-body-medium text-on-surface-variant text-center py-4">
             Brak zdefiniowanych stref. Kliknij „Dodaj geostrefę", aby utworzyć pierwszą.
           </p>
         ) : (

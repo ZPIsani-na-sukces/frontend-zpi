@@ -42,7 +42,7 @@ export const TableHead = React.forwardRef<HTMLTableCellElement, React.ThHTMLAttr
   ({ className = '', ...props }, ref) => (
     <th
       ref={ref}
-      className={`px-4 md:px-6 py-4 text-sm font-semibold text-gray-500 align-middle ${className}`}
+      className={`px-4 md:px-6 py-4 text-label-medium text-gray-500 align-middle ${className}`}
       {...props}
     />
   )
@@ -53,7 +53,7 @@ export const TableCell = React.forwardRef<HTMLTableCellElement, React.TdHTMLAttr
   ({ className = '', ...props }, ref) => (
     <td
       ref={ref}
-      className={`px-4 md:px-6 py-4 align-middle text-gray-700 ${className}`}
+      className={`px-4 md:px-6 py-4 align-middle text-body-medium text-gray-700 ${className}`}
       {...props}
     />
   )
@@ -73,8 +73,8 @@ export function TableEmpty({ colSpan, title, description, icon }: TableEmptyProp
       <td colSpan={colSpan} className="px-6 py-16 text-center">
         <div className="text-gray-500 border-2 border-dashed border-gray-200 rounded-xl bg-gray-50/50 max-w-sm mx-auto p-6 flex flex-col items-center justify-center">
           {icon && <div className="mb-4 text-gray-400">{icon}</div>}
-          <p className="font-medium text-gray-900 mb-1">{title}</p>
-          {description && <p className="text-sm">{description}</p>}
+          <p className="text-title-small text-gray-900 mb-1">{title}</p>
+          {description && <p className="text-body-small">{description}</p>}
         </div>
       </td>
     </tr>

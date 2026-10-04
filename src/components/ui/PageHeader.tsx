@@ -12,11 +12,11 @@ export const PageHeader: React.FC<PageHeaderProps> = ({ title, description, acti
   return (
     <div className={cn("flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8", className)}>
       <div className="max-w-2xl">
-        <h1 className="text-3xl md:text-4xl font-bold text-gray-900 tracking-tight mb-2">
+        <h1 className="text-headline-large text-on-surface mb-2">
           {title}
         </h1>
         {description && (
-          <p className="text-base md:text-lg text-gray-500">
+          <p className="text-body-large text-on-surface-variant text-gray-500">
             {description}
           </p>
         )}
@@ -29,3 +29,4 @@ export const PageHeader: React.FC<PageHeaderProps> = ({ title, description, acti
     </div>
   );
 };
+

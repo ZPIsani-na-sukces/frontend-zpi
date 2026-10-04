@@ -27,7 +27,7 @@ export const GeozoneListItem: React.FC<GeozoneListItemProps> = ({ zone, onEdit, 
         />
         <div className="min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="font-medium text-on-surface truncate">{zone.name}</span>
+            <span className="text-label-large text-on-surface truncate">{zone.name}</span>
             {!zone.isActive && <Badge variant="neutral" size="sm">Nieaktywna</Badge>}
             {zone.smsOnExitEnabled && (
               <Badge variant="primary" size="sm" icon={<MessageSquare className="w-3 h-3" />}>
@@ -35,7 +35,7 @@ export const GeozoneListItem: React.FC<GeozoneListItemProps> = ({ zone, onEdit, 
               </Badge>
             )}
           </div>
-          <span className="text-sm text-on-surface-variant">
+          <span className="text-body-small text-on-surface-variant">
             Promień: {zone.radiusMeters}m
           </span>
         </div>

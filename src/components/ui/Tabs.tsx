@@ -23,7 +23,7 @@ export const Tabs: React.FC<TabsProps> = ({ tabs, activeTab, onChange, className
             key={tab.id}
             onClick={() => onChange(tab.id)}
             className={cn(
-              "px-5 py-2 text-sm font-semibold rounded-xl transition-all duration-200 ease-in-out",
+              "px-5 py-2 text-label-medium rounded-xl transition-all duration-200 ease-in-out",
               isActive 
                 ? "bg-white text-primary-700 shadow-sm ring-1 ring-black/5" 
                 : "text-gray-500 hover:text-gray-900 hover:bg-gray-200/50"

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import { Badge } from '../../components/ui/Badge'
-import { CheckCircle2, AlertTriangle, AlertCircle, Info } from 'lucide-react'
+import { CheckCircle2 } from 'lucide-react'
 
 const meta: Meta<typeof Badge> = {
   title: 'UI/Badge',

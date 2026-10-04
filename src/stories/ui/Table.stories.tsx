@@ -28,7 +28,7 @@ export const Default: Story = {
           <TableRow>
             <TableCell>
               <div className="font-semibold text-gray-900">Poranne leki</div>
-              <div className="text-sm text-gray-500">Przed śniadaniem</div>
+              <div className="text-body-small text-gray-500">Przed śniadaniem</div>
             </TableCell>
             <TableCell className="font-medium">Leki</TableCell>
             <TableCell className="font-medium">08:00</TableCell>
@@ -44,7 +44,7 @@ export const Default: Story = {
           <TableRow>
             <TableCell>
               <div className="font-semibold text-gray-900">Obiad</div>
-              <div className="text-sm text-gray-500">Zupa i drugie danie</div>
+              <div className="text-body-small text-gray-500">Zupa i drugie danie</div>
             </TableCell>
             <TableCell className="font-medium">Posiłki</TableCell>
             <TableCell className="font-medium">13:30</TableCell>

@@ -82,9 +82,9 @@ export function ContactsContainer() {
                     {page.items.map((contact: ContactDto) => (
                       <TableRow key={contact.contactId}>
                         <TableCell>
-                          <div className="font-medium text-gray-900">{contact.displayName}</div>
+                          <div className="text-label-large text-gray-900">{contact.displayName}</div>
                           {(contact.firstName || contact.lastName) && (
-                            <div className="text-sm text-gray-500">
+                            <div className="text-body-small text-gray-500">
                               {contact.firstName} {contact.lastName}
                             </div>
                           )}

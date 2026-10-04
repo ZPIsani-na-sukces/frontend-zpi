@@ -144,7 +144,7 @@ export const HomeAddressForm: React.FC<HomeAddressFormProps> = ({
             <div className="space-y-4 flex flex-col h-full">
               <div className="flex-1 min-h-[250px] border border-black/10 rounded-lg overflow-hidden relative z-0 flex flex-col items-center justify-center bg-surface-variant/20">
               {!showMap ? (
-                <div className="text-center p-4 text-on-surface-variant text-sm">
+                <div className="text-center p-4 text-on-surface-variant text-body-medium">
                   <MapPin className="w-8 h-8 mx-auto mb-2 opacity-50" />
                   Użyj przycisku obok, aby zlokalizować wpisany adres, lub ustaw współrzędne domyślne.
                 </div>

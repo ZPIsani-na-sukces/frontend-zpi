@@ -10,14 +10,14 @@ export const InvitationListItem: React.FC<InvitationListItemProps> = ({ invitati
   return (
     <li className="group flex flex-col sm:flex-row sm:items-center justify-between py-4 border-b border-gray-100 last:border-0 hover:bg-gray-50/80 transition-all px-3 -mx-3 rounded-xl gap-3">
       <div className="flex items-center gap-4">
-        <div className="w-12 h-12 rounded-full bg-orange-100 flex items-center justify-center text-orange-700 font-bold text-lg shrink-0">
+        <div className="w-12 h-12 rounded-full bg-orange-100 flex items-center justify-center text-orange-700 text-title-medium shrink-0">
           {invitation.recipient.firstName.charAt(0)}{invitation.recipient.lastName.charAt(0)}
         </div>
         <div className="flex flex-col">
-          <p className="font-semibold text-gray-900 text-base">
+          <p className="text-label-large text-gray-900">
             {invitation.recipient.firstName} {invitation.recipient.lastName}
           </p>
-          <p className="text-sm text-gray-500 font-medium mt-0.5">
+          <p className="text-body-small text-gray-500 mt-0.5">
             Wysłano: {new Date(invitation.createdAt).toLocaleDateString()}
           </p>
         </div>

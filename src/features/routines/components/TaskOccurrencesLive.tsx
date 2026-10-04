@@ -43,7 +43,7 @@ export function TaskOccurrencesLive({ seniorId }: TaskOccurrencesLiveProps) {
   return (
     <Card>
       <CardHeader className="flex-row justify-between items-center pb-4">
-        <CardTitle className="text-xl">Realizacja zadań</CardTitle>
+        <CardTitle >Realizacja zadań</CardTitle>
         <div className="flex items-center gap-2">
             {!isToday && (
             <Button variant="text" size="sm" onClick={handleToday} className="mr-2">
@@ -53,7 +53,7 @@ export function TaskOccurrencesLive({ seniorId }: TaskOccurrencesLiveProps) {
           <Button variant="secondary" size="sm" onClick={handlePrevDay} className="px-2">
             <ChevronLeft className="w-5 h-5" />
           </Button>
-          <span className="text-sm font-semibold w-24 text-center text-gray-900">{dateLabel}</span>
+          <span className="text-label-medium w-24 text-center text-gray-900">{dateLabel}</span>
           <Button variant="secondary" size="sm" onClick={handleNextDay} className="px-2">
             <ChevronRight className="w-5 h-5" />
           </Button>
@@ -75,8 +75,8 @@ export function TaskOccurrencesLive({ seniorId }: TaskOccurrencesLiveProps) {
                       return (
                           <li key={occ.occurrenceId} className="flex items-center justify-between py-4 border-b border-gray-100 last:border-0 hover:bg-gray-50/80 transition-all px-3 -mx-3 rounded-xl">
                               <div className="flex flex-col">
-                                  <div className="font-semibold text-gray-900 text-base">{time} - {occ.title}</div>
-                                  <div className="text-sm text-gray-500 font-medium mt-0.5">{translateType(occ.type)}</div>
+                                  <div className="text-label-large text-gray-900">{time} - {occ.title}</div>
+                                  <div className="text-body-small text-gray-500 mt-0.5">{translateType(occ.type)}</div>
                               </div>
                               <div className="shrink-0">{getStatusBadge(occ.status)}</div>
                           </li>
@@ -96,8 +96,8 @@ export function TaskOccurrencesLive({ seniorId }: TaskOccurrencesLiveProps) {
             </>
         ) : (
             <div className="text-center py-10 px-4 bg-gray-50/50 rounded-xl border-2 border-dashed border-gray-200">
-                <p className="font-medium text-gray-900 mb-1">Brak zadań na ten dzień</p>
-                <p className="text-sm text-gray-500">Wybierz inną datę, aby zobaczyć plan.</p>
+                <p className="text-title-small text-gray-900 mb-1">Brak zadań na ten dzień</p>
+                <p className="text-body-small text-gray-500">Wybierz inną datę, aby zobaczyć plan.</p>
             </div>
         )}
       </CardContent>

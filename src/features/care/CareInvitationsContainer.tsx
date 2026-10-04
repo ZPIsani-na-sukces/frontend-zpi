@@ -5,7 +5,7 @@ import { Button } from '../../components/ui/Button';
 import { LoadMoreButton } from '../../components/ui/LoadMoreButton';
 import { Card, CardHeader, CardTitle, CardContent } from '../../components/ui/Card';
 import { PageHeader } from '../../components/ui/PageHeader';
-import { Badge } from '../../components/ui/Badge';
+
 import { UserPlus, User, Clock } from 'lucide-react';
 import { InviteModal } from './components/InviteModal';
 import { SeniorListItem } from './components/SeniorListItem';
@@ -50,7 +50,7 @@ export const CareInvitationsContainer: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
         <Card className="h-full shadow-sm">
           <CardHeader>
-            <CardTitle className="text-lg flex items-center gap-2">
+            <CardTitle className="flex items-center gap-2">
               <User size={20} className="text-primary-600" />
               Twoi seniorzy
             </CardTitle>
@@ -91,7 +91,7 @@ export const CareInvitationsContainer: React.FC = () => {
 
         <Card className="h-full shadow-sm">
           <CardHeader>
-            <CardTitle className="text-lg flex items-center gap-2">
+            <CardTitle className="flex items-center gap-2">
               <Clock size={20} className="text-orange-500" />
               Oczekujące zaproszenia
             </CardTitle>
