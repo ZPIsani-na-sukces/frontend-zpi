@@ -106,7 +106,8 @@ export const LoadingWithIcon: Story = {
   },
 }
 
-export const AllVariants: Story = {
+
+export const AllStates: Story = {
   render: () => (
     <div className="flex flex-col gap-4">
       <div className="flex gap-4 items-center">

@@ -80,3 +80,23 @@ export const Small: Story = {
     size: 'sm',
   },
 }
+
+export const AllStates: Story = {
+  render: () => (
+    <div className="flex flex-col gap-4">
+      <div className="flex gap-4 items-center">
+        <Badge variant="primary">Primary</Badge>
+        <Badge variant="secondary">Secondary</Badge>
+        <Badge variant="success">Success</Badge>
+        <Badge variant="warning">Warning</Badge>
+        <Badge variant="error">Error</Badge>
+        <Badge variant="neutral">Neutral</Badge>
+      </div>
+      <div className="flex gap-4 items-center">
+        <Badge size="sm">Small</Badge>
+        <Badge size="md">Medium</Badge>
+        <Badge variant="success" icon={<CheckCircle2 className="w-4 h-4" />}>With Icon</Badge>
+      </div>
+    </div>
+  ),
+}

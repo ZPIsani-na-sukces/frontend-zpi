@@ -87,3 +87,30 @@ export const EmptyState: Story = {
     </div>
   ),
 };
+
+export const AllStates: Story = {
+  render: () => (
+    <div className="flex flex-col gap-8">
+      <div className="border rounded-xl">
+        <Table>
+          <TableHeader>
+            <TableRow><TableHead>Header 1</TableHead><TableHead>Header 2</TableHead></TableRow>
+          </TableHeader>
+          <TableBody>
+            <TableRow><TableCell>Cell 1</TableCell><TableCell>Cell 2</TableCell></TableRow>
+          </TableBody>
+        </Table>
+      </div>
+      <div className="border rounded-xl">
+        <Table>
+          <TableHeader>
+            <TableRow><TableHead>Header 1</TableHead><TableHead>Header 2</TableHead></TableRow>
+          </TableHeader>
+          <TableBody>
+            <TableEmpty colSpan={2} title="Empty State" description="No data available" />
+          </TableBody>
+        </Table>
+      </div>
+    </div>
+  ),
+}

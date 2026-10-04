@@ -90,3 +90,14 @@ export const WithoutFooter: Story = {
     ),
   },
 }
+
+export const AllStates: Story = {
+  render: () => {
+    return (
+      <div className="p-4 border border-dashed text-center">
+        <p>Modal states are best viewed individually as they overlay the screen.</p>
+        <p>See Default, Sizes, and WithoutFooter stories.</p>
+      </div>
+    )
+  },
+}

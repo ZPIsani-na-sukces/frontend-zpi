@@ -41,3 +41,12 @@ export const ManyTabs: Story = {
     activeTab: '1',
   },
 }
+
+export const AllStates: Story = {
+  render: () => (
+    <div className="flex flex-col gap-8">
+      <Tabs tabs={[{ id: '1', label: 'Tab 1' }, { id: '2', label: 'Tab 2' }]} activeTab="1" onChange={() => {}} />
+      <Tabs tabs={[{ id: '1', label: 'Many 1' }, { id: '2', label: 'Many 2' }, { id: '3', label: 'Many 3' }]} activeTab="2" onChange={() => {}} />
+    </div>
+  ),
+}

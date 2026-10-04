@@ -48,3 +48,17 @@ export const LongDescription: Story = {
     ),
   },
 }
+
+export const AllStates: Story = {
+  render: () => (
+    <div className="flex flex-col gap-8 bg-surface p-4">
+      <PageHeader title="Default Header" description="This is a default page header." />
+      <PageHeader title="Title Only" />
+      <PageHeader 
+        title="With Action" 
+        description="Header with an action button." 
+        action={<Button>Action</Button>} 
+      />
+    </div>
+  ),
+}

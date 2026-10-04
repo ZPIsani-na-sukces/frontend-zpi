@@ -77,3 +77,29 @@ export const StrongShadow: Story = {
     bordered: true,
   },
 }
+
+export const AllStates: Story = {
+  render: () => (
+    <div className="flex flex-col gap-6">
+      <Card className="w-[350px]" shadow="sm" bordered={true}>
+        <CardHeader>
+          <CardTitle>Standard Card</CardTitle>
+          <CardDescription>With border and small shadow.</CardDescription>
+        </CardHeader>
+        <CardContent><p>Content</p></CardContent>
+      </Card>
+      <Card className="w-[350px]" shadow="md" bordered={false}>
+        <CardHeader>
+          <CardTitle>No Border</CardTitle>
+        </CardHeader>
+        <CardContent><p>Content</p></CardContent>
+      </Card>
+      <Card className="w-[350px]" shadow="lg" bordered={true}>
+        <CardHeader>
+          <CardTitle>Strong Shadow</CardTitle>
+        </CardHeader>
+        <CardContent><p>Content</p></CardContent>
+      </Card>
+    </div>
+  ),
+}

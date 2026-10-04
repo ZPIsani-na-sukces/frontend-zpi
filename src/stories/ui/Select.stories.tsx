@@ -71,3 +71,18 @@ export const WithOptionalTag: Story = {
     optionalTag: 'Optional',
   },
 }
+
+export const AllStates: Story = {
+  render: () => {
+    const opts = [{ value: '1', label: 'Option 1' }, { value: '2', label: 'Option 2' }]
+    return (
+      <div className="flex flex-col gap-4 max-w-md">
+        <Select label="Default" options={opts} placeholder="Select..." />
+        <Select label="Error" options={opts} errorText="Error message" />
+        <Select label="Success" options={opts} isSuccess successText="Success message" />
+        <Select label="Disabled" options={opts} disabled />
+        <Select label="With Optional Tag" options={opts} optionalTag="Optional" />
+      </div>
+    )
+  },
+}

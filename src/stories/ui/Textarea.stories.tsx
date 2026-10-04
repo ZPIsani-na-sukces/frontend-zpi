@@ -85,3 +85,15 @@ export const OptionalField: Story = {
     rows: 3,
   },
 }
+
+export const AllStates: Story = {
+  render: () => (
+    <div className="flex flex-col gap-4 max-w-md">
+      <Textarea label="Default" placeholder="Placeholder..." />
+      <Textarea label="Error" defaultValue="Invalid" errorText="Error message" />
+      <Textarea label="Success" defaultValue="Valid" isSuccess successText="Success message" />
+      <Textarea label="Disabled" defaultValue="Disabled" disabled />
+      <Textarea label="Read Only" defaultValue="Read Only" readOnly />
+    </div>
+  ),
+}

@@ -61,3 +61,16 @@ export const DisabledChecked: Story = {
     description: 'This option is checked but cannot be changed.',
   },
 }
+
+export const AllStates: Story = {
+  render: () => (
+    <div className="flex flex-col gap-4">
+      <Checkbox label="Default" />
+      <Checkbox label="Checked" defaultChecked />
+      <Checkbox label="With Description" description="This is a description" defaultChecked />
+      <Checkbox label="Error State" errorText="This is an error" />
+      <Checkbox label="Disabled" disabled />
+      <Checkbox label="Disabled Checked" disabled defaultChecked />
+    </div>
+  ),
+}

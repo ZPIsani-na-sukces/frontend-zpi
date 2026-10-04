@@ -97,3 +97,16 @@ export const ReadOnly: Story = {
     defaultValue: 'Read only value',
   },
 }
+
+export const AllStates: Story = {
+  render: () => (
+    <div className="flex flex-col gap-4 max-w-md">
+      <Input label="Default" placeholder="Placeholder" />
+      <Input label="Error" defaultValue="Invalid" errorText="Error message" />
+      <Input label="Success" defaultValue="Valid" isSuccess successText="Success message" />
+      <Input label="Disabled" defaultValue="Disabled" disabled />
+      <Input label="Read Only" defaultValue="Read Only" readOnly />
+      <Input label="With Character Count" showCharacterCount maxLength={100} defaultValue="Hello" />
+    </div>
+  ),
+}
