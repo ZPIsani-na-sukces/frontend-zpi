@@ -101,7 +101,7 @@ export const GeozoneModal: React.FC<GeozoneModalProps> = ({
         />
         
         <div className="space-y-2">
-          <label className="text-sm font-medium text-on-surface">Środek strefy na mapie (kliknij, aby zmienić)</label>
+          <label className="text-label-medium text-on-surface">Środek strefy na mapie (kliknij, aby zmienić)</label>
           <div className="h-48 border border-black/10 rounded-lg overflow-hidden relative z-0">
             {isOpen && (
               <MapContainer 
@@ -121,7 +121,7 @@ export const GeozoneModal: React.FC<GeozoneModalProps> = ({
               </MapContainer>
             )}
           </div>
-          <p className="text-xs text-on-surface-variant">Obecnie wybrano: {formData.center.latitude.toFixed(4)}, {formData.center.longitude.toFixed(4)}</p>
+          <p className="text-caption text-on-surface-variant">Obecnie wybrano: {formData.center.latitude.toFixed(4)}, {formData.center.longitude.toFixed(4)}</p>
         </div>
 
         <div className="pt-2">

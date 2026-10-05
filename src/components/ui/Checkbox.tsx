@@ -52,7 +52,7 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
             />
             <div
               className={cn(
-                'w-5 h-5 rounded-sm border transition-all duration-200 ease-in-out flex items-center justify-center bg-surface',
+                'w-5 h-5 rounded-md border transition-all duration-200 ease-in-out flex items-center justify-center bg-surface',
                 isError ? 'border-error' : 'border-input-border-subtle group-hover:border-primary',
                 'peer-checked:bg-primary peer-checked:border-primary peer-checked:text-on-primary',
                 'peer-focus-visible:ring-2 peer-focus-visible:ring-primary-variant peer-focus-visible:ring-offset-2',

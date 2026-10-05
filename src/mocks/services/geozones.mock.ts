@@ -36,7 +36,7 @@ export const geozonesMockService = {
     });
   },
 
-  detectAddress: async (seniorId: string, data: DetectAddressRequest): Promise<DetectedAddressDto> => {
+  detectAddress: async (_seniorId: string, data: DetectAddressRequest): Promise<DetectedAddressDto> => {
     return withDelay(() => {
       return {
         displayName: 'Test Address',

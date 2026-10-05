@@ -25,7 +25,7 @@ export const Badge: React.FC<BadgeProps> = ({
   icon,
   ...props
 }) => {
-  const baseStyles = 'inline-flex items-center font-bold select-none rounded-full'
+  const baseStyles = 'inline-flex items-center font-bold select-none rounded-full border'
 
   const sizeStyles: Record<BadgeSize, string> = {
     sm: 'text-label-small px-2 py-0.5 gap-1',
@@ -33,12 +33,12 @@ export const Badge: React.FC<BadgeProps> = ({
   }
 
   const variantStyles: Record<BadgeVariant, string> = {
-    primary: 'bg-primary/10 text-primary border border-primary/20',
-    secondary: 'bg-secondary/15 text-secondary-variant border border-secondary/30',
-    success: 'bg-success/10 text-success border border-success/20',
-    warning: 'bg-warning/20 text-warning-variant border border-warning/40',
-    error: 'bg-error/10 text-error border border-error/20',
-    neutral: 'bg-input-border-disabled text-on-surface border border-input-border-subtle',
+    primary: 'bg-primary-50 text-primary-700 border-primary-200 shadow-sm',
+    secondary: 'bg-secondary-50 text-secondary-800 border-secondary-200 shadow-sm',
+    success: 'bg-green-50 text-green-700 border-green-200 shadow-sm',
+    warning: 'bg-orange-50 text-orange-800 border-orange-200 shadow-sm',
+    error: 'bg-red-50 text-red-700 border-red-200 shadow-sm',
+    neutral: 'bg-gray-50 text-gray-700 border-gray-200 shadow-sm',
   }
 
   return (

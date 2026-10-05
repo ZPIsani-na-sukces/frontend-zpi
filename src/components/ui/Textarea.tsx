@@ -102,7 +102,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
 
         <div
           className={cn(
-            'flex w-full p-3 rounded-md border transition-all duration-200 ease-in-out',
+            'flex w-full p-3 rounded-xl border transition-all duration-200 ease-in-out',
             stateContainerStyles
           )}
         >
