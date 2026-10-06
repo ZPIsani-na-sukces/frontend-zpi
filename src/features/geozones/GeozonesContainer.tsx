@@ -6,7 +6,9 @@ import { HomeAddressForm } from './components/HomeAddressForm';
 import { GeozonesMap } from './components/GeozonesMap';
 import { GeozoneModal } from './components/GeozoneModal';
 import { Button } from '../../components/ui/Button';
+import { ConfirmDialog } from '../../components/ui/ConfirmDialog';
 import { PageHeader } from '../../components/ui/PageHeader';
+import { ButtonTabs } from '../../components/ui/ButtonTabs';
 import { MapPin, Home } from 'lucide-react';
 
 import type { GeoZoneDto, SaveGeoZoneRequest, SaveHomeAddressRequest } from '../../types/geozones.types';
@@ -27,6 +29,7 @@ export const GeozonesContainer: React.FC = () => {
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingZone, setEditingZone] = useState<GeoZoneDto | undefined>(undefined);
+  const [zoneToDelete, setZoneToDelete] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<'geozones' | 'home'>('geozones');
 
   const handleOpenCreateModal = () => {
@@ -61,10 +64,19 @@ export const GeozonesContainer: React.FC = () => {
   };
 
   const handleDeleteGeozone = (zoneId: string) => {
-    if (!seniorId) return;
-    if (window.confirm('Czy na pewno chcesz usunąć tę strefę?')) {
-      deleteMutation.mutate({ seniorId, zoneId });
-    }
+    setZoneToDelete(zoneId);
+  };
+
+  const handleConfirmDeleteZone = () => {
+    if (!seniorId || !zoneToDelete) return;
+    deleteMutation.mutate(
+      { seniorId, zoneId: zoneToDelete },
+      {
+        onSuccess: () => {
+          setZoneToDelete(null);
+        }
+      }
+    );
   };
 
   const handleSaveHomeAddress = (data: SaveHomeAddressRequest) => {
@@ -94,26 +106,14 @@ export const GeozonesContainer: React.FC = () => {
         }
       />
 
-      <div className="flex gap-2">
-        <Button
-          variant={activeTab === 'geozones' ? 'primary' : 'secondary'}
-          size="lg"
-          leftIcon={<MapPin className="w-5 h-5" />}
-          onClick={() => setActiveTab('geozones')}
-          className="flex-1"
-        >
-          Geostrefy
-        </Button>
-        <Button
-          variant={activeTab === 'home' ? 'primary' : 'secondary'}
-          size="lg"
-          leftIcon={<Home className="w-5 h-5" />}
-          onClick={() => setActiveTab('home')}
-          className="flex-1"
-        >
-          Adres domowy
-        </Button>
-      </div>
+      <ButtonTabs
+        activeTab={activeTab}
+        onChange={setActiveTab}
+        tabs={[
+          { id: 'geozones', label: 'Geostrefy', icon: <MapPin className="w-5 h-5" /> },
+          { id: 'home', label: 'Adres domowy', icon: <Home className="w-5 h-5" /> },
+        ]}
+      />
 
       {activeTab === 'home' && (
         <HomeAddressForm
@@ -138,6 +138,18 @@ export const GeozonesContainer: React.FC = () => {
         onSave={handleSaveGeozone}
         initialData={editingZone}
         isLoading={createMutation.isPending || updateMutation.isPending}
+      />
+
+      <ConfirmDialog
+        isOpen={Boolean(zoneToDelete)}
+        onClose={() => setZoneToDelete(null)}
+        onConfirm={handleConfirmDeleteZone}
+        title="Usuń strefę"
+        description="Czy na pewno chcesz usunąć tę strefę?"
+        confirmText="Usuń"
+        cancelText="Anuluj"
+        variant="danger"
+        isLoading={deleteMutation.isPending}
       />
     </PageLayout>
   );

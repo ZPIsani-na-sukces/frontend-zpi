@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Modal } from '../../../components/ui/Modal';
 import { Input } from '../../../components/ui/Input';
 import { Button } from '../../../components/ui/Button';
@@ -12,28 +12,22 @@ interface RoutineModalProps {
   task: RoutineTaskDto | null;
 }
 
-export function RoutineModal({ isOpen, onClose, onSave, task }: RoutineModalProps) {
-  const [type, setType] = useState<RoutineType>('medication');
-  const [title, setTitle] = useState('');
-  const [instructions, setInstructions] = useState('');
-  const [times, setTimes] = useState<string[]>(['08:00']);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+interface RoutineFormProps {
+  task: RoutineTaskDto | null;
+  onClose: () => void;
+  onSave: (data: SaveRoutineTaskRequest) => Promise<void>;
+}
 
-  useEffect(() => {
-    if (isOpen) {
-      if (task) {
-        setType(task.type);
-        setTitle(task.title);
-        setInstructions(task.instructions);
-        setTimes(task.schedule.times.length > 0 ? task.schedule.times.map(t => t.substring(0, 5)) : ['08:00']);
-      } else {
-        setType('medication');
-        setTitle('');
-        setInstructions('');
-        setTimes(['08:00']);
-      }
-    }
-  }, [isOpen, task]);
+function RoutineForm({ task, onClose, onSave }: RoutineFormProps) {
+  const [type, setType] = useState<RoutineType>(task?.type ?? 'medication');
+  const [title, setTitle] = useState(task?.title ?? '');
+  const [instructions, setInstructions] = useState(task?.instructions ?? '');
+  const [times, setTimes] = useState<string[]>(() =>
+    task && task.schedule.times.length > 0
+      ? task.schedule.times.map(t => t.substring(0, 5))
+      : ['08:00']
+  );
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -74,8 +68,7 @@ export function RoutineModal({ isOpen, onClose, onSave, task }: RoutineModalProp
   ];
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title={task ? 'Edytuj zadanie' : 'Dodaj nowe zadanie'}>
-      <form onSubmit={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} className="space-y-4">
         <Select
           label="Typ zadania"
           value={type}
@@ -150,6 +143,20 @@ export function RoutineModal({ isOpen, onClose, onSave, task }: RoutineModalProp
           </Button>
         </div>
       </form>
+  );
+}
+
+export function RoutineModal({ isOpen, onClose, onSave, task }: RoutineModalProps) {
+  return (
+    <Modal isOpen={isOpen} onClose={onClose} title={task ? 'Edytuj zadanie' : 'Dodaj nowe zadanie'}>
+      {isOpen && (
+        <RoutineForm
+          key={task?.taskId ?? 'new'}
+          task={task}
+          onClose={onClose}
+          onSave={onSave}
+        />
+      )}
     </Modal>
   );
 }

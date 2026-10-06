@@ -5,6 +5,8 @@ import { Button } from '../../components/ui/Button';
 import { LoadMoreButton } from '../../components/ui/LoadMoreButton';
 import { Card, CardHeader, CardTitle, CardContent } from '../../components/ui/Card';
 import { PageHeader } from '../../components/ui/PageHeader';
+import { Spinner } from '../../components/ui/Spinner';
+import { EmptyState } from '../../components/ui/EmptyState';
 
 import { UserPlus, User, Clock } from 'lucide-react';
 import { InviteModal } from './components/InviteModal';
@@ -58,7 +60,7 @@ export const CareInvitationsContainer: React.FC = () => {
           <CardContent>
             {isLoadingSeniors ? (
               <div className="flex justify-center p-4">
-                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-600"></div>
+                <Spinner />
               </div>
             ) : hasSeniors ? (
               <>
@@ -81,10 +83,10 @@ export const CareInvitationsContainer: React.FC = () => {
                 )}
               </>
             ) : (
-              <div className="text-center py-8 text-gray-500 border-2 border-dashed border-gray-200 rounded-xl bg-gray-50/50">
-                <User className="mx-auto h-10 w-10 text-gray-400 mb-2" />
-                <p>Nie masz jeszcze połączonych seniorów.</p>
-              </div>
+              <EmptyState
+                icon={<User className="h-10 w-10" />}
+                description="Nie masz jeszcze połączonych seniorów."
+              />
             )}
           </CardContent>
         </Card>
@@ -99,7 +101,7 @@ export const CareInvitationsContainer: React.FC = () => {
           <CardContent>
             {isLoadingInvitations ? (
               <div className="flex justify-center p-4">
-                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-orange-500"></div>
+                <Spinner variant="warning" />
               </div>
             ) : hasInvitations ? (
               <>
@@ -122,10 +124,10 @@ export const CareInvitationsContainer: React.FC = () => {
                 )}
               </>
             ) : (
-              <div className="text-center py-8 text-gray-500 border-2 border-dashed border-gray-200 rounded-xl bg-gray-50/50">
-                <Clock className="mx-auto h-10 w-10 text-gray-400 mb-2" />
-                <p>Brak oczekujących zaproszeń.</p>
-              </div>
+              <EmptyState
+                icon={<Clock className="h-10 w-10" />}
+                description="Brak oczekujących zaproszeń."
+              />
             )}
           </CardContent>
         </Card>

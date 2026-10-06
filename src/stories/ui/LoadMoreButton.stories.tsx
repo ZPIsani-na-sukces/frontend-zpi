@@ -50,9 +50,9 @@ export const Disabled: Story = {
 export const AllStates: Story = {
   render: () => (
     <div className="flex flex-col gap-4">
-      <LoadMoreButton label="Default" />
-      <LoadMoreButton label="Loading" isLoading />
-      <LoadMoreButton label="Disabled" disabled />
+      <LoadMoreButton label="Default" onClick={() => {}} />
+      <LoadMoreButton label="Loading" isLoading onClick={() => {}} />
+      <LoadMoreButton label="Disabled" disabled onClick={() => {}} />
     </div>
   ),
 }

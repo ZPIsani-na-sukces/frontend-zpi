@@ -5,8 +5,21 @@
 
   --color-primary: #0067B8;
   --color-primary-variant: #004E8C;
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-600: #0067B8;
+  --color-primary-700: #005294;
+  --color-primary-800: #004E8C;
+
   --color-secondary: #C9950A;
   --color-secondary-variant: #997107;
+  --color-secondary-50: #fffbeb;
+  --color-secondary-100: #fef3c7;
+  --color-secondary-200: #fde68a;
+  --color-secondary-700: #997107;
+  --color-secondary-800: #7A5B00;
+
   --color-background: #F4F6F6;
   --color-surface: #FFFFFF;
   --color-success: #2E7D32;

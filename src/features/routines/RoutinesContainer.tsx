@@ -6,7 +6,9 @@ import { RoutineModal } from './components/RoutineModal';
 import { TaskOccurrencesLive } from './components/TaskOccurrencesLive';
 import { RoutineTasksList } from './components/RoutineTasksList';
 import { Button } from '../../components/ui/Button';
+import { ConfirmDialog } from '../../components/ui/ConfirmDialog';
 import { PageHeader } from '../../components/ui/PageHeader';
+import { ButtonTabs } from '../../components/ui/ButtonTabs';
 import { CalendarClock, ListTodo } from 'lucide-react';
 import type { RoutineTaskDto, SaveRoutineTaskRequest, RoutineType } from '../../types/routines.types';
 
@@ -17,6 +19,7 @@ export function RoutinesContainer() {
   const seniorId = activeSenior?.senior.userId;
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingTask, setEditingTask] = useState<RoutineTaskDto | null>(null);
+  const [taskToDelete, setTaskToDelete] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<RoutineType | 'all'>('all');
   const [activeViewTab, setActiveViewTab] = useState<'live' | 'list'>('live');
 
@@ -38,10 +41,17 @@ export function RoutinesContainer() {
     }
   };
 
-  const handleDelete = async (taskId: string) => {
-    if (window.confirm('Czy na pewno chcesz usunąć to zadanie?')) {
-      await deleteTask.mutateAsync(taskId);
-    }
+  const handleDelete = (taskId: string) => {
+    setTaskToDelete(taskId);
+  };
+
+  const handleConfirmDeleteTask = () => {
+    if (!taskToDelete) return;
+    deleteTask.mutate(taskToDelete, {
+      onSuccess: () => {
+        setTaskToDelete(null);
+      },
+    });
   };
 
   const openModalForNew = () => {
@@ -68,26 +78,14 @@ export function RoutinesContainer() {
         }
       />
 
-      <div className="flex gap-2">
-        <Button
-          variant={activeViewTab === 'live' ? 'primary' : 'secondary'}
-          size="lg"
-          leftIcon={<CalendarClock className="w-5 h-5" />}
-          onClick={() => setActiveViewTab('live')}
-          className="flex-1"
-        >
-          Realizacja zadań
-        </Button>
-        <Button
-          variant={activeViewTab === 'list' ? 'primary' : 'secondary'}
-          size="lg"
-          leftIcon={<ListTodo className="w-5 h-5" />}
-          onClick={() => setActiveViewTab('list')}
-          className="flex-1"
-        >
-          Zasady realizacji zadań seniora
-        </Button>
-      </div>
+      <ButtonTabs
+        activeTab={activeViewTab}
+        onChange={setActiveViewTab}
+        tabs={[
+          { id: 'live', label: 'Realizacja zadań', icon: <CalendarClock className="w-5 h-5" /> },
+          { id: 'list', label: 'Zasady realizacji zadań seniora', icon: <ListTodo className="w-5 h-5" /> },
+        ]}
+      />
 
       {activeViewTab === 'live' && (
         <TaskOccurrencesLive 
@@ -114,6 +112,18 @@ export function RoutinesContainer() {
         onClose={() => setIsModalOpen(false)}
         onSave={handleSaveTask}
         task={editingTask}
+      />
+
+      <ConfirmDialog
+        isOpen={Boolean(taskToDelete)}
+        onClose={() => setTaskToDelete(null)}
+        onConfirm={handleConfirmDeleteTask}
+        title="Usuń zadanie"
+        description="Czy na pewno chcesz usunąć to zadanie?"
+        confirmText="Usuń"
+        cancelText="Anuluj"
+        variant="danger"
+        isLoading={deleteTask.isPending}
       />
     </PageLayout>
   );
