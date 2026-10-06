@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Card, CardHeader, CardTitle, CardContent } from '../../../components/ui/Card';
 import { Input } from '../../../components/ui/Input';
 import { Button } from '../../../components/ui/Button';
@@ -18,39 +18,24 @@ interface HomeAddressFormProps {
   isLoading?: boolean;
 }
 
-export const HomeAddressForm: React.FC<HomeAddressFormProps> = ({
+const HomeAddressFormContent: React.FC<HomeAddressFormProps> = ({
   initialData,
   onSave,
   isLoading
 }) => {
-  const [formData, setFormData] = useState<SaveHomeAddressRequest>({
-    countryCode: 'PL',
-    postalCode: '',
-    city: '',
-    street: '',
-    buildingNumber: '',
-    apartmentNumber: '',
-    coordinates: { ...DEFAULT_MAP_CENTER }
-  });
+  const [formData, setFormData] = useState<SaveHomeAddressRequest>(() => ({
+    countryCode: initialData?.countryCode ?? 'PL',
+    postalCode: initialData?.postalCode ?? '',
+    city: initialData?.city ?? '',
+    street: initialData?.street ?? '',
+    buildingNumber: initialData?.buildingNumber ?? '',
+    apartmentNumber: initialData?.apartmentNumber ?? '',
+    coordinates: initialData?.coordinates ? { ...initialData.coordinates } : { ...DEFAULT_MAP_CENTER }
+  }));
 
   const { activeSeniorId } = useActiveSenior();
   const { mutateAsync: detectAddress, isPending: isDetecting } = useDetectAddress();
-  const [showMap, setShowMap] = useState(false);
-
-  useEffect(() => {
-    if (initialData) {
-      setFormData({
-        countryCode: initialData.countryCode,
-        postalCode: initialData.postalCode,
-        city: initialData.city,
-        street: initialData.street,
-        buildingNumber: initialData.buildingNumber,
-        apartmentNumber: initialData.apartmentNumber,
-        coordinates: initialData.coordinates,
-      });
-      setShowMap(true);
-    }
-  }, [initialData]);
+  const [showMap, setShowMap] = useState(() => Boolean(initialData));
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -144,9 +129,12 @@ export const HomeAddressForm: React.FC<HomeAddressFormProps> = ({
             <div className="space-y-4 flex flex-col h-full">
               <div className="flex-1 min-h-[250px] border border-black/10 rounded-lg overflow-hidden relative z-0 flex flex-col items-center justify-center bg-surface-variant/20">
               {!showMap ? (
-                <div className="text-center p-4 text-on-surface-variant text-body-medium">
+                <div
+                  className="text-center p-4 text-on-surface-variant text-body-medium cursor-pointer"
+                  onClick={() => setShowMap(true)}
+                >
                   <MapPin className="w-8 h-8 mx-auto mb-2 opacity-50" />
-                  Użyj przycisku obok, aby zlokalizować wpisany adres, lub ustaw współrzędne domyślne.
+                  Użyj przycisku obok, aby zlokalizować wpisany adres, lub kliknij tutaj, aby wybrać na mapie.
                 </div>
               ) : (
                 <MapContainer
@@ -186,5 +174,20 @@ export const HomeAddressForm: React.FC<HomeAddressFormProps> = ({
         </form>
       </CardContent>
     </Card>
+  );
+};
+
+export const HomeAddressForm: React.FC<HomeAddressFormProps> = ({
+  initialData,
+  onSave,
+  isLoading,
+}) => {
+  return (
+    <HomeAddressFormContent
+      key={initialData ? `${initialData.seniorId}-${initialData.version}` : 'empty'}
+      initialData={initialData}
+      onSave={onSave}
+      isLoading={isLoading}
+    />
   );
 };

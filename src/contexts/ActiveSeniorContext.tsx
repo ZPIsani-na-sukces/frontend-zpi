@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
+import React, { createContext, useContext, useState, useMemo, type ReactNode } from 'react';
 import { useSeniors } from '../hooks/queries/useCare';
 import type { SeniorSummaryDto, UUID } from '../types/care.types';
 
@@ -12,22 +12,21 @@ interface ActiveSeniorContextValue {
 const ActiveSeniorContext = createContext<ActiveSeniorContextValue | undefined>(undefined);
 
 export const ActiveSeniorProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [activeSeniorId, setActiveSeniorId] = useState<UUID | null>(null);
-  
-  const { data, isLoading } = useSeniors();
-  const seniors = data?.pages.flatMap(p => p.items) || [];
+  const [selectedSeniorId, setSelectedSeniorId] = useState<UUID | null>(null);
 
-  useEffect(() => {
-    if (!activeSeniorId && seniors.length > 0) {
-      setActiveSeniorId(seniors[0].senior.userId);
-    }
-  }, [activeSeniorId, seniors]);
+  const { data, isLoading } = useSeniors();
+  const seniors = useMemo(() => data?.pages.flatMap(p => p.items) || [], [data]);
+
+  const activeSeniorId =
+    selectedSeniorId && seniors.some(s => s.senior.userId === selectedSeniorId)
+      ? selectedSeniorId
+      : seniors[0]?.senior.userId ?? null;
 
   const activeSenior = seniors.find((s) => s.senior.userId === activeSeniorId) || null;
 
   const value: ActiveSeniorContextValue = {
     activeSeniorId,
-    setActiveSeniorId,
+    setActiveSeniorId: (id: UUID) => setSelectedSeniorId(id),
     activeSenior,
     isLoadingSeniors: isLoading,
   };
