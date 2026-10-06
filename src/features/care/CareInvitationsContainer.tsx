@@ -5,6 +5,7 @@ import { Button } from '../../components/ui/Button';
 import { LoadMoreButton } from '../../components/ui/LoadMoreButton';
 import { Card, CardHeader, CardTitle, CardContent } from '../../components/ui/Card';
 import { PageHeader } from '../../components/ui/PageHeader';
+import { Spinner } from '../../components/ui/Spinner';
 
 import { UserPlus, User, Clock } from 'lucide-react';
 import { InviteModal } from './components/InviteModal';
@@ -58,7 +59,7 @@ export const CareInvitationsContainer: React.FC = () => {
           <CardContent>
             {isLoadingSeniors ? (
               <div className="flex justify-center p-4">
-                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-600"></div>
+                <Spinner />
               </div>
             ) : hasSeniors ? (
               <>
@@ -99,7 +100,7 @@ export const CareInvitationsContainer: React.FC = () => {
           <CardContent>
             {isLoadingInvitations ? (
               <div className="flex justify-center p-4">
-                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-orange-500"></div>
+                <Spinner variant="warning" />
               </div>
             ) : hasInvitations ? (
               <>

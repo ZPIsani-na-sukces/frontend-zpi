@@ -11,3 +11,4 @@ export * from './ConfirmDialog'
 export * from './Tabs'
 
 export * from './PageHeader'
+export * from './Spinner'

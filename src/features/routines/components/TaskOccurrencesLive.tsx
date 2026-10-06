@@ -5,6 +5,7 @@ import { Button } from '../../../components/ui/Button';
 import { LoadMoreButton } from '../../../components/ui/LoadMoreButton';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardContent } from '../../../components/ui/Card';
+import { Spinner } from '../../../components/ui/Spinner';
 
 interface TaskOccurrencesLiveProps {
   seniorId: string;
@@ -63,7 +64,7 @@ export function TaskOccurrencesLive({ seniorId }: TaskOccurrencesLiveProps) {
       <CardContent className="pt-2">
         {isLoading ? (
             <div className="flex justify-center p-10">
-              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-600"></div>
+              <Spinner />
             </div>
         ) : data?.pages[0]?.items && data.pages[0].items.length > 0 ? (
             <>

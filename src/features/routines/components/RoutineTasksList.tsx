@@ -6,6 +6,7 @@ import { translateType } from '../utils';
 import { LoadMoreButton } from '../../../components/ui/LoadMoreButton';
 import { Tabs } from '../../../components/ui/Tabs';
 import { Card } from '../../../components/ui/Card';
+import { Spinner } from '../../../components/ui/Spinner';
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell, TableEmpty } from '../../../components/ui/Table';
 interface RoutineTasksListProps {
   isLoading: boolean;
@@ -45,7 +46,7 @@ export function RoutineTasksList({
 
       {isLoading ? (
         <div className="flex justify-center p-10">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-600"></div>
+          <Spinner />
         </div>
       ) : (
         <>
