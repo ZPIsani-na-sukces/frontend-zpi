@@ -6,6 +6,7 @@ export * from './Checkbox'
 export * from './Badge'
 export * from './Card'
 export * from './Modal'
+export * from './ConfirmDialog'
 
 export * from './Tabs'
 

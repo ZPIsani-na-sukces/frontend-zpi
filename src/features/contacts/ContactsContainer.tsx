@@ -4,6 +4,7 @@ import { useContacts } from '../../hooks/queries/useContacts';
 import { useCreateContact, useUpdateContact, useDeleteContact } from '../../hooks/mutations/useContacts';
 import { ContactModal } from './components/ContactModal';
 import { Button } from '../../components/ui/Button';
+import { ConfirmDialog } from '../../components/ui/ConfirmDialog';
 import { LoadMoreButton } from '../../components/ui/LoadMoreButton';
 import { PageHeader } from '../../components/ui/PageHeader';
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell, TableEmpty } from '../../components/ui/Table';
@@ -16,6 +17,7 @@ export function ContactsContainer() {
   const seniorId = activeSenior?.senior.userId;
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingContact, setEditingContact] = useState<ContactDto | null>(null);
+  const [contactToDelete, setContactToDelete] = useState<string | null>(null);
 
   const { data, isLoading, error, fetchNextPage, hasNextPage, isFetchingNextPage } = useContacts(seniorId);
   const createContact = useCreateContact(seniorId!);
@@ -34,10 +36,17 @@ export function ContactsContainer() {
     }
   };
 
-  const handleDelete = async (contactId: string) => {
-    if (window.confirm('Czy na pewno chcesz usunąć ten kontakt?')) {
-      await deleteContact.mutateAsync(contactId);
-    }
+  const handleDelete = (contactId: string) => {
+    setContactToDelete(contactId);
+  };
+
+  const handleConfirmDelete = () => {
+    if (!contactToDelete) return;
+    deleteContact.mutate(contactToDelete, {
+      onSuccess: () => {
+        setContactToDelete(null);
+      },
+    });
   };
 
   const openModalForNew = () => {
@@ -143,6 +152,18 @@ export function ContactsContainer() {
         onClose={() => setIsModalOpen(false)}
         onSave={handleSaveContact}
         contact={editingContact}
+      />
+
+      <ConfirmDialog
+        isOpen={Boolean(contactToDelete)}
+        onClose={() => setContactToDelete(null)}
+        onConfirm={handleConfirmDelete}
+        title="Usuń kontakt"
+        description="Czy na pewno chcesz usunąć ten kontakt?"
+        confirmText="Usuń"
+        cancelText="Anuluj"
+        variant="danger"
+        isLoading={deleteContact.isPending}
       />
     </PageLayout>
   );

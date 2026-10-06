@@ -6,6 +6,7 @@ import { HomeAddressForm } from './components/HomeAddressForm';
 import { GeozonesMap } from './components/GeozonesMap';
 import { GeozoneModal } from './components/GeozoneModal';
 import { Button } from '../../components/ui/Button';
+import { ConfirmDialog } from '../../components/ui/ConfirmDialog';
 import { PageHeader } from '../../components/ui/PageHeader';
 import { MapPin, Home } from 'lucide-react';
 
@@ -27,6 +28,7 @@ export const GeozonesContainer: React.FC = () => {
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingZone, setEditingZone] = useState<GeoZoneDto | undefined>(undefined);
+  const [zoneToDelete, setZoneToDelete] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<'geozones' | 'home'>('geozones');
 
   const handleOpenCreateModal = () => {
@@ -61,10 +63,19 @@ export const GeozonesContainer: React.FC = () => {
   };
 
   const handleDeleteGeozone = (zoneId: string) => {
-    if (!seniorId) return;
-    if (window.confirm('Czy na pewno chcesz usunąć tę strefę?')) {
-      deleteMutation.mutate({ seniorId, zoneId });
-    }
+    setZoneToDelete(zoneId);
+  };
+
+  const handleConfirmDeleteZone = () => {
+    if (!seniorId || !zoneToDelete) return;
+    deleteMutation.mutate(
+      { seniorId, zoneId: zoneToDelete },
+      {
+        onSuccess: () => {
+          setZoneToDelete(null);
+        }
+      }
+    );
   };
 
   const handleSaveHomeAddress = (data: SaveHomeAddressRequest) => {
@@ -138,6 +149,18 @@ export const GeozonesContainer: React.FC = () => {
         onSave={handleSaveGeozone}
         initialData={editingZone}
         isLoading={createMutation.isPending || updateMutation.isPending}
+      />
+
+      <ConfirmDialog
+        isOpen={Boolean(zoneToDelete)}
+        onClose={() => setZoneToDelete(null)}
+        onConfirm={handleConfirmDeleteZone}
+        title="Usuń strefę"
+        description="Czy na pewno chcesz usunąć tę strefę?"
+        confirmText="Usuń"
+        cancelText="Anuluj"
+        variant="danger"
+        isLoading={deleteMutation.isPending}
       />
     </PageLayout>
   );
