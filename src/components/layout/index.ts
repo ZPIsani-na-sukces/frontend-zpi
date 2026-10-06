@@ -1,5 +1,6 @@
 export * from './Sidebar'
 export * from './SidebarItem'
+export * from './SeniorSelector'
 export * from './AppLayout'
 export * from './sidebar.types'
 export * from './sidebar.config'

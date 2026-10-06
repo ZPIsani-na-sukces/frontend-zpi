@@ -7,6 +7,7 @@ interface ActiveSeniorContextValue {
   setActiveSeniorId: (id: UUID) => void;
   activeSenior: SeniorSummaryDto | null;
   isLoadingSeniors: boolean;
+  seniors: SeniorSummaryDto[];
 }
 
 const ActiveSeniorContext = createContext<ActiveSeniorContextValue | undefined>(undefined);
@@ -29,6 +30,7 @@ export const ActiveSeniorProvider: React.FC<{ children: ReactNode }> = ({ childr
     setActiveSeniorId: (id: UUID) => setSelectedSeniorId(id),
     activeSenior,
     isLoadingSeniors: isLoading,
+    seniors,
   };
 
   return (
