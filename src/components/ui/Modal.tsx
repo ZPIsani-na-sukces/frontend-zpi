@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react'
+import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
 import { cn } from '../../lib/utils'
 
@@ -50,7 +51,7 @@ export const Modal: React.FC<ModalProps> = ({
     xl: 'max-w-[896px]',
   }
 
-  return (
+  return createPortal(
     <div className="fixed inset-0 z-50 overflow-y-auto">
       <div className="fixed inset-0 bg-on-surface/60 backdrop-blur-[2px] transition-opacity" onClick={onClose} />
 
@@ -88,6 +89,7 @@ export const Modal: React.FC<ModalProps> = ({
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }
