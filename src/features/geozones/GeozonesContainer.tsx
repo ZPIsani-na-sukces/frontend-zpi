@@ -8,6 +8,7 @@ import { GeozoneModal } from './components/GeozoneModal';
 import { Button } from '../../components/ui/Button';
 import { ConfirmDialog } from '../../components/ui/ConfirmDialog';
 import { PageHeader } from '../../components/ui/PageHeader';
+import { ButtonTabs } from '../../components/ui/ButtonTabs';
 import { MapPin, Home } from 'lucide-react';
 
 import type { GeoZoneDto, SaveGeoZoneRequest, SaveHomeAddressRequest } from '../../types/geozones.types';
@@ -105,26 +106,14 @@ export const GeozonesContainer: React.FC = () => {
         }
       />
 
-      <div className="flex gap-2">
-        <Button
-          variant={activeTab === 'geozones' ? 'primary' : 'secondary'}
-          size="lg"
-          leftIcon={<MapPin className="w-5 h-5" />}
-          onClick={() => setActiveTab('geozones')}
-          className="flex-1"
-        >
-          Geostrefy
-        </Button>
-        <Button
-          variant={activeTab === 'home' ? 'primary' : 'secondary'}
-          size="lg"
-          leftIcon={<Home className="w-5 h-5" />}
-          onClick={() => setActiveTab('home')}
-          className="flex-1"
-        >
-          Adres domowy
-        </Button>
-      </div>
+      <ButtonTabs
+        activeTab={activeTab}
+        onChange={setActiveTab}
+        tabs={[
+          { id: 'geozones', label: 'Geostrefy', icon: <MapPin className="w-5 h-5" /> },
+          { id: 'home', label: 'Adres domowy', icon: <Home className="w-5 h-5" /> },
+        ]}
+      />
 
       {activeTab === 'home' && (
         <HomeAddressForm

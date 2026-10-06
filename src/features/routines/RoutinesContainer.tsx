@@ -8,6 +8,7 @@ import { RoutineTasksList } from './components/RoutineTasksList';
 import { Button } from '../../components/ui/Button';
 import { ConfirmDialog } from '../../components/ui/ConfirmDialog';
 import { PageHeader } from '../../components/ui/PageHeader';
+import { ButtonTabs } from '../../components/ui/ButtonTabs';
 import { CalendarClock, ListTodo } from 'lucide-react';
 import type { RoutineTaskDto, SaveRoutineTaskRequest, RoutineType } from '../../types/routines.types';
 
@@ -77,26 +78,14 @@ export function RoutinesContainer() {
         }
       />
 
-      <div className="flex gap-2">
-        <Button
-          variant={activeViewTab === 'live' ? 'primary' : 'secondary'}
-          size="lg"
-          leftIcon={<CalendarClock className="w-5 h-5" />}
-          onClick={() => setActiveViewTab('live')}
-          className="flex-1"
-        >
-          Realizacja zadań
-        </Button>
-        <Button
-          variant={activeViewTab === 'list' ? 'primary' : 'secondary'}
-          size="lg"
-          leftIcon={<ListTodo className="w-5 h-5" />}
-          onClick={() => setActiveViewTab('list')}
-          className="flex-1"
-        >
-          Zasady realizacji zadań seniora
-        </Button>
-      </div>
+      <ButtonTabs
+        activeTab={activeViewTab}
+        onChange={setActiveViewTab}
+        tabs={[
+          { id: 'live', label: 'Realizacja zadań', icon: <CalendarClock className="w-5 h-5" /> },
+          { id: 'list', label: 'Zasady realizacji zadań seniora', icon: <ListTodo className="w-5 h-5" /> },
+        ]}
+      />
 
       {activeViewTab === 'live' && (
         <TaskOccurrencesLive 

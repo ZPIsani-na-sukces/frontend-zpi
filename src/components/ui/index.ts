@@ -9,7 +9,9 @@ export * from './Modal'
 export * from './ConfirmDialog'
 
 export * from './Tabs'
+export * from './ButtonTabs'
 
 export * from './PageHeader'
 export * from './Spinner'
 export * from './EmptyState'
+
