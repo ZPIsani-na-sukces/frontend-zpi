@@ -92,7 +92,7 @@ export const EditMedicalRecordModal: React.FC<EditMedicalRecordModalProps> = ({
   };
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title="Edytuj dokument medyczny" size="md">
+    <Modal isOpen={isOpen} onClose={onClose} title="Edytuj dokument medyczny" size="xl">
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <Input
           label="Tytuł"

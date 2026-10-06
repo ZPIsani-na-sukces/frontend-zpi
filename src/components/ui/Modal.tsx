@@ -21,7 +21,7 @@ export const Modal: React.FC<ModalProps> = ({
   description,
   children,
   footer,
-  size = 'md',
+  size = 'lg',
   className,
 }) => {
   useEffect(() => {

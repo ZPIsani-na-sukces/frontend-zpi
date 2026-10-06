@@ -75,7 +75,7 @@ export const AddMedicalRecordModal: React.FC<AddMedicalRecordModalProps> = ({
   };
 
   return (
-    <Modal isOpen={isOpen} onClose={handleClose} title="Dodaj dokument medyczny" size="md">
+    <Modal isOpen={isOpen} onClose={handleClose} title="Dodaj dokument medyczny" size="lg">
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         
         <Input
