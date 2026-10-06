@@ -14,4 +14,5 @@ export * from './ButtonTabs'
 export * from './PageHeader'
 export * from './Spinner'
 export * from './EmptyState'
-
+export * from './LoadMoreButton'
+export * from './Table'
