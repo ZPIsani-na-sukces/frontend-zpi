@@ -3,14 +3,11 @@ import { Modal, Button, Input, Select, Textarea } from '../../../components/ui';
 import { Upload, X, File as FileIcon } from 'lucide-react';
 import { useUpdateMedicalRecord, useAddMedicalFile, useDeleteMedicalFile } from '../../../hooks/mutations/useMedicalRecords';
 import type { MedicalRecordDto, MedicalRecordType, MedicalFileDto } from '../../../types/medicalRecords.types';
-
-const TYPE_OPTIONS: { value: MedicalRecordType; label: string }[] = [
-  { value: 'testResult', label: 'Wyniki badań' },
-  { value: 'prescription', label: 'Recepta' },
-  { value: 'dischargeSummary', label: 'Wypis ze szpitala' },
-  { value: 'consultation', label: 'Konsultacja' },
-  { value: 'other', label: 'Inne' }
-];
+import { 
+  RECORD_TYPE_OPTIONS, 
+  ALLOWED_FILE_MIME_TYPES, 
+  MAX_FILE_SIZE_BYTES 
+} from '../constants';
 
 interface EditMedicalRecordModalProps {
   isOpen: boolean;
@@ -69,7 +66,7 @@ export const EditMedicalRecordModal: React.FC<EditMedicalRecordModalProps> = ({
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files.length > 0) {
       const file = e.target.files[0];
-      if (!['application/pdf', 'image/jpeg', 'image/png'].includes(file.type) || file.size > 20 * 1024 * 1024) {
+      if (!ALLOWED_FILE_MIME_TYPES.includes(file.type) || file.size > MAX_FILE_SIZE_BYTES) {
         return;
       }
       
@@ -110,7 +107,7 @@ export const EditMedicalRecordModal: React.FC<EditMedicalRecordModalProps> = ({
           <div className="flex-1">
             <Select
               label="Typ dokumentu"
-              options={TYPE_OPTIONS}
+              options={RECORD_TYPE_OPTIONS}
               value={recordType}
               onChange={e => setRecordType(e.target.value as MedicalRecordType)}
               required

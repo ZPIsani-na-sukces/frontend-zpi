@@ -9,16 +9,9 @@ import {
   TableCell 
 } from '../../../components/ui/Table';
 import { Badge } from '../../../components/ui';
-import type { MedicalRecordDto, MedicalRecordType } from '../../../types/medicalRecords.types';
+import type { MedicalRecordDto } from '../../../types/medicalRecords.types';
 import { MedicalRecordDetailsModal } from './MedicalRecordDetailsModal';
-
-const TYPE_LABELS: Record<MedicalRecordType, string> = {
-  testResult: 'Wyniki badań',
-  prescription: 'Recepta',
-  dischargeSummary: 'Wypis ze szpitala',
-  consultation: 'Konsultacja',
-  other: 'Inne'
-};
+import { RECORD_TYPE_LABELS } from '../constants';
 
 interface MedicalRecordsTableProps {
   records: MedicalRecordDto[];
@@ -59,7 +52,7 @@ export const MedicalRecordsTable: React.FC<MedicalRecordsTableProps> = ({ record
                   )}
                 </TableCell>
                 <TableCell>
-                  <Badge variant="secondary">{TYPE_LABELS[record.recordType]}</Badge>
+                  <Badge variant="secondary">{RECORD_TYPE_LABELS[record.recordType]}</Badge>
                 </TableCell>
                 <TableCell className="text-right">
                   <div className="flex items-center justify-end text-sm text-slate-500">

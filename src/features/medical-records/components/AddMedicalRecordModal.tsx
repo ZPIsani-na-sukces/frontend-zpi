@@ -3,14 +3,12 @@ import { Upload, X, File as FileIcon } from 'lucide-react';
 import { Modal, Button, Input, Select, Textarea } from '../../../components/ui';
 import { useCreateMedicalRecord } from '../../../hooks/mutations/useMedicalRecords';
 import type { MedicalRecordType } from '../../../types/medicalRecords.types';
-
-const TYPE_OPTIONS: { value: MedicalRecordType; label: string }[] = [
-  { value: 'testResult', label: 'Wyniki badań' },
-  { value: 'prescription', label: 'Recepta' },
-  { value: 'dischargeSummary', label: 'Wypis ze szpitala' },
-  { value: 'consultation', label: 'Konsultacja' },
-  { value: 'other', label: 'Inne' }
-];
+import { 
+  RECORD_TYPE_OPTIONS, 
+  ALLOWED_FILE_MIME_TYPES, 
+  MAX_FILE_SIZE_BYTES, 
+  MAX_FILES_COUNT 
+} from '../constants';
 
 interface AddMedicalRecordModalProps {
   isOpen: boolean;
@@ -37,9 +35,9 @@ export const AddMedicalRecordModal: React.FC<AddMedicalRecordModalProps> = ({
     if (e.target.files) {
       const selectedFiles = Array.from(e.target.files);
       const validFiles = selectedFiles.filter(f => 
-        ['application/pdf', 'image/jpeg', 'image/png'].includes(f.type) && f.size <= 20 * 1024 * 1024
+        ALLOWED_FILE_MIME_TYPES.includes(f.type) && f.size <= MAX_FILE_SIZE_BYTES
       );
-      setFiles(prev => [...prev, ...validFiles].slice(0, 10)); 
+      setFiles(prev => [...prev, ...validFiles].slice(0, MAX_FILES_COUNT)); 
     }
     if (fileInputRef.current) {
       fileInputRef.current.value = '';
@@ -93,7 +91,7 @@ export const AddMedicalRecordModal: React.FC<AddMedicalRecordModalProps> = ({
           <div className="flex-1">
             <Select
               label="Typ dokumentu"
-              options={TYPE_OPTIONS}
+              options={RECORD_TYPE_OPTIONS}
               value={recordType}
               onChange={e => setRecordType(e.target.value as MedicalRecordType)}
               required

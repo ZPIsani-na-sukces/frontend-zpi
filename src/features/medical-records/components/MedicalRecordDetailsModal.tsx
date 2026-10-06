@@ -2,18 +2,11 @@ import React, { useState } from 'react';
 import { Download, File, Edit, Trash2 } from 'lucide-react';
 import { Modal, Button, Badge } from '../../../components/ui';
 import { ConfirmDialog } from '../../../components/ui/ConfirmDialog';
-import type { MedicalRecordDto, MedicalRecordType } from '../../../types/medicalRecords.types';
+import type { MedicalRecordDto } from '../../../types/medicalRecords.types';
 import { medicalRecordsService } from '../../../services/medicalRecords.service';
 import { useDeleteMedicalRecord } from '../../../hooks/mutations/useMedicalRecords';
 import { EditMedicalRecordModal } from './EditMedicalRecordModal';
-
-const TYPE_LABELS: Record<MedicalRecordType, string> = {
-  testResult: 'Wyniki badań',
-  prescription: 'Recepta',
-  dischargeSummary: 'Wypis ze szpitala',
-  consultation: 'Konsultacja',
-  other: 'Inne'
-};
+import { RECORD_TYPE_LABELS } from '../constants';
 
 interface MedicalRecordDetailsModalProps {
   isOpen: boolean;
@@ -50,7 +43,7 @@ export const MedicalRecordDetailsModal: React.FC<MedicalRecordDetailsModalProps>
         <div className="flex flex-col gap-6">
           <div className="flex flex-col gap-2">
             <div className="flex justify-between items-center">
-              <Badge variant="secondary">{TYPE_LABELS[record.recordType]}</Badge>
+              <Badge variant="secondary">{RECORD_TYPE_LABELS[record.recordType]}</Badge>
               <span className="text-sm font-medium text-slate-700">Data: {record.documentDate}</span>
             </div>
           </div>

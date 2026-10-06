@@ -42,7 +42,7 @@ export function useUpdateMedicalRecord() {
       metadata: SaveMedicalRecordMetadataRequest;
       etag?: string;
     }) => medicalRecordsService.updateMedicalRecord(seniorId, recordId, metadata, etag),
-    onSuccess: (data, variables) => {
+    onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: medicalRecordsKeys.lists(variables.seniorId) });
       queryClient.invalidateQueries({ queryKey: medicalRecordsKeys.detail(variables.seniorId, variables.recordId) });
       toast.success('Dokument medyczny został zaktualizowany');

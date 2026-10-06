@@ -8,22 +8,7 @@ import { Search, Plus } from 'lucide-react';
 import type { MedicalRecordType } from '../../types/medicalRecords.types';
 import { MedicalRecordsTable } from './components/MedicalRecordsTable';
 import { AddMedicalRecordModal } from './components/AddMedicalRecordModal';
-
-const TYPE_OPTIONS: { value: MedicalRecordType | ''; label: string }[] = [
-  { value: '', label: 'Wszystkie typy' },
-  { value: 'testResult', label: 'Wyniki badań' },
-  { value: 'prescription', label: 'Recepta' },
-  { value: 'dischargeSummary', label: 'Wypis ze szpitala' },
-  { value: 'consultation', label: 'Konsultacja' },
-  { value: 'other', label: 'Inne' }
-];
-
-const SORT_OPTIONS = [
-  { value: '-documentDate', label: 'Od najnowszych (data dokumentu)' },
-  { value: 'documentDate', label: 'Od najstarszych (data dokumentu)' },
-  { value: '-createdAt', label: 'Ostatnio dodane' },
-  { value: 'title', label: 'Alfabetycznie po tytule' }
-];
+import { RECORD_TYPE_FILTER_OPTIONS, RECORD_SORT_OPTIONS } from './constants';
 
 export const MedicalRecordsContainer: React.FC = () => {
   const { activeSenior } = useActiveSenior();
@@ -60,13 +45,13 @@ export const MedicalRecordsContainer: React.FC = () => {
               leftIcon={<Search className="w-4 h-4 text-slate-400" />}
             />
             <Select
-              options={TYPE_OPTIONS}
+              options={RECORD_TYPE_FILTER_OPTIONS}
               value={recordType}
               onChange={(e) => setRecordType(e.target.value as MedicalRecordType | '')}
               placeholder="Typ dokumentu"
             />
             <Select
-              options={SORT_OPTIONS}
+              options={RECORD_SORT_OPTIONS}
               value={sort}
               onChange={(e) => setSort(e.target.value)}
               placeholder="Sortuj"
