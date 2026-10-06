@@ -31,13 +31,17 @@ export const apiClient = {
     return response.json();
   },
 
-  async post<T, U = unknown>(path: string, body?: U): Promise<T> {
+  async post<T, U = unknown>(path: string, body?: U, options?: { headers?: Record<string, string> }): Promise<T> {
+    const isFormData = body instanceof FormData;
+    const headers: Record<string, string> = {
+      ...(!isFormData && { 'Content-Type': 'application/json' }),
+      ...(options?.headers && !isFormData ? options.headers : {}),
+    };
+
     const response = await fetch(`${env.API_URL}${path}`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: body ? JSON.stringify(body) : undefined,
+      headers,
+      body: isFormData ? (body as unknown as BodyInit) : (body ? JSON.stringify(body) : undefined),
     });
     if (!response.ok) {
       throw new ApiError(response.status, `POST ${path} failed`);
@@ -45,12 +49,15 @@ export const apiClient = {
     return response.json();
   },
 
-  async put<T, U = unknown>(path: string, body?: U): Promise<T> {
+  async put<T, U = unknown>(path: string, body?: U, options?: { headers?: Record<string, string> }): Promise<T> {
+    const headers: Record<string, string> = {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    };
+    
     const response = await fetch(`${env.API_URL}${path}`, {
       method: 'PUT',
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      headers,
       body: body ? JSON.stringify(body) : undefined,
     });
     if (!response.ok) {
@@ -59,9 +66,10 @@ export const apiClient = {
     return response.json();
   },
 
-  async delete(path: string): Promise<void> {
+  async delete(path: string, options?: { headers?: Record<string, string> }): Promise<void> {
     const response = await fetch(`${env.API_URL}${path}`, {
       method: 'DELETE',
+      headers: options?.headers,
     });
     if (!response.ok) {
       throw new ApiError(response.status, `DELETE ${path} failed`);
