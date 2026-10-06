@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useActiveSenior } from '../../contexts/ActiveSeniorContext';
 import { useMedicalRecordsList } from '../../hooks/queries/useMedicalRecords';
 import { PageLayout } from '../../components/layout/PageLayout';
-import { Button, Input, Select, EmptyState, Spinner } from '../../components/ui';
+import { PageHeader, Button, Input, Select, EmptyState, Spinner } from '../../components/ui';
 import { LoadMoreButton } from '../../components/ui/LoadMoreButton';
 import { Search, Plus } from 'lucide-react';
 import type { MedicalRecordType } from '../../types/medicalRecords.types';
@@ -25,7 +25,7 @@ export const MedicalRecordsContainer: React.FC = () => {
 
   if (!activeSenior) {
     return (
-      <PageLayout title="Historia medyczna">
+      <PageLayout>
         <EmptyState title="Wybierz podopiecznego" description="Wybierz podopiecznego z górnego paska, aby zobaczyć jego historię medyczną." />
       </PageLayout>
     );
@@ -34,32 +34,37 @@ export const MedicalRecordsContainer: React.FC = () => {
   const allItems = data?.pages.flatMap((page) => page.items) || [];
 
   return (
-    <PageLayout title="Historia medyczna">
-      <div className="flex flex-col gap-6">
-        <div className="flex flex-col sm:flex-row justify-between gap-4">
-          <div className="flex flex-col sm:flex-row gap-4 flex-1">
-            <Input
-              placeholder="Szukaj dokumentów..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              leftIcon={<Search className="w-4 h-4 text-slate-400" />}
-            />
-            <Select
-              options={RECORD_TYPE_FILTER_OPTIONS}
-              value={recordType}
-              onChange={(e) => setRecordType(e.target.value as MedicalRecordType | '')}
-              placeholder="Typ dokumentu"
-            />
-            <Select
-              options={RECORD_SORT_OPTIONS}
-              value={sort}
-              onChange={(e) => setSort(e.target.value)}
-              placeholder="Sortuj"
-            />
-          </div>
+    <PageLayout>
+      <PageHeader
+        title="Historia medyczna"
+        description="Przeglądaj i zarządzaj dokumentacją medyczną podopiecznego."
+        action={
           <Button onClick={() => setIsAddModalOpen(true)} className="whitespace-nowrap" leftIcon={<Plus className="w-4 h-4 mr-2" />}>
             Dodaj dokument
           </Button>
+        }
+      />
+
+      <div className="flex flex-col gap-6">
+        <div className="flex flex-col sm:flex-row gap-4 flex-1">
+          <Input
+            placeholder="Szukaj dokumentów..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            leftIcon={<Search className="w-4 h-4 text-slate-400" />}
+          />
+          <Select
+            options={RECORD_TYPE_FILTER_OPTIONS}
+            value={recordType}
+            onChange={(e) => setRecordType(e.target.value as MedicalRecordType | '')}
+            placeholder="Typ dokumentu"
+          />
+          <Select
+            options={RECORD_SORT_OPTIONS}
+            value={sort}
+            onChange={(e) => setSort(e.target.value)}
+            placeholder="Sortuj"
+          />
         </div>
 
         {isLoading ? (
@@ -92,3 +97,4 @@ export const MedicalRecordsContainer: React.FC = () => {
     </PageLayout>
   );
 };
+
