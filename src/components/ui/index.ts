@@ -12,3 +12,4 @@ export * from './Tabs'
 
 export * from './PageHeader'
 export * from './Spinner'
+export * from './EmptyState'

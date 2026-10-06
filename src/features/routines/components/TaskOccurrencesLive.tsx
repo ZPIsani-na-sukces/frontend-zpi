@@ -6,6 +6,7 @@ import { LoadMoreButton } from '../../../components/ui/LoadMoreButton';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardContent } from '../../../components/ui/Card';
 import { Spinner } from '../../../components/ui/Spinner';
+import { EmptyState } from '../../../components/ui/EmptyState';
 
 interface TaskOccurrencesLiveProps {
   seniorId: string;
@@ -96,10 +97,11 @@ export function TaskOccurrencesLive({ seniorId }: TaskOccurrencesLiveProps) {
               )}
             </>
         ) : (
-            <div className="text-center py-10 px-4 bg-gray-50/50 rounded-xl border-2 border-dashed border-gray-200">
-                <p className="text-title-small text-gray-900 mb-1">Brak zadań na ten dzień</p>
-                <p className="text-body-small text-gray-500">Wybierz inną datę, aby zobaczyć plan.</p>
-            </div>
+          <EmptyState
+            title="Brak zadań na ten dzień"
+            description="Wybierz inną datę, aby zobaczyć plan."
+            className="py-10"
+          />
         )}
       </CardContent>
     </Card>
