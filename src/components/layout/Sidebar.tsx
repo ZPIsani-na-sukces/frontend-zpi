@@ -2,6 +2,7 @@ import React from 'react'
 import { ChevronLeft, ChevronRight, ShieldCheck } from 'lucide-react'
 import { cn } from '../../lib/utils'
 import { SidebarItem } from './SidebarItem'
+import { SeniorSelector } from './SeniorSelector'
 import { type SidebarNavItem } from './sidebar.types'
 
 export type { SidebarNavItem }
@@ -67,6 +68,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </>
         )}
       </div>
+
+      <SeniorSelector isCollapsed={isCollapsed} />
 
       <div className="flex-1 overflow-y-auto px-3 py-4">
         <nav className="flex flex-col gap-1.5" aria-label="Nawigacja boczna">
