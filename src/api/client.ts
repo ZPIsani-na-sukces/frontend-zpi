@@ -1,78 +1,96 @@
 import { env } from '../config/env';
+import { createApiError } from './apiError';
+import { REFRESH_EXEMPT_PATHS, refreshSession } from './sessionRefresh';
+import { tokenStorage } from './tokenStorage';
+import type { QueryParams, RequestOptions } from '../types/api.types';
 
-export class ApiError extends Error {
-  status: number;
-  constructor(status: number, message: string) {
-    super(message);
-    this.status = status;
-    this.name = 'ApiError';
-  }
+export { ApiError } from './apiError';
+export { tokenStorage } from './tokenStorage';
+export { setSessionExpiredHandler } from './sessionRefresh';
+
+type HttpMethod = 'GET' | 'POST' | 'PUT' | 'DELETE';
+
+interface RequestConfig extends RequestOptions {
+  body?: unknown;
+  params?: QueryParams;
 }
 
+const buildUrl = (path: string, params?: QueryParams): string => {
+  const url = new URL(`${env.API_URL}${path}`);
+  if (params) {
+    Object.entries(params).forEach(([key, value]) => {
+      if (value !== undefined) {
+        url.searchParams.append(key, String(value));
+      }
+    });
+  }
+  return url.toString();
+};
+
+const buildHeaders = (customHeaders: Record<string, string> | undefined, hasJsonBody: boolean): Headers => {
+  const headers = new Headers(customHeaders);
+
+  if (hasJsonBody && !headers.has('Content-Type')) {
+    headers.set('Content-Type', 'application/json');
+  }
+
+  const token = tokenStorage.getToken();
+  if (token && !headers.has('Authorization')) {
+    headers.set('Authorization', `Bearer ${token}`);
+  }
+
+  return headers;
+};
+
+const buildBody = (body: unknown): BodyInit | undefined => {
+  if (body === undefined) return undefined;
+  if (body instanceof FormData) return body;
+  return JSON.stringify(body);
+};
+
+const parseBody = async <T>(response: Response): Promise<T> => {
+  if (response.status === 204) return undefined as T;
+  const text = await response.text();
+  return (text ? JSON.parse(text) : undefined) as T;
+};
+
+const request = async <T>(method: HttpMethod, path: string, config: RequestConfig = {}): Promise<T> => {
+  const { body, params, headers, signal } = config;
+  const hasJsonBody = body !== undefined && !(body instanceof FormData);
+
+  const send = (): Promise<Response> =>
+    fetch(buildUrl(path, params), {
+      method,
+      headers: buildHeaders(headers, hasJsonBody),
+      credentials: 'include',
+      body: buildBody(body),
+      signal,
+    });
+
+  let response = await send();
+
+  if (response.status === 401 && !REFRESH_EXEMPT_PATHS.includes(path)) {
+    await refreshSession();
+    response = await send();
+  }
+
+  if (!response.ok) {
+    throw await createApiError(response, method, path);
+  }
+
+  return parseBody<T>(response);
+};
+
 export const apiClient = {
-  async get<T>(path: string, params?: Record<string, string | number | boolean | undefined>): Promise<T> {
-    const url = new URL(`${env.API_URL}${path}`);
-    if (params) {
-      Object.entries(params).forEach(([key, value]) => {
-        if (value !== undefined) {
-          url.searchParams.append(key, String(value));
-        }
-      });
-    }
+  get: <T>(path: string, params?: QueryParams, options?: RequestOptions): Promise<T> =>
+    request<T>('GET', path, { ...options, params }),
 
-    const response = await fetch(url.toString(), {
-      headers: {
-        'Content-Type': 'application/json',
-      },
-    });
-    if (!response.ok) {
-      throw new ApiError(response.status, `GET ${path} failed`);
-    }
-    return response.json();
-  },
+  post: <T, U = unknown>(path: string, body?: U, options?: RequestOptions): Promise<T> =>
+    request<T>('POST', path, { ...options, body }),
 
-  async post<T, U = unknown>(path: string, body?: U, options?: { headers?: Record<string, string> }): Promise<T> {
-    const isFormData = body instanceof FormData;
-    const headers: Record<string, string> = {
-      ...(!isFormData && { 'Content-Type': 'application/json' }),
-      ...(options?.headers && !isFormData ? options.headers : {}),
-    };
+  put: <T, U = unknown>(path: string, body?: U, options?: RequestOptions): Promise<T> =>
+    request<T>('PUT', path, { ...options, body }),
 
-    const response = await fetch(`${env.API_URL}${path}`, {
-      method: 'POST',
-      headers,
-      body: isFormData ? (body as unknown as BodyInit) : (body ? JSON.stringify(body) : undefined),
-    });
-    if (!response.ok) {
-      throw new ApiError(response.status, `POST ${path} failed`);
-    }
-    return response.json();
-  },
-
-  async put<T, U = unknown>(path: string, body?: U, options?: { headers?: Record<string, string> }): Promise<T> {
-    const headers: Record<string, string> = {
-      'Content-Type': 'application/json',
-      ...options?.headers,
-    };
-    
-    const response = await fetch(`${env.API_URL}${path}`, {
-      method: 'PUT',
-      headers,
-      body: body ? JSON.stringify(body) : undefined,
-    });
-    if (!response.ok) {
-      throw new ApiError(response.status, `PUT ${path} failed`);
-    }
-    return response.json();
-  },
-
-  async delete(path: string, options?: { headers?: Record<string, string> }): Promise<void> {
-    const response = await fetch(`${env.API_URL}${path}`, {
-      method: 'DELETE',
-      headers: options?.headers,
-    });
-    if (!response.ok) {
-      throw new ApiError(response.status, `DELETE ${path} failed`);
-    }
-  },
+  delete: (path: string, options?: RequestOptions): Promise<void> =>
+    request<void>('DELETE', path, options),
 };

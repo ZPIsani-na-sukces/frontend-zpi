@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react'
 import { Link } from 'react-router-dom'
-import { Check, ChevronsUpDown, Search, UserPlus, X, Loader2, User } from 'lucide-react'
+import { Check, ChevronsUpDown, Search, UserPlus, X, User } from 'lucide-react'
 import { useActiveSenior } from '../../contexts/ActiveSeniorContext'
 import { cn } from '../../lib/utils'
 import { Spinner } from '../ui'

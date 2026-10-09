@@ -1,12 +1,18 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
-import { AppLayout, navItems } from './components/layout'
+import { AppLayout, navItems, SessionGuard } from './components/layout'
 import { ActiveSeniorProvider } from './contexts/ActiveSeniorContext'
+import { LoginPage, RegisterPage, ForgotPasswordPage } from './pages'
 
 function App() {
   return (
     <BrowserRouter>
+      <SessionGuard />
       <ActiveSeniorProvider>
         <Routes>
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+
           <Route element={<AppLayout sidebarItems={navItems} />}>
             {navItems.map((item) => {
               const Component = item.component
