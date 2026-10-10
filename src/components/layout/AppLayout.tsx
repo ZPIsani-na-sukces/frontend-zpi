@@ -6,11 +6,15 @@ import { type SidebarNavItem } from './sidebar.types'
 export interface AppLayoutProps {
   sidebarItems: SidebarNavItem[]
   sidebarTitle?: string
+  onLogout?: () => void
+  isLoggingOut?: boolean
 }
 
 export const AppLayout: React.FC<AppLayoutProps> = ({
   sidebarItems,
   sidebarTitle,
+  onLogout,
+  isLoggingOut,
 }) => {
   const [isCollapsed, setIsCollapsed] = useState(false)
 
@@ -21,6 +25,8 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
         isCollapsed={isCollapsed}
         onToggleCollapse={() => setIsCollapsed((prev) => !prev)}
         title={sidebarTitle}
+        onLogout={onLogout}
+        isLoggingOut={isLoggingOut}
       />
       <main className="flex-1 overflow-y-auto p-6 md:p-10">
         <Outlet />
