@@ -1,9 +1,12 @@
 import React from 'react'
+import { useNavigate } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, ShieldCheck } from 'lucide-react'
 import { cn } from '../../lib/utils'
 import { SidebarItem } from './SidebarItem'
+import { SidebarLogoutButton } from './SidebarLogoutButton'
 import { SeniorSelector } from './SeniorSelector'
 import { type SidebarNavItem } from './sidebar.types'
+import { useLogout } from '../../hooks/mutations/useAuth'
 
 export type { SidebarNavItem }
 
@@ -13,6 +16,8 @@ export interface SidebarProps {
   onToggleCollapse: () => void
   title?: string
   className?: string
+  onLogout?: () => void
+  isLoggingOut?: boolean
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({
@@ -21,7 +26,27 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onToggleCollapse,
   title = 'ZPI Opiekun',
   className,
+  onLogout,
+  isLoggingOut,
 }) => {
+  const navigate = useNavigate()
+  const logoutMutation = useLogout()
+
+  const handleLogout = () => {
+    if (onLogout) {
+      onLogout()
+      return
+    }
+
+    logoutMutation.mutate(undefined, {
+      onSettled: () => {
+        navigate('/login', { replace: true })
+      },
+    })
+  }
+
+  const isLogoutPending = isLoggingOut ?? logoutMutation.isPending
+
   return (
     <aside
       className={cn(
@@ -84,6 +109,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
             />
           ))}
         </nav>
+      </div>
+
+      <div className="border-t border-black/10 p-3">
+        <SidebarLogoutButton
+          isCollapsed={isCollapsed}
+          onClick={handleLogout}
+          isLoading={isLogoutPending}
+        />
       </div>
     </aside>
   )

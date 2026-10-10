@@ -5,14 +5,18 @@ interface ApiErrorInit {
   errors?: ProblemErrors | null;
   traceId?: string;
   problem?: Partial<ProblemDto>;
+  verificationTicket?: string;
+  ticketExpiresAt?: string;
 }
 
 export class ApiError extends Error {
-  status: number;
-  code?: string;
-  errors?: ProblemErrors | null;
-  traceId?: string;
-  problem?: Partial<ProblemDto>;
+  readonly status: number;
+  readonly code?: string;
+  readonly errors?: ProblemErrors | null;
+  readonly traceId?: string;
+  readonly problem?: Partial<ProblemDto>;
+  readonly verificationTicket?: string;
+  readonly ticketExpiresAt?: string;
 
   constructor(status: number, message: string, init: ApiErrorInit = {}) {
     super(message);
@@ -22,6 +26,8 @@ export class ApiError extends Error {
     this.errors = init.errors ?? init.problem?.errors;
     this.traceId = init.traceId ?? init.problem?.traceId;
     this.problem = init.problem;
+    this.verificationTicket = init.verificationTicket ?? init.problem?.verificationTicket;
+    this.ticketExpiresAt = init.ticketExpiresAt ?? init.problem?.ticketExpiresAt;
   }
 }
 

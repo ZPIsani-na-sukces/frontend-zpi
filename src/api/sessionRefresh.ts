@@ -8,7 +8,12 @@ export const REFRESH_EXEMPT_PATHS: readonly string[] = [
   '/auth/login',
   REFRESH_PATH,
   '/auth/registrations',
+  '/auth/phone-verifications',
+  '/auth/phone-verifications/confirm',
   '/auth/password-reset-requests',
+  '/auth/password-resets',
+  '/auth/password-resets/verify',
+  '/auth/email-verifications/confirm',
 ];
 
 const SESSION_EXPIRED_MESSAGE = 'Session expired';

@@ -9,6 +9,9 @@ export interface ProblemDto {
   code: string;
   traceId: string;
   errors: ProblemErrors | null;
+  verificationTicket?: string;
+  ticketExpiresAt?: string;
+  [key: string]: unknown;
 }
 
 export type QueryParams = Record<string, string | number | boolean | undefined>;

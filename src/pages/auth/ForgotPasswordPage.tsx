@@ -1,59 +1,135 @@
 import React, { useState } from 'react';
-import { AuthLayout } from '../../features/auth/components/AuthLayout';
-import { ForgotPasswordForm } from '../../features/auth/components/ForgotPasswordForm';
-import { useForgotPassword } from '../../hooks/mutations/useAuth';
-import type { ForgotPasswordFormValues } from '../../types/auth.types';
-import toast from 'react-hot-toast';
-import { CheckCircle2 } from 'lucide-react';
-import { Button } from '../../components/ui/Button';
 import { useNavigate } from 'react-router-dom';
+import toast from 'react-hot-toast';
+import {
+  AuthLayout,
+  ForgotPasswordRequestForm,
+  ForgotPasswordResetForm,
+  getAuthErrorMessage,
+} from '../../features/auth';
+import {
+  useRequestPasswordReset,
+  useResetPassword,
+} from '../../hooks/mutations/useAuth';
+import type { ChallengeDto, RequestPasswordResetRequest } from '../../types/auth.types';
 
 export const ForgotPasswordPage: React.FC = () => {
   const navigate = useNavigate();
-  const [isSent, setIsSent] = useState(false);
-  const forgotPasswordMutation = useForgotPassword();
+  const [step, setStep] = useState<'request' | 'reset'>('request');
+  const [challenge, setChallenge] = useState<ChallengeDto | null>(null);
+  const [requestData, setRequestData] = useState<RequestPasswordResetRequest | null>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  const handleForgotPassword = (data: ForgotPasswordFormValues) => {
-    forgotPasswordMutation.mutate(data, {
-      onSuccess: () => {
-        setIsSent(true);
-        toast.success('Link do resetu hasła został wysłany');
+  const requestPasswordResetMutation = useRequestPasswordReset();
+  const resetPasswordMutation = useResetPassword();
+
+  const handleRequestCode = (data: RequestPasswordResetRequest) => {
+    setErrorMessage(null);
+    requestPasswordResetMutation.mutate(data, {
+      onSuccess: (result) => {
+        setChallenge(result);
+        setRequestData(data);
+        setStep('reset');
+        toast.success(
+          data.channel === 'sms'
+            ? 'Wysłano kod SMS na Twój telefon'
+            : 'Wysłano kod na Twój adres e-mail'
+        );
       },
-      onError: () => {
-        toast.error('Wystąpił błąd podczas wysyłania linku');
-      }
+      onError: (error) => {
+        const msg = getAuthErrorMessage(
+          error,
+          'Wystąpił błąd podczas wysyłania kodu weryfikacyjnego.'
+        );
+        setErrorMessage(msg);
+        toast.error(msg);
+      },
     });
   };
 
-  if (isSent) {
+  const handleResetPassword = (data: { code: string; newPassword: string }) => {
+    if (!challenge) return;
+    setErrorMessage(null);
+
+    resetPasswordMutation.mutate(
+      {
+        challengeId: challenge.challengeId,
+        code: data.code,
+        newPassword: data.newPassword,
+      },
+      {
+        onSuccess: () => {
+          toast.success('Hasło zostało zmienione. Możesz się zalogować.');
+          navigate('/login');
+        },
+        onError: (error) => {
+          const msg = getAuthErrorMessage(
+            error,
+            'Nieprawidłowy kod weryfikacyjny lub nie udało się zmienić hasła.'
+          );
+          setErrorMessage(msg);
+          toast.error(msg);
+        },
+      }
+    );
+  };
+
+  const handleResendCode = () => {
+    if (!requestData) return;
+    setErrorMessage(null);
+
+    requestPasswordResetMutation.mutate(requestData, {
+      onSuccess: (newChallenge) => {
+        setChallenge(newChallenge);
+        toast.success('Wysłano nowy kod weryfikacyjny');
+      },
+      onError: (error) => {
+        const msg = getAuthErrorMessage(
+          error,
+          'Nie udało się wysłać nowego kodu weryfikacyjnego.'
+        );
+        setErrorMessage(msg);
+        toast.error(msg);
+      },
+    });
+  };
+
+  if (step === 'reset' && challenge && requestData) {
     return (
-      <AuthLayout 
-        title="Sprawdź swoją skrzynkę" 
-        subtitle="Wysłaliśmy link do zresetowania hasła na podany adres e-mail."
+      <AuthLayout
+        title="Ustaw nowe hasło"
+        subtitle={
+          requestData.channel === 'sms'
+            ? 'Wprowadź kod z SMS i ustaw nowe hasło'
+            : 'Wprowadź kod z e-mail i ustaw nowe hasło'
+        }
       >
-        <div className="flex flex-col items-center justify-center gap-6 py-4">
-          <div className="w-16 h-16 bg-success/10 rounded-full flex items-center justify-center">
-            <CheckCircle2 className="w-8 h-8 text-success" />
-          </div>
-          <Button 
-            className="w-full"
-            onClick={() => navigate('/login')}
-          >
-            Powrót do logowania
-          </Button>
-        </div>
+        <ForgotPasswordResetForm
+          channel={requestData.channel}
+          resendAfter={challenge.resendAfter}
+          onSubmit={handleResetPassword}
+          onResend={handleResendCode}
+          onBack={() => {
+            setStep('request');
+            setErrorMessage(null);
+          }}
+          isLoading={resetPasswordMutation.isPending}
+          isResending={requestPasswordResetMutation.isPending}
+          error={errorMessage}
+        />
       </AuthLayout>
     );
   }
 
   return (
-    <AuthLayout 
-      title="Odzyskaj hasło" 
-      subtitle="Wpisz e-mail powiązany z Twoim kontem"
+    <AuthLayout
+      title="Odzyskaj hasło"
+      subtitle="Wybierz metodę weryfikacji i podaj swoje dane"
     >
-      <ForgotPasswordForm 
-        onSubmit={handleForgotPassword} 
-        isLoading={forgotPasswordMutation.isPending}
+      <ForgotPasswordRequestForm
+        onSubmit={handleRequestCode}
+        isLoading={requestPasswordResetMutation.isPending}
+        error={errorMessage}
       />
     </AuthLayout>
   );
