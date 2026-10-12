@@ -1,5 +1,5 @@
-import { Users, Contact, ListTodo, MapPin, FileText } from 'lucide-react';
-import { CareInvitationsPage, ContactsPage, RoutinesPage, GeozonesPage, MedicalRecordsPage } from '../../pages';
+import { Users, Bell, Contact, ListTodo, MapPin, FileText } from 'lucide-react';
+import { CareInvitationsPage, NotificationsPage, ContactsPage, RoutinesPage, GeozonesPage, MedicalRecordsPage } from '../../pages';
 import { type SidebarNavItem } from './sidebar.types';
 
 export const navItems: SidebarNavItem[] = [
@@ -9,6 +9,14 @@ export const navItems: SidebarNavItem[] = [
     label: 'Podopieczni',
     icon: Users,
     component: CareInvitationsPage,
+    requiresSeniorSelection: false
+  },
+  {
+    id: 'notifications',
+    path: '/notifications',
+    label: 'Powiadomienia',
+    icon: Bell,
+    component: NotificationsPage,
     requiresSeniorSelection: false
   },
   {
