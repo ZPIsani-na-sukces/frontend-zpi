@@ -9,6 +9,7 @@ export interface SidebarItemProps {
   label: string
   icon: LucideIcon
   isCollapsed: boolean
+  onClick?: () => void
 }
 
 export const SidebarItem: React.FC<SidebarItemProps> = ({
@@ -16,10 +17,12 @@ export const SidebarItem: React.FC<SidebarItemProps> = ({
   label,
   icon: Icon,
   isCollapsed,
+  onClick,
 }) => {
   return (
     <NavLink
       to={path}
+      onClick={onClick}
       title={isCollapsed ? label : undefined}
       aria-label={label}
       className={({ isActive }) =>

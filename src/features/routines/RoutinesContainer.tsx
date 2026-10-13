@@ -71,7 +71,7 @@ export function RoutinesContainer() {
         description="Planuj leki, posiłki i przypomnienia dla swojego podopiecznego."
         action={
           activeViewTab === 'list' && (
-            <Button onClick={openModalForNew} className="px-6 py-3">
+            <Button onClick={openModalForNew} className="w-full sm:w-auto px-6 py-3">
               Dodaj zadanie
             </Button>
           )
@@ -82,8 +82,17 @@ export function RoutinesContainer() {
         activeTab={activeViewTab}
         onChange={setActiveViewTab}
         tabs={[
-          { id: 'live', label: 'Realizacja zadań', icon: <CalendarClock className="w-5 h-5" /> },
-          { id: 'list', label: 'Zasady realizacji zadań seniora', icon: <ListTodo className="w-5 h-5" /> },
+          { id: 'live', label: 'Realizacja zadań', icon: <CalendarClock className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" /> },
+          {
+            id: 'list',
+            label: (
+              <>
+                <span className="hidden sm:inline">Zasady realizacji zadań seniora</span>
+                <span className="sm:hidden">Zasady zadań</span>
+              </>
+            ),
+            icon: <ListTodo className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
+          },
         ]}
       />
 

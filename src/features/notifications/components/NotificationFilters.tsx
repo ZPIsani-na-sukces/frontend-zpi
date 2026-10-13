@@ -23,9 +23,9 @@ interface NotificationFiltersProps {
 }
 
 const statusTabs: readonly ButtonTab<ReadStatusFilter>[] = [
-  { id: 'all', label: 'Wszystkie', icon: <Inbox className="w-4 h-4" /> },
-  { id: 'unread', label: 'Nieprzeczytane', icon: <MailQuestion className="w-4 h-4" /> },
-  { id: 'read', label: 'Przeczytane', icon: <MailCheck className="w-4 h-4" /> },
+  { id: 'all', label: 'Wszystkie', icon: <Inbox className="w-4 h-4 shrink-0" /> },
+  { id: 'unread', label: 'Nieprzeczytane', icon: <MailQuestion className="w-4 h-4 shrink-0" /> },
+  { id: 'read', label: 'Przeczytane', icon: <MailCheck className="w-4 h-4 shrink-0" /> },
 ];
 
 export const NotificationFilters: React.FC<NotificationFiltersProps> = ({
@@ -66,14 +66,14 @@ export const NotificationFilters: React.FC<NotificationFiltersProps> = ({
   ];
 
   return (
-    <div className="flex flex-col gap-4 bg-surface p-4 rounded-xl border border-input-border-subtle shadow-xs">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div className="flex flex-col gap-3 sm:gap-4 bg-surface p-3 sm:p-4 rounded-xl border border-input-border-subtle shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
         <ButtonTabs
           tabs={statusTabs}
           activeTab={filters.status}
           onChange={(status) => onChange({ ...filters, status })}
           size="md"
-          className="w-full md:w-auto"
+          className="w-full sm:w-auto"
         />
 
         {isFiltered && (
@@ -82,7 +82,7 @@ export const NotificationFilters: React.FC<NotificationFiltersProps> = ({
             size="sm"
             leftIcon={<FilterX className="w-4 h-4" />}
             onClick={onReset}
-            className="self-end md:self-auto text-on-surface/70 hover:text-error"
+            className="self-end sm:self-auto text-on-surface/70 hover:text-error"
           >
             Wyczyść filtry
           </Button>

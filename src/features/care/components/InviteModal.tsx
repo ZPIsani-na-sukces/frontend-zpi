@@ -35,17 +35,26 @@ export const InviteModal: React.FC<InviteModalProps> = ({ isOpen, onClose }) => 
       title="Zaproś seniora"
       description="Wpisz e-mail lub numer telefonu seniora, aby wysłać zaproszenie do połączenia."
       footer={
-        <div className="flex justify-end gap-2">
-          <Button variant="secondary" onClick={onClose} disabled={createMutation.isPending}>
+        <div className="flex flex-col-reverse sm:flex-row justify-end gap-2 w-full">
+          <Button 
+            variant="secondary" 
+            onClick={onClose} 
+            disabled={createMutation.isPending}
+            className="w-full sm:w-auto"
+          >
             Anuluj
           </Button>
-          <Button onClick={handleSubmit} isLoading={createMutation.isPending}>
+          <Button 
+            onClick={handleSubmit} 
+            isLoading={createMutation.isPending}
+            className="w-full sm:w-auto"
+          >
             Wyślij zaproszenie
           </Button>
         </div>
       }
     >
-      <form onSubmit={handleSubmit} className="py-4">
+      <form onSubmit={handleSubmit} className="py-2 sm:py-4">
         <Input
           label="E-mail lub numer telefonu"
           value={identifier}

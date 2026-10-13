@@ -164,11 +164,11 @@ export const AddMedicalRecordModal: React.FC<AddMedicalRecordModalProps> = ({
           )}
         </div>
 
-        <div className="flex justify-end gap-3 pt-4 border-t border-slate-100 mt-4">
-          <Button variant="secondary" onClick={handleClose} type="button" disabled={isPending}>
+        <div className="flex flex-col-reverse sm:flex-row justify-end gap-2 sm:gap-3 pt-4 border-t border-slate-100 mt-4">
+          <Button variant="secondary" onClick={handleClose} type="button" disabled={isPending} className="w-full sm:w-auto">
             Anuluj
           </Button>
-          <Button type="submit" isLoading={isPending} disabled={!title || !documentDate}>
+          <Button type="submit" isLoading={isPending} disabled={!title || !documentDate} className="w-full sm:w-auto">
             Zapisz dokument
           </Button>
         </div>

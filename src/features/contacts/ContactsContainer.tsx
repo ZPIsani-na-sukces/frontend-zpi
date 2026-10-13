@@ -7,6 +7,10 @@ import { Button } from '../../components/ui/Button';
 import { ConfirmDialog } from '../../components/ui/ConfirmDialog';
 import { LoadMoreButton } from '../../components/ui/LoadMoreButton';
 import { PageHeader } from '../../components/ui/PageHeader';
+import { Card } from '../../components/ui/Card';
+import { Badge } from '../../components/ui/Badge';
+import { Spinner } from '../../components/ui/Spinner';
+import { EmptyState } from '../../components/ui/EmptyState';
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell, TableEmpty } from '../../components/ui/Table';
 import type { ContactDto, SaveContactRequest } from '../../types/contacts.types';
 import { Phone, Edit, Trash2 } from 'lucide-react';
@@ -65,17 +69,21 @@ export function ContactsContainer() {
         title="Kontakty seniora" 
         description="Zarządzaj książką adresową i numerami ICE swojego podopiecznego."
         action={
-          <Button onClick={openModalForNew}>Dodaj kontakt</Button>
+          <Button onClick={openModalForNew} className="w-full sm:w-auto">
+            Dodaj kontakt
+          </Button>
         }
       />
 
       {isLoading ? (
-        <div>Ładowanie kontaktów...</div>
+        <div className="flex justify-center p-8 sm:p-10">
+          <Spinner />
+        </div>
       ) : error ? (
-        <div className="text-red-500">Wystąpił błąd podczas pobierania kontaktów.</div>
+        <div className="text-red-500 text-center py-6">Wystąpił błąd podczas pobierania kontaktów.</div>
       ) : (
         <>
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+          <Card className="hidden md:block overflow-hidden p-0">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -111,14 +119,14 @@ export function ContactsContainer() {
                         <TableCell className="text-right space-x-3">
                           <button
                             onClick={() => openModalForEdit(contact)}
-                            className="text-gray-400 hover:text-primary-600 transition-colors"
+                            className="text-gray-400 hover:text-primary-600 transition-colors cursor-pointer"
                             title="Edytuj"
                           >
                             <Edit className="w-5 h-5 inline-block" />
                           </button>
                           <button
                             onClick={() => handleDelete(contact.contactId)}
-                            className="text-gray-400 hover:text-red-600 transition-colors"
+                            className="text-gray-400 hover:text-red-600 transition-colors cursor-pointer"
                             title="Usuń"
                           >
                             <Trash2 className="w-5 h-5 inline-block" />
@@ -137,12 +145,85 @@ export function ContactsContainer() {
                 )}
               </TableBody>
             </Table>
+          </Card>
+
+          <div className="flex flex-col gap-3 md:hidden">
+            {data?.pages[0]?.items.length === 0 ? (
+              <EmptyState 
+                title="Brak kontaktów" 
+                description="Brak przypisanych kontaktów."
+                className="py-10"
+              />
+            ) : (
+              data?.pages.map((page, i) => (
+                <React.Fragment key={i}>
+                  {page.items.map((contact: ContactDto) => (
+                    <Card key={contact.contactId} className="p-4 shadow-xs">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-2 flex-wrap mb-1">
+                            <h4 className="text-label-large font-bold text-gray-900 break-words">
+                              {contact.displayName}
+                            </h4>
+                            {contact.relationshipLabel && (
+                              <Badge variant="secondary" size="sm">
+                                {contact.relationshipLabel}
+                              </Badge>
+                            )}
+                          </div>
+
+                          {(contact.firstName || contact.lastName) && (
+                            <p className="text-body-small text-gray-500 mb-2">
+                              {contact.firstName} {contact.lastName}
+                            </p>
+                          )}
+
+                          <div className="mt-2">
+                            <a
+                              href={`tel:${contact.phoneNumber}`}
+                              className="inline-flex items-center text-primary font-semibold text-label-medium gap-1.5 py-1 px-2.5 rounded-lg bg-primary/10 border border-primary/20 w-fit"
+                            >
+                              <Phone className="w-3.5 h-3.5" />
+                              <span>{contact.phoneNumber}</span>
+                            </a>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center justify-end gap-2 mt-3 pt-3 border-t border-gray-100">
+                        <Button
+                          variant="secondary"
+                          size="sm"
+                          leftIcon={<Edit className="w-4 h-4" />}
+                          onClick={() => openModalForEdit(contact)}
+                          className="flex-1 sm:flex-initial"
+                        >
+                          Edytuj
+                        </Button>
+                        <Button
+                          variant="danger"
+                          size="sm"
+                          leftIcon={<Trash2 className="w-4 h-4" />}
+                          onClick={() => handleDelete(contact.contactId)}
+                          className="flex-1 sm:flex-initial"
+                        >
+                          Usuń
+                        </Button>
+                      </div>
+                    </Card>
+                  ))}
+                </React.Fragment>
+              ))
+            )}
           </div>
+
           {hasNextPage && (
-            <LoadMoreButton 
-              onClick={() => fetchNextPage()} 
-              isLoading={isFetchingNextPage} 
-            />
+            <div className="mt-4 sm:mt-6 flex justify-center">
+              <LoadMoreButton 
+                onClick={() => fetchNextPage()} 
+                isLoading={isFetchingNextPage} 
+              />
+            </div>
           )}
         </>
       )}

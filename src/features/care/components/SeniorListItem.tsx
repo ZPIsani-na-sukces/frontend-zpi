@@ -8,19 +8,19 @@ interface SeniorListItemProps {
 
 export const SeniorListItem: React.FC<SeniorListItemProps> = ({ item }) => {
   return (
-    <li className="group flex items-center justify-between py-4 border-b border-gray-100 last:border-0 hover:bg-gray-50/80 transition-all px-3 -mx-3 rounded-xl">
-      <div className="flex items-center gap-4">
-        <div className="w-12 h-12 rounded-full bg-primary-100 flex items-center justify-center text-primary-700 text-title-medium shrink-0">
+    <li className="group flex items-center justify-between py-3 sm:py-4 border-b border-gray-100 last:border-0 hover:bg-gray-50/80 transition-all px-2 sm:px-3 -mx-2 sm:-mx-3 rounded-xl gap-3">
+      <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+        <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-primary-100 flex items-center justify-center text-primary-700 text-title-small sm:text-title-medium font-bold shrink-0">
           {item.senior.firstName.charAt(0)}{item.senior.lastName.charAt(0)}
         </div>
-        <div className="flex flex-col">
-          <p className="text-label-large text-gray-900">
+        <div className="flex flex-col min-w-0">
+          <p className="text-label-medium sm:text-label-large text-gray-900 truncate">
             {item.senior.firstName} {item.senior.lastName}
           </p>
-          <p className="text-body-small text-gray-500 mt-0.5">Połączono</p>
+          <p className="text-body-small text-gray-500 mt-0.5 truncate">Połączono</p>
         </div>
       </div>
-      <Badge variant="success" className="px-3 py-1 font-semibold rounded-full shadow-sm bg-success-50 text-success-700 border border-success-200">
+      <Badge variant="success" size="sm" className="px-2.5 sm:px-3 py-1 font-semibold rounded-full shadow-2xs bg-success-50 text-success-700 border border-success-200 shrink-0">
         Aktywny
       </Badge>
     </li>

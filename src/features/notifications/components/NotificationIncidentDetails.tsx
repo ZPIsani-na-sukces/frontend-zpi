@@ -103,10 +103,10 @@ export const NotificationIncidentDetails: React.FC<
     : null;
 
   return (
-    <div className="flex flex-col gap-4 p-5 rounded-xl border border-input-border-subtle bg-surface shadow-xs">
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-input-border-subtle/50">
+    <div className="flex flex-col gap-3 sm:gap-4 p-3.5 sm:p-5 rounded-xl border border-input-border-subtle bg-surface shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 pb-3 border-b border-input-border-subtle/50">
         <div className="flex items-center gap-2">
-          <ShieldAlert className="w-5 h-5 text-primary" />
+          <ShieldAlert className="w-5 h-5 text-primary shrink-0" />
           <h4 className="text-title-small font-bold text-on-surface">
             Zarządzanie powiązanym incydentem
           </h4>
@@ -133,13 +133,13 @@ export const NotificationIncidentDetails: React.FC<
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-body-small text-on-surface/80">
         <div className="flex items-center gap-1.5">
-          <Clock className="w-4 h-4 text-on-surface/50" />
+          <Clock className="w-4 h-4 text-on-surface/50 shrink-0" />
           <span>Zgłoszono: {occurredDate}</span>
         </div>
 
         {incident.position && (
           <div className="flex items-center gap-1.5">
-            <MapPin className="w-4 h-4 text-on-surface/50" />
+            <MapPin className="w-4 h-4 text-on-surface/50 shrink-0" />
             <span>
               Pozycja GPS: {incident.position.latitude.toFixed(4)},{' '}
               {incident.position.longitude.toFixed(4)}
@@ -161,7 +161,7 @@ export const NotificationIncidentDetails: React.FC<
 
         {incident.acknowledgedBy && acknowledgedDate && (
           <div className="flex items-center gap-1.5 col-span-1 md:col-span-2">
-            <User className="w-4 h-4 text-on-surface/50" />
+            <User className="w-4 h-4 text-on-surface/50 shrink-0" />
             <span>
               Potwierdzono reakcję przez:{' '}
               <strong>
@@ -175,7 +175,7 @@ export const NotificationIncidentDetails: React.FC<
 
         {incident.resolvedBy && resolvedDate && (
           <div className="flex items-center gap-1.5 col-span-1 md:col-span-2">
-            <CheckCircle className="w-4 h-4 text-green-600" />
+            <CheckCircle className="w-4 h-4 text-green-600 shrink-0" />
             <span>
               Rozwiązano przez:{' '}
               <strong>
@@ -188,7 +188,7 @@ export const NotificationIncidentDetails: React.FC<
 
         {incident.resolutionNote && (
           <div className="flex items-start gap-1.5 col-span-1 md:col-span-2 bg-background p-3 rounded-lg border border-input-border-subtle">
-            <FileText className="w-4 h-4 text-on-surface/50 mt-0.5" />
+            <FileText className="w-4 h-4 text-on-surface/50 mt-0.5 shrink-0" />
             <span>Notatka: {incident.resolutionNote}</span>
           </div>
         )}
@@ -196,7 +196,7 @@ export const NotificationIncidentDetails: React.FC<
 
       {incident.status !== 'resolved' && (
         <div className="flex flex-col gap-3 pt-3 border-t border-input-border-subtle/50">
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full">
             {incident.status === 'open' && (
               <Button
                 variant="primary"
@@ -204,6 +204,7 @@ export const NotificationIncidentDetails: React.FC<
                 leftIcon={<ShieldCheck className="w-4 h-4" />}
                 onClick={handleAcknowledge}
                 isLoading={acknowledgeMutation.isPending}
+                className="w-full sm:w-auto"
               >
                 Potwierdź reakcję
               </Button>
@@ -215,6 +216,7 @@ export const NotificationIncidentDetails: React.FC<
                 size="sm"
                 leftIcon={<CheckCircle className="w-4 h-4" />}
                 onClick={() => setShowResolveForm(true)}
+                className="w-full sm:w-auto"
               >
                 Rozwiąż incydent
               </Button>
@@ -229,11 +231,12 @@ export const NotificationIncidentDetails: React.FC<
                 value={resolutionNote}
                 onChange={(e) => setResolutionNote(e.target.value)}
               />
-              <div className="flex items-center justify-end gap-2 mt-1">
+              <div className="flex flex-col-reverse sm:flex-row items-center justify-end gap-2 mt-1">
                 <Button
                   variant="text"
                   size="sm"
                   onClick={() => setShowResolveForm(false)}
+                  className="w-full sm:w-auto"
                 >
                   Anuluj
                 </Button>
@@ -242,6 +245,7 @@ export const NotificationIncidentDetails: React.FC<
                   size="sm"
                   onClick={handleResolve}
                   isLoading={resolveMutation.isPending}
+                  className="w-full sm:w-auto"
                 >
                   Zapisz i rozwiąż
                 </Button>

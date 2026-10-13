@@ -36,7 +36,7 @@ export const MapView: React.FC<MapViewProps> = ({ geozones, homeAddress }) => {
   const defaultCenter: L.LatLngTuple = [DEFAULT_MAP_CENTER.latitude, DEFAULT_MAP_CENTER.longitude];
 
   return (
-    <div className="w-full h-[400px] border border-black/10 rounded-lg relative overflow-hidden z-0">
+    <div className="w-full h-[280px] sm:h-[350px] md:h-[400px] border border-black/10 rounded-lg relative overflow-hidden z-0">
       <MapContainer 
         center={defaultCenter} 
         zoom={12} 

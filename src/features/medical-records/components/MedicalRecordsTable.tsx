@@ -8,7 +8,7 @@ import {
   TableHead, 
   TableCell 
 } from '../../../components/ui/Table';
-import { Badge } from '../../../components/ui';
+import { Badge, Card } from '../../../components/ui';
 import type { MedicalRecordDto } from '../../../types/medicalRecords.types';
 import { MedicalRecordDetailsModal } from './MedicalRecordDetailsModal';
 import { RECORD_TYPE_LABELS } from '../constants';
@@ -23,7 +23,7 @@ export const MedicalRecordsTable: React.FC<MedicalRecordsTableProps> = ({ record
 
   return (
     <>
-      <div className="bg-white rounded-lg border border-slate-200 overflow-hidden">
+      <Card className="hidden md:block overflow-hidden p-0">
         <Table>
           <TableHeader>
             <TableRow>
@@ -73,6 +73,52 @@ export const MedicalRecordsTable: React.FC<MedicalRecordsTableProps> = ({ record
             ))}
           </TableBody>
         </Table>
+      </Card>
+
+      <div className="flex flex-col gap-3 md:hidden">
+        {records.map((record) => (
+          <Card
+            key={record.recordId}
+            className="p-4 shadow-xs cursor-pointer hover:border-primary/40 transition-colors"
+            onClick={() => setSelectedRecord(record)}
+          >
+            <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-gray-100">
+              <div className="flex items-center gap-2 flex-wrap">
+                <Badge variant="secondary" size="sm">
+                  {RECORD_TYPE_LABELS[record.recordType]}
+                </Badge>
+                <span className="text-caption text-gray-500 font-medium">
+                  {record.documentDate}
+                </span>
+              </div>
+
+              <div className="shrink-0 text-caption text-gray-500 font-medium">
+                {record.files.length > 0 ? (
+                  <span className="inline-flex items-center gap-1 text-primary font-semibold">
+                    <Paperclip className="w-3.5 h-3.5" />
+                    <span>{record.files.length}</span>
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center gap-1 text-gray-400">
+                    <FileText className="w-3.5 h-3.5" />
+                    <span>0</span>
+                  </span>
+                )}
+              </div>
+            </div>
+
+            <div className="pt-2.5">
+              <h4 className="text-label-large font-bold text-gray-900 break-words">
+                {record.title}
+              </h4>
+              {record.description && (
+                <p className="text-body-small text-gray-600 mt-1 line-clamp-2 break-words">
+                  {record.description}
+                </p>
+              )}
+            </div>
+          </Card>
+        ))}
       </div>
       
       {selectedRecord && (
