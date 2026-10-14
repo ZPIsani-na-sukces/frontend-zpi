@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { Menu, ShieldCheck } from 'lucide-react'
 import { Sidebar } from './Sidebar'
@@ -29,8 +29,17 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
     setIsMobileOpen(false)
   }
 
+  useEffect(() => {
+    if (!isMobileOpen) return
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsMobileOpen(false)
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [isMobileOpen])
+
   return (
-    <div className="flex flex-col md:flex-row h-screen w-screen overflow-hidden bg-background text-on-background">
+    <div className="flex flex-col md:flex-row h-dvh w-full overflow-hidden bg-background text-on-background">
       <header className="flex md:hidden h-16 items-center justify-between border-b border-black/10 bg-surface px-4 shrink-0 z-20 select-none">
         <div className="flex items-center gap-3">
           <button
@@ -73,7 +82,12 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
             onClick={() => setIsMobileOpen(false)}
             aria-hidden="true"
           />
-          <div className="fixed inset-y-0 left-0 w-72 max-w-[85vw] bg-surface shadow-2xl flex flex-col z-50">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu nawigacji"
+            className="fixed inset-y-0 left-0 w-72 max-w-[85vw] bg-surface shadow-2xl flex flex-col z-50"
+          >
             <Sidebar
               items={sidebarItems}
               isCollapsed={false}

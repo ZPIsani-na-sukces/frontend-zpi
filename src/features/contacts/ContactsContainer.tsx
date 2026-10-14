@@ -12,8 +12,9 @@ import { Badge } from '../../components/ui/Badge';
 import { Spinner } from '../../components/ui/Spinner';
 import { EmptyState } from '../../components/ui/EmptyState';
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell, TableEmpty } from '../../components/ui/Table';
+import { TableRowActions, CardRowActions } from '../../components/ui/RowActions';
 import type { ContactDto, SaveContactRequest } from '../../types/contacts.types';
-import { Phone, Edit, Trash2 } from 'lucide-react';
+import { Phone } from 'lucide-react';
 import { PageLayout } from '../../components/layout/PageLayout';
 
 export function ContactsContainer() {
@@ -116,21 +117,11 @@ export function ContactsContainer() {
                             {contact.phoneNumber}
                           </a>
                         </TableCell>
-                        <TableCell className="text-right space-x-3">
-                          <button
-                            onClick={() => openModalForEdit(contact)}
-                            className="text-gray-400 hover:text-primary-600 transition-colors cursor-pointer"
-                            title="Edytuj"
-                          >
-                            <Edit className="w-5 h-5 inline-block" />
-                          </button>
-                          <button
-                            onClick={() => handleDelete(contact.contactId)}
-                            className="text-gray-400 hover:text-red-600 transition-colors cursor-pointer"
-                            title="Usuń"
-                          >
-                            <Trash2 className="w-5 h-5 inline-block" />
-                          </button>
+                        <TableCell>
+                          <TableRowActions
+                            onEdit={() => openModalForEdit(contact)}
+                            onDelete={() => handleDelete(contact.contactId)}
+                          />
                         </TableCell>
                       </TableRow>
                     ))}
@@ -190,26 +181,10 @@ export function ContactsContainer() {
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-end gap-2 mt-3 pt-3 border-t border-gray-100">
-                        <Button
-                          variant="secondary"
-                          size="sm"
-                          leftIcon={<Edit className="w-4 h-4" />}
-                          onClick={() => openModalForEdit(contact)}
-                          className="flex-1 sm:flex-initial"
-                        >
-                          Edytuj
-                        </Button>
-                        <Button
-                          variant="danger"
-                          size="sm"
-                          leftIcon={<Trash2 className="w-4 h-4" />}
-                          onClick={() => handleDelete(contact.contactId)}
-                          className="flex-1 sm:flex-initial"
-                        >
-                          Usuń
-                        </Button>
-                      </div>
+                      <CardRowActions
+                        onEdit={() => openModalForEdit(contact)}
+                        onDelete={() => handleDelete(contact.contactId)}
+                      />
                     </Card>
                   ))}
                 </React.Fragment>

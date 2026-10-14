@@ -1,5 +1,5 @@
 import React from 'react';
-import { Edit, Trash2, Clock } from 'lucide-react';
+import { Clock } from 'lucide-react';
 import type { InfiniteData } from '@tanstack/react-query';
 import type { PageDto, RoutineTaskDto, RoutineType } from '../../../types/routines.types';
 import { translateType } from '../utils';
@@ -7,8 +7,8 @@ import { LoadMoreButton } from '../../../components/ui/LoadMoreButton';
 import { Tabs } from '../../../components/ui/Tabs';
 import { Card } from '../../../components/ui/Card';
 import { Spinner } from '../../../components/ui/Spinner';
-import { Button } from '../../../components/ui/Button';
 import { EmptyState } from '../../../components/ui/EmptyState';
+import { TableRowActions, CardRowActions } from '../../../components/ui/RowActions';
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell, TableEmpty } from '../../../components/ui/Table';
 
 interface RoutineTasksListProps {
@@ -80,21 +80,11 @@ export function RoutineTasksList({
                         <TableCell className="text-gray-600 font-medium">
                             {task.schedule.times.map(t => t.substring(0, 5)).join(', ')}
                         </TableCell>
-                        <TableCell className="text-right space-x-3">
-                          <button
-                            onClick={() => onEdit(task)}
-                            className="text-gray-400 hover:text-primary-600 transition-colors cursor-pointer"
-                            title="Edytuj"
-                          >
-                            <Edit className="w-5 h-5 inline-block" />
-                          </button>
-                          <button
-                            onClick={() => onDelete(task.taskId)}
-                            className="text-gray-400 hover:text-red-600 transition-colors cursor-pointer"
-                            title="Usuń"
-                          >
-                            <Trash2 className="w-5 h-5 inline-block" />
-                          </button>
+                        <TableCell>
+                          <TableRowActions
+                            onEdit={() => onEdit(task)}
+                            onDelete={() => onDelete(task.taskId)}
+                          />
                         </TableCell>
                       </TableRow>
                     ))}
@@ -145,26 +135,10 @@ export function RoutineTasksList({
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-end gap-2 mt-3 pt-3 border-t border-gray-100">
-                        <Button
-                          variant="secondary"
-                          size="sm"
-                          leftIcon={<Edit className="w-4 h-4" />}
-                          onClick={() => onEdit(task)}
-                          className="flex-1 sm:flex-initial"
-                        >
-                          Edytuj
-                        </Button>
-                        <Button
-                          variant="danger"
-                          size="sm"
-                          leftIcon={<Trash2 className="w-4 h-4" />}
-                          onClick={() => onDelete(task.taskId)}
-                          className="flex-1 sm:flex-initial"
-                        >
-                          Usuń
-                        </Button>
-                      </div>
+                      <CardRowActions
+                        onEdit={() => onEdit(task)}
+                        onDelete={() => onDelete(task.taskId)}
+                      />
                     </Card>
                   ))}
                 </React.Fragment>
