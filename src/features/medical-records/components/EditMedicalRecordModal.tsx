@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Modal, Button, Input, Select, Textarea } from '../../../components/ui';
 import { Upload, X, File as FileIcon } from 'lucide-react';
 import { useUpdateMedicalRecord, useAddMedicalFile, useDeleteMedicalFile } from '../../../hooks/mutations/useMedicalRecords';
@@ -22,6 +22,7 @@ export const EditMedicalRecordModal: React.FC<EditMedicalRecordModalProps> = ({
   record,
   seniorId
 }) => {
+  const [prevRecord, setPrevRecord] = useState(record);
   const [title, setTitle] = useState(record.title);
   const [description, setDescription] = useState(record.description || '');
   const [recordType, setRecordType] = useState<MedicalRecordType>(record.recordType);
@@ -30,21 +31,20 @@ export const EditMedicalRecordModal: React.FC<EditMedicalRecordModalProps> = ({
   const [uploading, setUploading] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   
+  if (prevRecord !== record) {
+    setPrevRecord(record);
+    setTitle(record.title);
+    setDescription(record.description || '');
+    setRecordType(record.recordType);
+    setDocumentDate(record.documentDate);
+    setFiles(record.files);
+  }
+  
   const fileInputRef = React.useRef<HTMLInputElement>(null);
   
   const { mutateAsync: updateRecord, isPending } = useUpdateMedicalRecord();
   const { mutateAsync: addFile } = useAddMedicalFile();
   const { mutateAsync: deleteFile } = useDeleteMedicalFile();
-
-  useEffect(() => {
-    if (isOpen) {
-      setTitle(record.title);
-      setDescription(record.description || '');
-      setRecordType(record.recordType);
-      setDocumentDate(record.documentDate);
-      setFiles(record.files);
-    }
-  }, [isOpen, record]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -185,11 +185,11 @@ export const EditMedicalRecordModal: React.FC<EditMedicalRecordModalProps> = ({
           </div>
         </div>
 
-        <div className="flex justify-end gap-3 pt-4 border-t border-slate-100 mt-4">
-          <Button variant="secondary" onClick={onClose} type="button" disabled={isPending}>
+        <div className="flex flex-col-reverse sm:flex-row justify-end gap-2 sm:gap-3 pt-4 border-t border-slate-100 mt-4">
+          <Button variant="secondary" onClick={onClose} type="button" disabled={isPending} className="w-full sm:w-auto">
             Anuluj
           </Button>
-          <Button type="submit" isLoading={isPending} disabled={!title || !documentDate}>
+          <Button type="submit" isLoading={isPending} disabled={!title || !documentDate} className="w-full sm:w-auto">
             Zapisz zmiany
           </Button>
         </div>

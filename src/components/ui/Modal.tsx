@@ -55,19 +55,19 @@ export const Modal: React.FC<ModalProps> = ({
     <div className="fixed inset-0 z-50 overflow-y-auto">
       <div className="fixed inset-0 bg-on-surface/60 backdrop-blur-[2px] transition-opacity" onClick={onClose} />
 
-      <div className="flex min-h-full items-center justify-center p-4">
+      <div className="flex min-h-full items-center justify-center p-3 sm:p-4">
         <div
           role="dialog"
           aria-modal="true"
           className={cn(
-            'relative w-full bg-surface rounded-[16px] shadow-xl z-10 flex flex-col max-h-[90vh] my-8 overflow-hidden transition-all',
+            'relative w-full bg-surface rounded-[16px] shadow-xl z-10 flex flex-col max-h-[calc(100dvh-2rem)] sm:max-h-[90vh] my-4 sm:my-8 overflow-hidden transition-all',
             sizeStyles[size],
             className
           )}
         >
-          <div className="flex items-start justify-between p-6 pb-4 border-b border-input-border-subtle/60">
-            <div className="flex flex-col space-y-1 pr-4">
-              {title && <h2 className="text-title-large font-bold text-on-surface">{title}</h2>}
+          <div className="flex items-start justify-between p-4 sm:p-6 pb-3 sm:pb-4 border-b border-input-border-subtle/60">
+            <div className="flex flex-col space-y-1 pr-3 sm:pr-4">
+              {title && <h2 className="text-title-medium sm:text-title-large font-bold text-on-surface">{title}</h2>}
               {description && <p className="text-body-small text-input-helper">{description}</p>}
             </div>
             <button
@@ -80,10 +80,10 @@ export const Modal: React.FC<ModalProps> = ({
             </button>
           </div>
 
-          <div className="p-6 overflow-y-auto flex-1">{children}</div>
+          <div className="p-4 sm:p-6 overflow-y-auto flex-1">{children}</div>
 
           {footer && (
-            <div className="flex items-center justify-end gap-3 p-6 pt-4 border-t border-input-border-subtle/60 bg-background/50">
+            <div className="flex items-center justify-end gap-3 p-4 sm:p-6 pt-3 sm:pt-4 border-t border-input-border-subtle/60 bg-background/50">
               {footer}
             </div>
           )}

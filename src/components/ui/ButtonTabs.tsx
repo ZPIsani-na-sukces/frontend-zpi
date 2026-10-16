@@ -27,7 +27,7 @@ export function ButtonTabs<T extends string = string>({
   'aria-label': ariaLabel,
 }: ButtonTabsProps<T>) {
   return (
-    <div role="tablist" aria-label={ariaLabel} className={cn('flex gap-2', className)}>
+    <div role="tablist" aria-label={ariaLabel} className={cn('flex gap-1.5 sm:gap-2 overflow-x-auto max-w-full', className)}>
       {tabs.map((tab) => {
         const isActive = activeTab === tab.id;
         const icon = tab.icon ?? tab.leftIcon;
@@ -42,7 +42,7 @@ export function ButtonTabs<T extends string = string>({
             leftIcon={icon}
             disabled={tab.disabled}
             onClick={() => onChange(tab.id)}
-            className="flex-1"
+            className="flex-1 min-w-0 max-sm:px-2.5 max-sm:text-xs shrink-0 sm:shrink"
           >
             {tab.label}
           </Button>

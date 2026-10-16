@@ -62,15 +62,15 @@ export const MedicalRecordDetailsModal: React.FC<MedicalRecordDetailsModalProps>
             {record.files.length > 0 ? (
               <div className="flex flex-col gap-2">
                 {record.files.map(file => (
-                  <div key={file.fileId} className="flex items-center justify-between p-3 bg-slate-50 border border-slate-100 rounded-lg">
-                    <div className="flex items-center gap-3 overflow-hidden">
-                      <File className="w-5 h-5 text-slate-400 flex-shrink-0" />
+                  <div key={file.fileId} className="flex items-center justify-between p-3 bg-slate-50 border border-slate-100 rounded-lg gap-2">
+                    <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                      <File className="w-4 h-4 text-slate-400 shrink-0" />
                       <span className="text-sm text-slate-700 truncate" title={file.originalName}>
                         {file.originalName}
                       </span>
                     </div>
-                    <Button variant="text" size="sm" onClick={() => handleDownload(file.fileId)}>
-                      <Download className="w-4 h-4 mr-2" />
+                    <Button variant="text" size="sm" onClick={() => handleDownload(file.fileId)} className="shrink-0">
+                      <Download className="w-4 h-4 mr-1.5" />
                       Pobierz
                     </Button>
                   </div>
@@ -81,18 +81,18 @@ export const MedicalRecordDetailsModal: React.FC<MedicalRecordDetailsModalProps>
             )}
           </div>
           
-          <div className="flex justify-between items-center pt-4 border-t border-slate-100 mt-2">
-            <div className="flex gap-2">
-              <Button variant="secondary" onClick={() => setIsEditModalOpen(true)}>
+          <div className="flex flex-col-reverse sm:flex-row justify-between sm:items-center gap-3 pt-4 border-t border-slate-100 mt-2">
+            <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+              <Button variant="secondary" onClick={() => setIsEditModalOpen(true)} className="w-full sm:w-auto">
                 <Edit className="w-4 h-4 mr-2" />
                 Edytuj
               </Button>
-              <Button variant="danger" onClick={() => setIsDeleteDialogOpen(true)}>
+              <Button variant="danger" onClick={() => setIsDeleteDialogOpen(true)} className="w-full sm:w-auto">
                 <Trash2 className="w-4 h-4 mr-2" />
                 Usuń
               </Button>
             </div>
-            <Button variant="secondary" onClick={onClose}>
+            <Button variant="secondary" onClick={onClose} className="w-full sm:w-auto">
               Zamknij
             </Button>
           </div>

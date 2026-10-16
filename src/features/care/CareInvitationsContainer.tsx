@@ -43,18 +43,22 @@ export const CareInvitationsContainer: React.FC = () => {
         title="Podopieczni" 
         description="Zarządzaj swoimi seniorami i wysłanymi zaproszeniami."
         action={
-          <Button leftIcon={<UserPlus size={18} />} onClick={() => setIsModalOpen(true)}>
+          <Button 
+            leftIcon={<UserPlus size={18} />} 
+            onClick={() => setIsModalOpen(true)}
+            className="w-full sm:w-auto"
+          >
             Dodaj seniora
           </Button>
         }
       />
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-        <Card className="h-full shadow-sm">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 items-start">
+        <Card className="h-full shadow-xs sm:shadow-sm">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <User size={20} className="text-primary-600" />
-              Twoi seniorzy
+            <CardTitle className="flex items-center gap-2 text-title-medium sm:text-title-large">
+              <User size={20} className="text-primary-600 shrink-0" />
+              <span>Twoi seniorzy</span>
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -74,7 +78,7 @@ export const CareInvitationsContainer: React.FC = () => {
                   ))}
                 </ul>
                 {hasNextSeniors && (
-                  <div className="mt-6 flex justify-center">
+                  <div className="mt-4 sm:mt-6 flex justify-center">
                     <LoadMoreButton 
                       onClick={() => fetchNextSeniors()} 
                       isLoading={isFetchingNextSeniors} 
@@ -91,11 +95,11 @@ export const CareInvitationsContainer: React.FC = () => {
           </CardContent>
         </Card>
 
-        <Card className="h-full shadow-sm">
+        <Card className="h-full shadow-xs sm:shadow-sm">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Clock size={20} className="text-orange-500" />
-              Oczekujące zaproszenia
+            <CardTitle className="flex items-center gap-2 text-title-medium sm:text-title-large">
+              <Clock size={20} className="text-orange-500 shrink-0" />
+              <span>Oczekujące zaproszenia</span>
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -115,7 +119,7 @@ export const CareInvitationsContainer: React.FC = () => {
                   ))}
                 </ul>
                 {hasNextInvitations && (
-                  <div className="mt-6 flex justify-center">
+                  <div className="mt-4 sm:mt-6 flex justify-center">
                     <LoadMoreButton 
                       onClick={() => fetchNextInvitations()} 
                       isLoading={isFetchingNextInvitations} 

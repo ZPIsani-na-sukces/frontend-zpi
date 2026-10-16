@@ -134,11 +134,21 @@ function RoutineForm({ task, onClose, onSave }: RoutineFormProps) {
           </Button>
         </div>
 
-        <div className="flex justify-end gap-3 pt-4">
-          <Button type="button" variant="secondary" onClick={onClose} disabled={isSubmitting}>
+        <div className="flex flex-col-reverse sm:flex-row justify-end gap-2 sm:gap-3 pt-4 w-full">
+          <Button 
+            type="button" 
+            variant="secondary" 
+            onClick={onClose} 
+            disabled={isSubmitting}
+            className="w-full sm:w-auto"
+          >
             Anuluj
           </Button>
-          <Button type="submit" disabled={isSubmitting}>
+          <Button 
+            type="submit" 
+            disabled={isSubmitting}
+            className="w-full sm:w-auto"
+          >
             {isSubmitting ? 'Zapisywanie...' : 'Zapisz'}
           </Button>
         </div>

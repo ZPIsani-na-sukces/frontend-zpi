@@ -7,9 +7,10 @@ import { Spinner } from '../ui'
 
 export interface SeniorSelectorProps {
   isCollapsed: boolean
+  onItemClick?: () => void
 }
 
-export const SeniorSelector: React.FC<SeniorSelectorProps> = ({ isCollapsed }) => {
+export const SeniorSelector: React.FC<SeniorSelectorProps> = ({ isCollapsed, onItemClick }) => {
   const { activeSeniorId, setActiveSeniorId, activeSenior, isLoadingSeniors, seniors } = useActiveSenior()
   const [isOpen, setIsOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
@@ -60,9 +61,17 @@ export const SeniorSelector: React.FC<SeniorSelectorProps> = ({ isCollapsed }) =
     }
   }, [isOpen])
 
+  const handleToggleOpen = () => {
+    setIsOpen((prev) => {
+      if (!prev) {
+        setSearchQuery('')
+      }
+      return !prev
+    })
+  }
+
   useEffect(() => {
     if (isOpen) {
-      setSearchQuery('')
       const timer = setTimeout(() => {
         searchInputRef.current?.focus()
       }, 50)
@@ -96,7 +105,7 @@ export const SeniorSelector: React.FC<SeniorSelectorProps> = ({ isCollapsed }) =
         <div className="py-3 flex justify-center">
           <button
             type="button"
-            onClick={() => setIsOpen((prev) => !prev)}
+            onClick={handleToggleOpen}
             aria-expanded={isOpen}
             aria-haspopup="listbox"
             title={
@@ -130,7 +139,7 @@ export const SeniorSelector: React.FC<SeniorSelectorProps> = ({ isCollapsed }) =
 
           <button
             type="button"
-            onClick={() => setIsOpen((prev) => !prev)}
+            onClick={handleToggleOpen}
             aria-expanded={isOpen}
             aria-haspopup="listbox"
             className={cn(
@@ -215,6 +224,7 @@ export const SeniorSelector: React.FC<SeniorSelectorProps> = ({ isCollapsed }) =
                   onClick={() => {
                     setActiveSeniorId(item.senior.userId)
                     setIsOpen(false)
+                    onItemClick?.()
                   }}
                   className={cn(
                     'w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-left text-body-small transition-colors cursor-pointer',
@@ -257,7 +267,10 @@ export const SeniorSelector: React.FC<SeniorSelectorProps> = ({ isCollapsed }) =
           <div className="border-t border-black/10 mt-1.5 pt-1.5">
             <Link
               to="/invitations"
-              onClick={() => setIsOpen(false)}
+              onClick={() => {
+                setIsOpen(false)
+                onItemClick?.()
+              }}
               className="flex items-center gap-2 w-full px-2.5 py-2 text-label-small text-primary hover:bg-primary/5 rounded-lg transition-colors font-semibold cursor-pointer"
             >
               <UserPlus className="w-4 h-4" />

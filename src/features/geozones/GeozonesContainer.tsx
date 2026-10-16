@@ -9,6 +9,7 @@ import { Button } from '../../components/ui/Button';
 import { ConfirmDialog } from '../../components/ui/ConfirmDialog';
 import { PageHeader } from '../../components/ui/PageHeader';
 import { ButtonTabs } from '../../components/ui/ButtonTabs';
+import { Spinner } from '../../components/ui/Spinner';
 import { MapPin, Home } from 'lucide-react';
 
 import type { GeoZoneDto, SaveGeoZoneRequest, SaveHomeAddressRequest } from '../../types/geozones.types';
@@ -85,11 +86,15 @@ export const GeozonesContainer: React.FC = () => {
   };
 
   if (!seniorId) {
-    return <div className="p-4 text-center">Wybierz seniora, aby zarządzać geostrefami.</div>;
+    return <div className="p-4 text-center text-gray-500">Wybierz seniora, aby zarządzać geostrefami.</div>;
   }
 
   if (isLoadingGeozones || isLoadingHome) {
-    return <div className="p-4 text-center">Ładowanie...</div>;
+    return (
+      <div className="flex justify-center p-8 sm:p-10">
+        <Spinner />
+      </div>
+    );
   }
 
   return (
@@ -99,7 +104,7 @@ export const GeozonesContainer: React.FC = () => {
         description="Skonfiguruj adres domowy oraz obszary bezpieczne dla seniora."
         action={
           activeTab === 'geozones' && (
-            <Button onClick={handleOpenCreateModal} className="flex items-center gap-2">
+            <Button onClick={handleOpenCreateModal} className="w-full sm:w-auto flex items-center justify-center gap-2">
               Dodaj geostrefę
             </Button>
           )
@@ -110,8 +115,8 @@ export const GeozonesContainer: React.FC = () => {
         activeTab={activeTab}
         onChange={setActiveTab}
         tabs={[
-          { id: 'geozones', label: 'Geostrefy', icon: <MapPin className="w-5 h-5" /> },
-          { id: 'home', label: 'Adres domowy', icon: <Home className="w-5 h-5" /> },
+          { id: 'geozones', label: 'Geostrefy', icon: <MapPin className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" /> },
+          { id: 'home', label: 'Adres domowy', icon: <Home className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" /> },
         ]}
       />
 

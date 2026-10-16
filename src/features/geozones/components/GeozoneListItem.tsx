@@ -15,8 +15,8 @@ export const GeozoneListItem: React.FC<GeozoneListItemProps> = ({ zone, onEdit, 
   const dotColor = zone.isActive ? MAP_COLORS.activeZone.stroke : MAP_COLORS.inactiveZone.stroke;
 
   return (
-    <div className="flex items-center justify-between p-3 border border-black/10 rounded-lg bg-surface hover:bg-surface-variant/30 transition-colors">
-      <div className="flex items-center gap-3 min-w-0">
+    <div className="flex items-center justify-between p-3 sm:p-3.5 border border-black/10 rounded-lg bg-surface hover:bg-surface-variant/30 transition-colors gap-3">
+      <div className="flex items-center gap-3 min-w-0 flex-1">
         <span
           className="w-3 h-3 rounded-full shrink-0"
           style={{
@@ -25,9 +25,9 @@ export const GeozoneListItem: React.FC<GeozoneListItemProps> = ({ zone, onEdit, 
             outlineOffset: '1px',
           }}
         />
-        <div className="min-w-0">
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-label-large text-on-surface truncate">{zone.name}</span>
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+            <span className="text-label-large text-on-surface break-words font-bold">{zone.name}</span>
             {!zone.isActive && <Badge variant="neutral" size="sm">Nieaktywna</Badge>}
             {zone.smsOnExitEnabled && (
               <Badge variant="primary" size="sm" icon={<MessageSquare className="w-3 h-3" />}>
@@ -35,16 +35,16 @@ export const GeozoneListItem: React.FC<GeozoneListItemProps> = ({ zone, onEdit, 
               </Badge>
             )}
           </div>
-          <span className="text-body-small text-on-surface-variant">
+          <span className="text-body-small text-on-surface-variant block mt-0.5">
             Promień: {zone.radiusMeters}m
           </span>
         </div>
       </div>
-      <div className="flex items-center gap-1 shrink-0 ml-2">
-        <Button variant="text" size="sm" onClick={() => onEdit(zone)}>
+      <div className="flex items-center gap-1 shrink-0">
+        <Button variant="text" size="sm" onClick={() => onEdit(zone)} className="p-2" title="Edytuj">
           <Edit className="w-4 h-4" />
         </Button>
-        <Button variant="text" size="sm" onClick={() => onDelete(zone.zoneId)} className="text-error">
+        <Button variant="text" size="sm" onClick={() => onDelete(zone.zoneId)} className="text-error p-2" title="Usuń">
           <Trash2 className="w-4 h-4" />
         </Button>
       </div>

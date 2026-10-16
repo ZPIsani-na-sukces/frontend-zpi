@@ -79,14 +79,14 @@ const HomeAddressFormContent: React.FC<HomeAddressFormProps> = ({
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="flex items-center gap-2">
+        <CardTitle className="text-title-medium sm:text-title-large flex items-center gap-2">
           <Home className="w-5 h-5" />
           Adres domowy (Bezpieczny powrót)
         </CardTitle>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
             <div className="space-y-4">
               <Input
                 label="Ulica"
@@ -95,7 +95,7 @@ const HomeAddressFormContent: React.FC<HomeAddressFormProps> = ({
                 onChange={handleChange}
                 placeholder="np. Marszałkowska"
               />
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-2 gap-3 sm:gap-4">
                 <Input
                   label="Nr budynku *"
                   name="buildingNumber"
@@ -127,7 +127,7 @@ const HomeAddressFormContent: React.FC<HomeAddressFormProps> = ({
             </div>
             
             <div className="space-y-4 flex flex-col h-full">
-              <div className="flex-1 min-h-[250px] border border-black/10 rounded-lg overflow-hidden relative z-0 flex flex-col items-center justify-center bg-surface-variant/20">
+              <div className="flex-1 min-h-[220px] sm:min-h-[280px] h-[220px] sm:h-auto border border-black/10 rounded-lg overflow-hidden relative z-0 flex flex-col items-center justify-center bg-surface-variant/20">
               {!showMap ? (
                 <div
                   className="text-center p-4 text-on-surface-variant text-body-medium cursor-pointer"
@@ -157,7 +157,7 @@ const HomeAddressFormContent: React.FC<HomeAddressFormProps> = ({
               <Button
                 type="button"
                 variant="secondary"
-                className="w-full flex items-center gap-2 justify-center"
+                className="w-full flex items-center gap-2 justify-center max-sm:py-2.5 max-sm:text-xs max-sm:px-3 text-center"
                 onClick={handleDetectAddress}
                 disabled={isDetecting || !showMap}
               >
@@ -167,7 +167,7 @@ const HomeAddressFormContent: React.FC<HomeAddressFormProps> = ({
             </div>
           </div>
           <div className="flex justify-end pt-2">
-            <Button type="submit" disabled={isLoading}>
+            <Button type="submit" disabled={isLoading} className="w-full sm:w-auto">
               Zapisz adres
             </Button>
           </div>

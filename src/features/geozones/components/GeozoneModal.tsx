@@ -97,7 +97,7 @@ const GeozoneForm: React.FC<GeozoneFormProps> = ({
 
       <div className="space-y-2">
         <label className="text-label-medium text-on-surface">Środek strefy na mapie (kliknij, aby zmienić)</label>
-        <div className="h-48 border border-black/10 rounded-lg overflow-hidden relative z-0">
+        <div className="h-44 sm:h-52 border border-black/10 rounded-lg overflow-hidden relative z-0">
           <MapContainer
             center={[formData.center.latitude, formData.center.longitude]}
             zoom={14}
@@ -139,11 +139,11 @@ const GeozoneForm: React.FC<GeozoneFormProps> = ({
         </div>
       )}
 
-      <div className="flex justify-end gap-2 pt-4">
-        <Button type="button" variant="secondary" onClick={onClose}>
+      <div className="flex flex-col-reverse sm:flex-row justify-end gap-2 pt-4">
+        <Button type="button" variant="secondary" onClick={onClose} className="w-full sm:w-auto">
           Anuluj
         </Button>
-        <Button type="submit" disabled={isLoading}>
+        <Button type="submit" disabled={isLoading} className="w-full sm:w-auto">
           Zapisz
         </Button>
       </div>

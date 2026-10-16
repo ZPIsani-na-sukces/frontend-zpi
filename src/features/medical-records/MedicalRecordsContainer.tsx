@@ -39,14 +39,14 @@ export const MedicalRecordsContainer: React.FC = () => {
         title="Historia medyczna"
         description="Przeglądaj i zarządzaj dokumentacją medyczną podopiecznego."
         action={
-          <Button onClick={() => setIsAddModalOpen(true)} className="whitespace-nowrap" leftIcon={<Plus className="w-4 h-4 mr-2" />}>
+          <Button onClick={() => setIsAddModalOpen(true)} className="w-full sm:w-auto whitespace-nowrap" leftIcon={<Plus className="w-4 h-4 mr-2" />}>
             Dodaj dokument
           </Button>
         }
       />
 
-      <div className="flex flex-col gap-6">
-        <div className="flex flex-col sm:flex-row gap-4 flex-1">
+      <div className="flex flex-col gap-4 sm:gap-6">
+        <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 flex-1">
           <Input
             placeholder="Szukaj dokumentów..."
             value={search}
@@ -68,22 +68,25 @@ export const MedicalRecordsContainer: React.FC = () => {
         </div>
 
         {isLoading ? (
-          <div className="flex justify-center p-8">
+          <div className="flex justify-center p-8 sm:p-10">
             <Spinner size="lg" />
           </div>
         ) : allItems.length === 0 ? (
           <EmptyState
             title="Brak dokumentów"
             description="Nie znaleziono żadnych dokumentów medycznych. Dodaj pierwszy wpis, aby rozpocząć."
+            className="py-10"
           />
         ) : (
           <>
             <MedicalRecordsTable records={allItems} seniorId={activeSenior.senior.userId} />
             {hasNextPage && (
-              <LoadMoreButton
-                onClick={() => fetchNextPage()}
-                isLoading={isFetchingNextPage}
-              />
+              <div className="mt-4 sm:mt-6 flex justify-center">
+                <LoadMoreButton
+                  onClick={() => fetchNextPage()}
+                  isLoading={isFetchingNextPage}
+                />
+              </div>
             )}
           </>
         )}

@@ -41,7 +41,7 @@ export const CardHeader = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn('flex flex-col space-y-1.5 p-6 pb-5 border-b border-gray-100', className)}
+    className={cn('flex flex-col space-y-1.5 p-4 sm:p-6 pb-3 sm:pb-5 border-b border-gray-100', className)}
     {...props}
   />
 ))
@@ -75,7 +75,7 @@ export const CardContent = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
 >(({ className, ...props }, ref) => (
-  <div ref={ref} className={cn('p-6', className)} {...props} />
+  <div ref={ref} className={cn('p-4 sm:p-6', className)} {...props} />
 ))
 CardContent.displayName = 'CardContent'
 
@@ -85,7 +85,7 @@ export const CardFooter = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn('flex items-center p-6 pt-0', className)}
+    className={cn('flex items-center p-4 sm:p-6 pt-0', className)}
     {...props}
   />
 ))

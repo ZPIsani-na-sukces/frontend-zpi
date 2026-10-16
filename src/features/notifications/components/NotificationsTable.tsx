@@ -14,6 +14,7 @@ import { Spinner } from '../../../components/ui/Spinner';
 import { EmptyState } from '../../../components/ui/EmptyState';
 import { LoadMoreButton } from '../../../components/ui/LoadMoreButton';
 import { IncidentStatusCell } from './IncidentStatusCell';
+import { NotificationItem } from './NotificationItem';
 import type {
   NotificationDto,
   NotificationType,
@@ -65,7 +66,7 @@ export const NotificationsTable: React.FC<NotificationsTableProps> = ({
 }) => {
   if (isLoading) {
     return (
-      <div className="flex flex-col items-center justify-center p-16 gap-3 bg-surface rounded-xl border border-input-border-subtle shadow-xs">
+      <div className="flex flex-col items-center justify-center p-8 sm:p-16 gap-3 bg-surface rounded-xl border border-input-border-subtle shadow-xs">
         <Spinner size="lg" />
         <span className="text-body-medium text-on-surface/70">
           Wczytywanie powiadomień...
@@ -93,7 +94,7 @@ export const NotificationsTable: React.FC<NotificationsTableProps> = ({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="bg-surface rounded-xl border border-input-border-subtle shadow-xs overflow-hidden">
+      <div className="hidden md:block bg-surface rounded-xl border border-input-border-subtle shadow-xs overflow-hidden">
         <Table>
           <TableHeader>
             <TableRow>
@@ -256,6 +257,33 @@ export const NotificationsTable: React.FC<NotificationsTableProps> = ({
             )}
           </TableBody>
         </Table>
+      </div>
+
+      <div className="flex flex-col gap-3 md:hidden">
+        {items.length === 0 ? (
+          <EmptyState
+            icon={<BellOff className="w-12 h-12 text-on-surface/30" />}
+            title="Brak powiadomień"
+            description="Nie znaleziono żadnych powiadomień spełniających wybrane kryteria."
+          />
+        ) : (
+          items.map((notification) => {
+            const seniorName = notification.seniorId
+              ? seniorMap[notification.seniorId]
+              : undefined;
+
+            return (
+              <NotificationItem
+                key={notification.notificationId}
+                notification={notification}
+                seniorName={seniorName}
+                onMarkAsRead={onMarkAsRead}
+                onOpenDetails={onOpenDetails}
+                isMarkingRead={isMarkingRead}
+              />
+            );
+          })
+        )}
       </div>
 
       {hasNextPage && onFetchNextPage && (
