@@ -1,5 +1,5 @@
-import { mockGeozones, mockHomeAddresses } from '../data/geozones.mock';
-import type { GeoZoneDto, HomeAddressDto, SaveGeoZoneRequest, SaveHomeAddressRequest, DetectAddressRequest, DetectedAddressDto } from '../../types/geozones.types';
+import { mockGeozones, mockHomeAddresses, mockLatestLocations } from '../data/geozones.mock';
+import type { GeoZoneDto, HomeAddressDto, SaveGeoZoneRequest, SaveHomeAddressRequest, DetectAddressRequest, DetectedAddressDto, LatestLocationDto } from '../../types/geozones.types';
 
 const withDelay = <T>(fn: () => T): Promise<T> => 
   new Promise((resolve, reject) => setTimeout(() => {
@@ -10,6 +10,7 @@ const getCurrentInstant = () => new Date().toISOString();
 
 const geozones = [...mockGeozones];
 const homeAddresses = { ...mockHomeAddresses };
+const latestLocations = { ...mockLatestLocations };
 
 export const geozonesMockService = {
   getHomeAddress: async (seniorId: string): Promise<HomeAddressDto> => {
@@ -19,6 +20,20 @@ export const geozonesMockService = {
         throw new Error('Not found');
       }
       return address;
+    });
+  },
+
+  getLatestLocation: async (seniorId: string): Promise<LatestLocationDto> => {
+    return withDelay(() => {
+      const location = latestLocations[seniorId];
+      if (!location) {
+        throw new Error('Not found');
+      }
+      return {
+        ...location,
+        capturedAt: getCurrentInstant(),
+        receivedAt: getCurrentInstant(),
+      };
     });
   },
 

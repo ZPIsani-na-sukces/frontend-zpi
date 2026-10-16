@@ -61,3 +61,12 @@ export interface DetectedAddressDto {
   address: GeocodedAddressDto;
 }
 
+export interface LatestLocationDto {
+  deviceId: UUID;
+  coordinates: CoordinatesDto;
+  accuracyMeters: number | null;
+  speedMps: number | null;
+  capturedAt: Instant;
+  receivedAt: Instant;
+}
+
