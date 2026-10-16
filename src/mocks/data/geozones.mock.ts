@@ -1,4 +1,4 @@
-import type { GeoZoneDto, HomeAddressDto } from '../../types/geozones.types';
+import type { GeoZoneDto, HomeAddressDto, LatestLocationDto } from '../../types/geozones.types';
 
 export const mockHomeAddresses: Record<string, HomeAddressDto> = {
   'sen-1': {
@@ -14,6 +14,25 @@ export const mockHomeAddresses: Record<string, HomeAddressDto> = {
     updatedAt: new Date().toISOString(),
     version: 1,
   }
+};
+
+export const mockLatestLocations: Record<string, LatestLocationDto> = {
+  'sen-1': {
+    deviceId: 'dev-1',
+    coordinates: { latitude: 52.2305, longitude: 21.0138 },
+    accuracyMeters: 12.5,
+    speedMps: 0.8,
+    capturedAt: new Date().toISOString(),
+    receivedAt: new Date().toISOString(),
+  },
+  'sen-2': {
+    deviceId: 'dev-2',
+    coordinates: { latitude: 52.2285, longitude: 21.0105 },
+    accuracyMeters: 15.0,
+    speedMps: 0.0,
+    capturedAt: new Date().toISOString(),
+    receivedAt: new Date().toISOString(),
+  },
 };
 
 export const mockGeozones: GeoZoneDto[] = [

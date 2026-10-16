@@ -10,4 +10,6 @@ export const MAP_COLORS = {
   inactiveZone: { stroke: '#9ca3af', fill: '#e5e7eb' },
   modalZone: { stroke: '#2563eb', fill: '#3b82f6' },
   homeMarker: '#2563eb',
+  seniorMarker: '#dc2626',
+  seniorAccuracy: { stroke: '#dc2626', fill: '#ef4444' },
 } as const;

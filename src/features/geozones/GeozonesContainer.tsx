@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useActiveSenior } from '../../contexts/ActiveSeniorContext';
-import { useGeozones, useHomeAddress } from '../../hooks/queries/useGeozones';
+import { useGeozones, useHomeAddress, useLatestLocation } from '../../hooks/queries/useGeozones';
 import { useCreateGeozone, useUpdateGeozone, useDeleteGeozone, useUpdateHomeAddress } from '../../hooks/mutations/useGeozones';
 import { HomeAddressForm } from './components/HomeAddressForm';
 import { GeozonesMap } from './components/GeozonesMap';
@@ -19,9 +19,13 @@ import { PageLayout } from '../../components/layout/PageLayout';
 export const GeozonesContainer: React.FC = () => {
   const { activeSenior } = useActiveSenior();
   const seniorId = activeSenior?.senior.userId;
+  const seniorName = activeSenior
+    ? `${activeSenior.senior.firstName} ${activeSenior.senior.lastName}`.trim()
+    : undefined;
 
   const { data: geozones = [], isLoading: isLoadingGeozones } = useGeozones(seniorId);
   const { data: homeAddress, isLoading: isLoadingHome } = useHomeAddress(seniorId);
+  const { data: latestLocation } = useLatestLocation(seniorId);
 
   const createMutation = useCreateGeozone();
   const updateMutation = useUpdateGeozone();
@@ -132,6 +136,8 @@ export const GeozonesContainer: React.FC = () => {
         <GeozonesMap
           geozones={geozones}
           homeAddress={homeAddress}
+          latestLocation={latestLocation}
+          seniorName={seniorName}
           onEdit={handleOpenEditModal}
           onDelete={handleDeleteGeozone}
         />
