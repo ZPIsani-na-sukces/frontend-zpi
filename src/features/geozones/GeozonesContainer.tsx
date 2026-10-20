@@ -57,7 +57,7 @@ export const GeozonesContainer: React.FC = () => {
     
     if (editingZone) {
       updateMutation.mutate(
-        { seniorId, zoneId: editingZone.zoneId, data },
+        { seniorId, zoneId: editingZone.zoneId, data, etag: editingZone.version },
         { onSuccess: handleCloseModal }
       );
     } else {
@@ -73,9 +73,10 @@ export const GeozonesContainer: React.FC = () => {
   };
 
   const handleConfirmDeleteZone = () => {
-    if (!seniorId || !zoneToDelete) return;
+    const zone = geozones.find((z) => z.zoneId === zoneToDelete);
+    if (!seniorId || !zone) return;
     deleteMutation.mutate(
-      { seniorId, zoneId: zoneToDelete },
+      { seniorId, zoneId: zone.zoneId, etag: zone.version },
       {
         onSuccess: () => {
           setZoneToDelete(null);
@@ -86,7 +87,7 @@ export const GeozonesContainer: React.FC = () => {
 
   const handleSaveHomeAddress = (data: SaveHomeAddressRequest) => {
     if (!seniorId) return;
-    updateHomeMutation.mutate({ seniorId, data });
+    updateHomeMutation.mutate({ seniorId, data, etag: homeAddress?.version });
   };
 
   if (!seniorId) {

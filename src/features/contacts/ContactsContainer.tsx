@@ -22,7 +22,7 @@ export function ContactsContainer() {
   const seniorId = activeSenior?.senior.userId;
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingContact, setEditingContact] = useState<ContactDto | null>(null);
-  const [contactToDelete, setContactToDelete] = useState<string | null>(null);
+  const [contactToDelete, setContactToDelete] = useState<ContactDto | null>(null);
 
   const { data, isLoading, error, fetchNextPage, hasNextPage, isFetchingNextPage } = useContacts(seniorId);
   const createContact = useCreateContact(seniorId!);
@@ -35,23 +35,30 @@ export function ContactsContainer() {
 
   const handleSaveContact = async (data: SaveContactRequest) => {
     if (editingContact) {
-      await updateContact.mutateAsync({ contactId: editingContact.contactId, data });
+      await updateContact.mutateAsync({
+        contactId: editingContact.contactId,
+        data,
+        etag: editingContact.version,
+      });
     } else {
       await createContact.mutateAsync(data);
     }
   };
 
-  const handleDelete = (contactId: string) => {
-    setContactToDelete(contactId);
+  const handleDelete = (contact: ContactDto) => {
+    setContactToDelete(contact);
   };
 
   const handleConfirmDelete = () => {
     if (!contactToDelete) return;
-    deleteContact.mutate(contactToDelete, {
-      onSuccess: () => {
-        setContactToDelete(null);
-      },
-    });
+    deleteContact.mutate(
+      { contactId: contactToDelete.contactId, etag: contactToDelete.version },
+      {
+        onSuccess: () => {
+          setContactToDelete(null);
+        },
+      }
+    );
   };
 
   const openModalForNew = () => {
@@ -120,7 +127,7 @@ export function ContactsContainer() {
                         <TableCell>
                           <TableRowActions
                             onEdit={() => openModalForEdit(contact)}
-                            onDelete={() => handleDelete(contact.contactId)}
+                            onDelete={() => handleDelete(contact)}
                           />
                         </TableCell>
                       </TableRow>
@@ -183,7 +190,7 @@ export function ContactsContainer() {
 
                       <CardRowActions
                         onEdit={() => openModalForEdit(contact)}
-                        onDelete={() => handleDelete(contact.contactId)}
+                        onDelete={() => handleDelete(contact)}
                       />
                     </Card>
                   ))}

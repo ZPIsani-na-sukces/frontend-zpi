@@ -39,33 +39,45 @@ export const medicalRecordsService = {
       ? medicalRecordsMockService.createMedicalRecord(seniorId, metadata, files)
       : medicalRecordsApi.createMedicalRecord(seniorId, metadata, files);
   },
+
   updateMedicalRecord: (
     seniorId: string,
     recordId: string,
     metadata: SaveMedicalRecordMetadataRequest,
-    etag?: string
+    etag: string | number
   ): Promise<MedicalRecordDto> => {
     return env.USE_MOCKS
       ? medicalRecordsMockService.updateMedicalRecord(seniorId, recordId, metadata, etag)
       : medicalRecordsApi.updateMedicalRecord(seniorId, recordId, metadata, etag);
   },
 
-  deleteMedicalRecord: (seniorId: string, recordId: string): Promise<void> => {
+  deleteMedicalRecord: (seniorId: string, recordId: string, etag: string | number): Promise<void> => {
     return env.USE_MOCKS
-      ? medicalRecordsMockService.deleteMedicalRecord(seniorId, recordId)
-      : medicalRecordsApi.deleteMedicalRecord(seniorId, recordId);
+      ? medicalRecordsMockService.deleteMedicalRecord(seniorId, recordId, etag)
+      : medicalRecordsApi.deleteMedicalRecord(seniorId, recordId, etag);
   },
 
-  addMedicalFile: (seniorId: string, recordId: string, file: File) => {
+  addMedicalFile: (seniorId: string, recordId: string, file: File, etag: string | number) => {
     return env.USE_MOCKS
-      ? medicalRecordsMockService.addMedicalFile(seniorId, recordId, file)
-      : medicalRecordsApi.addMedicalFile(seniorId, recordId, file);
+      ? medicalRecordsMockService.addMedicalFile(seniorId, recordId, file, etag)
+      : medicalRecordsApi.addMedicalFile(seniorId, recordId, file, etag);
   },
 
-  deleteMedicalFile: (seniorId: string, recordId: string, fileId: string) => {
+  deleteMedicalFile: (seniorId: string, recordId: string, fileId: string, etag: string | number) => {
     return env.USE_MOCKS
-      ? medicalRecordsMockService.deleteMedicalFile(seniorId, recordId, fileId)
-      : medicalRecordsApi.deleteMedicalFile(seniorId, recordId, fileId);
+      ? medicalRecordsMockService.deleteMedicalFile(seniorId, recordId, fileId, etag)
+      : medicalRecordsApi.deleteMedicalFile(seniorId, recordId, fileId, etag);
+  },
+
+  getFileContent: (
+    seniorId: string,
+    recordId: string,
+    fileId: string,
+    disposition: 'inline' | 'attachment' = 'attachment'
+  ): Promise<Blob> => {
+    return env.USE_MOCKS
+      ? medicalRecordsMockService.getFileContent(seniorId, recordId, fileId, disposition)
+      : medicalRecordsApi.getFileContent(seniorId, recordId, fileId, disposition);
   },
   
   getFileContentUrl: (seniorId: string, recordId: string, fileId: string): string => {

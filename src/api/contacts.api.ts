@@ -1,4 +1,4 @@
-import { apiClient } from './client';
+import { apiClient, formatEtag } from './client';
 import type { ContactDto, SaveContactRequest } from '../types/contacts.types';
 import type { PageDto } from '../types/care.types';
 
@@ -11,11 +11,17 @@ export const contactsApi = {
     return apiClient.post<ContactDto, SaveContactRequest>(`/seniors/${seniorId}/contacts`, data);
   },
 
-  updateContact: (seniorId: string, contactId: string, data: SaveContactRequest): Promise<ContactDto> => {
-    return apiClient.put<ContactDto, SaveContactRequest>(`/seniors/${seniorId}/contacts/${contactId}`, data);
+  updateContact: (seniorId: string, contactId: string, data: SaveContactRequest, etag: string | number): Promise<ContactDto> => {
+    return apiClient.put<ContactDto, SaveContactRequest>(
+      `/seniors/${seniorId}/contacts/${contactId}`,
+      data,
+      { headers: { 'If-Match': formatEtag(etag) } }
+    );
   },
 
-  deleteContact: (seniorId: string, contactId: string): Promise<void> => {
-    return apiClient.delete(`/seniors/${seniorId}/contacts/${contactId}`);
+  deleteContact: (seniorId: string, contactId: string, etag: string | number): Promise<void> => {
+    return apiClient.delete(`/seniors/${seniorId}/contacts/${contactId}`, {
+      headers: { 'If-Match': formatEtag(etag) }
+    });
   }
 };

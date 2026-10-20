@@ -12,12 +12,16 @@ export const routinesService = {
     return env.USE_MOCKS ? routinesMockService.createRoutineTask(seniorId, data) : routinesApi.createRoutineTask(seniorId, data);
   },
 
-  updateRoutineTask: (seniorId: string, taskId: string, data: SaveRoutineTaskRequest): Promise<RoutineTaskDto> => {
-    return env.USE_MOCKS ? routinesMockService.updateRoutineTask(seniorId, taskId, data) : routinesApi.updateRoutineTask(seniorId, taskId, data);
+  updateRoutineTask: (seniorId: string, taskId: string, data: SaveRoutineTaskRequest, etag: string | number): Promise<RoutineTaskDto> => {
+    return env.USE_MOCKS
+      ? routinesMockService.updateRoutineTask(seniorId, taskId, data, etag)
+      : routinesApi.updateRoutineTask(seniorId, taskId, data, etag);
   },
 
-  deleteRoutineTask: (seniorId: string, taskId: string): Promise<void> => {
-    return env.USE_MOCKS ? routinesMockService.deleteRoutineTask(seniorId, taskId) : routinesApi.deleteRoutineTask(seniorId, taskId);
+  deleteRoutineTask: (seniorId: string, taskId: string, etag: string | number): Promise<void> => {
+    return env.USE_MOCKS
+      ? routinesMockService.deleteRoutineTask(seniorId, taskId, etag)
+      : routinesApi.deleteRoutineTask(seniorId, taskId, etag);
   },
 
   getTaskOccurrences: (seniorId: string, from: string, to: string, type?: string, taskId?: string, cursor?: string, limit?: number): Promise<PageDto<TaskOccurrenceDto>> => {

@@ -109,7 +109,7 @@ export const medicalRecordsMockService = {
     seniorId: string,
     recordId: string,
     metadata: SaveMedicalRecordMetadataRequest,
-    _etag?: string
+    _etag?: string | number
   ): Promise<MedicalRecordDto> => {
     await delay(500);
     const index = MOCK_MEDICAL_RECORDS.findIndex(r => r.recordId === recordId && r.seniorId === seniorId);
@@ -130,7 +130,7 @@ export const medicalRecordsMockService = {
     return updatedRecord;
   },
 
-  deleteMedicalRecord: async (seniorId: string, recordId: string): Promise<void> => {
+  deleteMedicalRecord: async (seniorId: string, recordId: string, _etag?: string | number): Promise<void> => {
     await delay(500);
     const index = MOCK_MEDICAL_RECORDS.findIndex(r => r.recordId === recordId && r.seniorId === seniorId);
     if (index === -1) throw new Error('Not found');
@@ -138,7 +138,7 @@ export const medicalRecordsMockService = {
     MOCK_MEDICAL_RECORDS.splice(index, 1);
   },
 
-  addMedicalFile: async (seniorId: string, recordId: string, file: File): Promise<MedicalFileDto> => {
+  addMedicalFile: async (seniorId: string, recordId: string, file: File, _etag?: string | number): Promise<MedicalFileDto> => {
     await delay(1000);
     const record = MOCK_MEDICAL_RECORDS.find(r => r.recordId === recordId && r.seniorId === seniorId);
     if (!record) throw new Error('Not found');
@@ -151,10 +151,12 @@ export const medicalRecordsMockService = {
       createdAt: new Date().toISOString()
     };
     record.files.push(newFile);
+    record.version += 1;
+    record.updatedAt = new Date().toISOString();
     return newFile;
   },
 
-  deleteMedicalFile: async (seniorId: string, recordId: string, fileId: string): Promise<void> => {
+  deleteMedicalFile: async (seniorId: string, recordId: string, fileId: string, _etag?: string | number): Promise<void> => {
     await delay(500);
     const record = MOCK_MEDICAL_RECORDS.find(r => r.recordId === recordId && r.seniorId === seniorId);
     if (!record) throw new Error('Not found');
@@ -169,6 +171,19 @@ export const medicalRecordsMockService = {
     if (record.files.length === initialLen) {
       throw new Error('File not found');
     }
+
+    record.version += 1;
+    record.updatedAt = new Date().toISOString();
+  },
+
+  getFileContent: async (
+    _seniorId: string,
+    _recordId: string,
+    _fileId: string,
+    _disposition: 'inline' | 'attachment' = 'attachment'
+  ): Promise<Blob> => {
+    await delay(300);
+    return new Blob(['Mock medical file content'], { type: 'application/pdf' });
   },
   
   getFileContentUrl: (_seniorId: string, _recordId: string, _fileId: string) => {

@@ -35,7 +35,11 @@ export function RoutinesContainer() {
 
   const handleSaveTask = async (data: SaveRoutineTaskRequest) => {
     if (editingTask) {
-      await updateTask.mutateAsync({ taskId: editingTask.taskId, data });
+      await updateTask.mutateAsync({
+        taskId: editingTask.taskId,
+        data,
+        etag: editingTask.version,
+      });
     } else {
       await createTask.mutateAsync(data);
     }
@@ -47,11 +51,18 @@ export function RoutinesContainer() {
 
   const handleConfirmDeleteTask = () => {
     if (!taskToDelete) return;
-    deleteTask.mutate(taskToDelete, {
-      onSuccess: () => {
-        setTaskToDelete(null);
-      },
-    });
+    const task = tasksData?.pages
+      .flatMap((page) => page.items)
+      .find((t) => t.taskId === taskToDelete);
+    if (!task) return;
+    deleteTask.mutate(
+      { taskId: task.taskId, etag: task.version },
+      {
+        onSuccess: () => {
+          setTaskToDelete(null);
+        },
+      }
+    );
   };
 
   const openModalForNew = () => {

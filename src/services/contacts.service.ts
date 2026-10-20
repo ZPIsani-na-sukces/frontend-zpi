@@ -13,11 +13,15 @@ export const contactsService = {
     return env.USE_MOCKS ? contactsMockService.createContact(seniorId, data) : contactsApi.createContact(seniorId, data);
   },
 
-  updateContact: (seniorId: string, contactId: string, data: SaveContactRequest): Promise<ContactDto> => {
-    return env.USE_MOCKS ? contactsMockService.updateContact(seniorId, contactId, data) : contactsApi.updateContact(seniorId, contactId, data);
+  updateContact: (seniorId: string, contactId: string, data: SaveContactRequest, etag: string | number): Promise<ContactDto> => {
+    return env.USE_MOCKS
+      ? contactsMockService.updateContact(seniorId, contactId, data, etag)
+      : contactsApi.updateContact(seniorId, contactId, data, etag);
   },
 
-  deleteContact: (seniorId: string, contactId: string): Promise<void> => {
-    return env.USE_MOCKS ? contactsMockService.deleteContact(seniorId, contactId) : contactsApi.deleteContact(seniorId, contactId);
+  deleteContact: (seniorId: string, contactId: string, etag: string | number): Promise<void> => {
+    return env.USE_MOCKS
+      ? contactsMockService.deleteContact(seniorId, contactId, etag)
+      : contactsApi.deleteContact(seniorId, contactId, etag);
   }
 };

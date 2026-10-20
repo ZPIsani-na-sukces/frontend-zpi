@@ -8,8 +8,15 @@ export const useUpdateHomeAddress = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ seniorId, data }: { seniorId: string; data: SaveHomeAddressRequest }) => 
-      geozonesService.updateHomeAddress(seniorId, data),
+    mutationFn: ({
+      seniorId,
+      data,
+      etag
+    }: {
+      seniorId: string;
+      data: SaveHomeAddressRequest;
+      etag?: string | number;
+    }) => geozonesService.updateHomeAddress(seniorId, data, etag),
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: geozonesKeys.homeAddress(variables.seniorId) });
       toast.success('Zaktualizowano adres domowy');
@@ -47,8 +54,17 @@ export const useUpdateGeozone = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ seniorId, zoneId, data }: { seniorId: string; zoneId: string; data: SaveGeoZoneRequest }) => 
-      geozonesService.updateGeozone(seniorId, zoneId, data),
+    mutationFn: ({
+      seniorId,
+      zoneId,
+      data,
+      etag
+    }: {
+      seniorId: string;
+      zoneId: string;
+      data: SaveGeoZoneRequest;
+      etag: string | number;
+    }) => geozonesService.updateGeozone(seniorId, zoneId, data, etag),
     onSuccess: (_, { seniorId, zoneId }) => {
       queryClient.invalidateQueries({ queryKey: geozonesKeys.lists() });
       queryClient.invalidateQueries({ queryKey: geozonesKeys.detail(seniorId, zoneId) });
@@ -64,8 +80,15 @@ export const useDeleteGeozone = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ seniorId, zoneId }: { seniorId: string; zoneId: string }) => 
-      geozonesService.deleteGeozone(seniorId, zoneId),
+    mutationFn: ({
+      seniorId,
+      zoneId,
+      etag
+    }: {
+      seniorId: string;
+      zoneId: string;
+      etag: string | number;
+    }) => geozonesService.deleteGeozone(seniorId, zoneId, etag),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: geozonesKeys.lists() });
       toast.success('Usunięto strefę');

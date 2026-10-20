@@ -8,6 +8,11 @@ export { ApiError } from './apiError';
 export { tokenStorage } from './tokenStorage';
 export { setSessionExpiredHandler } from './sessionRefresh';
 
+export const formatEtag = (etag: string | number): string => {
+  const raw = String(etag).trim();
+  return raw.startsWith('"') && raw.endsWith('"') ? raw : `"${raw}"`;
+};
+
 type HttpMethod = 'GET' | 'POST' | 'PUT' | 'DELETE';
 
 interface RequestConfig extends RequestOptions {
@@ -54,7 +59,7 @@ const parseBody = async <T>(response: Response): Promise<T> => {
   return (text ? JSON.parse(text) : undefined) as T;
 };
 
-const request = async <T>(method: HttpMethod, path: string, config: RequestConfig = {}): Promise<T> => {
+const requestResponse = async (method: HttpMethod, path: string, config: RequestConfig = {}): Promise<Response> => {
   const { body, params, headers, signal } = config;
   const hasJsonBody = body !== undefined && !(body instanceof FormData);
 
@@ -78,12 +83,22 @@ const request = async <T>(method: HttpMethod, path: string, config: RequestConfi
     throw await createApiError(response, method, path);
   }
 
+  return response;
+};
+
+const request = async <T>(method: HttpMethod, path: string, config: RequestConfig = {}): Promise<T> => {
+  const response = await requestResponse(method, path, config);
   return parseBody<T>(response);
 };
 
 export const apiClient = {
   get: <T>(path: string, params?: QueryParams, options?: RequestOptions): Promise<T> =>
     request<T>('GET', path, { ...options, params }),
+
+  getBlob: async (path: string, params?: QueryParams, options?: RequestOptions): Promise<Blob> => {
+    const response = await requestResponse('GET', path, { ...options, params });
+    return response.blob();
+  },
 
   post: <T, U = unknown>(path: string, body?: U, options?: RequestOptions): Promise<T> =>
     request<T>('POST', path, { ...options, body }),

@@ -40,7 +40,7 @@ export function useUpdateMedicalRecord() {
       seniorId: string;
       recordId: string;
       metadata: SaveMedicalRecordMetadataRequest;
-      etag?: string;
+      etag: string | number;
     }) => medicalRecordsService.updateMedicalRecord(seniorId, recordId, metadata, etag),
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: medicalRecordsKeys.lists(variables.seniorId) });
@@ -57,8 +57,15 @@ export function useDeleteMedicalRecord() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ seniorId, recordId }: { seniorId: string; recordId: string }) => 
-      medicalRecordsService.deleteMedicalRecord(seniorId, recordId),
+    mutationFn: ({ 
+      seniorId, 
+      recordId,
+      etag
+    }: { 
+      seniorId: string; 
+      recordId: string;
+      etag: string | number;
+    }) => medicalRecordsService.deleteMedicalRecord(seniorId, recordId, etag),
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: medicalRecordsKeys.lists(variables.seniorId) });
       toast.success('Dokument medyczny został usunięty');
@@ -76,12 +83,14 @@ export function useAddMedicalFile() {
     mutationFn: ({ 
       seniorId,
       recordId,
-      file 
+      file,
+      etag
     }: { 
       seniorId: string;
       recordId: string;
       file: File;
-    }) => medicalRecordsService.addMedicalFile(seniorId, recordId, file),
+      etag: string | number;
+    }) => medicalRecordsService.addMedicalFile(seniorId, recordId, file, etag),
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: medicalRecordsKeys.detail(variables.seniorId, variables.recordId) });
       queryClient.invalidateQueries({ queryKey: medicalRecordsKeys.lists(variables.seniorId) });
@@ -100,12 +109,14 @@ export function useDeleteMedicalFile() {
     mutationFn: ({ 
       seniorId,
       recordId,
-      fileId 
+      fileId,
+      etag
     }: { 
       seniorId: string;
       recordId: string;
       fileId: string;
-    }) => medicalRecordsService.deleteMedicalFile(seniorId, recordId, fileId),
+      etag: string | number;
+    }) => medicalRecordsService.deleteMedicalFile(seniorId, recordId, fileId, etag),
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: medicalRecordsKeys.detail(variables.seniorId, variables.recordId) });
       queryClient.invalidateQueries({ queryKey: medicalRecordsKeys.lists(variables.seniorId) });
@@ -117,3 +128,31 @@ export function useDeleteMedicalFile() {
   });
 }
 
+export function useDownloadMedicalFile() {
+  return useMutation({
+    mutationFn: async ({
+      seniorId,
+      recordId,
+      fileId,
+      fileName,
+    }: {
+      seniorId: string;
+      recordId: string;
+      fileId: string;
+      fileName: string;
+    }) => {
+      const blob = await medicalRecordsService.getFileContent(seniorId, recordId, fileId, 'attachment');
+      const objectUrl = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = objectUrl;
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(objectUrl);
+    },
+    onError: () => {
+      toast.error('Nie udało się pobrać pliku');
+    },
+  });
+}

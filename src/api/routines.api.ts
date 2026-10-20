@@ -1,4 +1,4 @@
-import { apiClient } from './client';
+import { apiClient, formatEtag } from './client';
 import type { PageDto, RoutineTaskDto, SaveRoutineTaskRequest, TaskOccurrenceDto } from '../types/routines.types';
 
 export const routinesApi = {
@@ -10,12 +10,18 @@ export const routinesApi = {
     return apiClient.post<RoutineTaskDto, SaveRoutineTaskRequest>(`/seniors/${seniorId}/routine-tasks`, data);
   },
 
-  updateRoutineTask: (seniorId: string, taskId: string, data: SaveRoutineTaskRequest): Promise<RoutineTaskDto> => {
-    return apiClient.put<RoutineTaskDto, SaveRoutineTaskRequest>(`/seniors/${seniorId}/routine-tasks/${taskId}`, data);
+  updateRoutineTask: (seniorId: string, taskId: string, data: SaveRoutineTaskRequest, etag: string | number): Promise<RoutineTaskDto> => {
+    return apiClient.put<RoutineTaskDto, SaveRoutineTaskRequest>(
+      `/seniors/${seniorId}/routine-tasks/${taskId}`,
+      data,
+      { headers: { 'If-Match': formatEtag(etag) } }
+    );
   },
 
-  deleteRoutineTask: (seniorId: string, taskId: string): Promise<void> => {
-    return apiClient.delete(`/seniors/${seniorId}/routine-tasks/${taskId}`);
+  deleteRoutineTask: (seniorId: string, taskId: string, etag: string | number): Promise<void> => {
+    return apiClient.delete(`/seniors/${seniorId}/routine-tasks/${taskId}`, {
+      headers: { 'If-Match': formatEtag(etag) }
+    });
   },
 
   getTaskOccurrences: (seniorId: string, from: string, to: string, type?: string, taskId?: string, cursor?: string, limit?: number): Promise<PageDto<TaskOccurrenceDto>> => {

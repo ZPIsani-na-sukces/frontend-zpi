@@ -20,6 +20,9 @@ interface MedicalRecordsTableProps {
 
 export const MedicalRecordsTable: React.FC<MedicalRecordsTableProps> = ({ records, seniorId }) => {
   const [selectedRecord, setSelectedRecord] = useState<MedicalRecordDto | null>(null);
+  const activeRecord = selectedRecord
+    ? (records.find((r) => r.recordId === selectedRecord.recordId) ?? selectedRecord)
+    : null;
 
   return (
     <>
@@ -121,11 +124,11 @@ export const MedicalRecordsTable: React.FC<MedicalRecordsTableProps> = ({ record
         ))}
       </div>
       
-      {selectedRecord && (
+      {activeRecord && (
         <MedicalRecordDetailsModal
-          isOpen={!!selectedRecord}
+          isOpen={!!activeRecord}
           onClose={() => setSelectedRecord(null)}
-          record={selectedRecord}
+          record={activeRecord}
           seniorId={seniorId}
         />
       )}

@@ -1,4 +1,4 @@
-import { apiClient } from './client';
+import { apiClient, formatEtag } from './client';
 import { env } from '../config/env';
 import type { 
   PageOfMedicalRecordDto, 
@@ -51,30 +51,47 @@ export const medicalRecordsApi = {
     seniorId: string,
     recordId: string,
     metadata: SaveMedicalRecordMetadataRequest,
-    etag?: string
+    etag: string | number
   ) => {
     return apiClient.put<MedicalRecordDto>(
       `/seniors/${seniorId}/medical-records/${recordId}`,
       metadata,
-      etag ? { headers: { 'If-Match': etag } } : undefined,
+      { headers: { 'If-Match': formatEtag(etag) } }
     );
   },
 
-  deleteMedicalRecord: (seniorId: string, recordId: string) => {
-    return apiClient.delete(`/seniors/${seniorId}/medical-records/${recordId}`);
+  deleteMedicalRecord: (seniorId: string, recordId: string, etag: string | number) => {
+    return apiClient.delete(`/seniors/${seniorId}/medical-records/${recordId}`, {
+      headers: { 'If-Match': formatEtag(etag) }
+    });
   },
 
-  addMedicalFile: (seniorId: string, recordId: string, file: File) => {
+  addMedicalFile: (seniorId: string, recordId: string, file: File, etag: string | number) => {
     const formData = new FormData();
     formData.append('file', file);
     return apiClient.post<MedicalFileDto>(
       `/seniors/${seniorId}/medical-records/${recordId}/files`,
-      formData
+      formData,
+      { headers: { 'If-Match': formatEtag(etag) } }
     );
   },
 
-  deleteMedicalFile: (seniorId: string, recordId: string, fileId: string) => {
-    return apiClient.delete(`/seniors/${seniorId}/medical-records/${recordId}/files/${fileId}`);
+  deleteMedicalFile: (seniorId: string, recordId: string, fileId: string, etag: string | number) => {
+    return apiClient.delete(`/seniors/${seniorId}/medical-records/${recordId}/files/${fileId}`, {
+      headers: { 'If-Match': formatEtag(etag) }
+    });
+  },
+
+  getFileContent: (
+    seniorId: string,
+    recordId: string,
+    fileId: string,
+    disposition: 'inline' | 'attachment' = 'attachment'
+  ) => {
+    return apiClient.getBlob(
+      `/seniors/${seniorId}/medical-records/${recordId}/files/${fileId}/content`,
+      { disposition }
+    );
   },
 
   getFileContentUrl: (seniorId: string, recordId: string, fileId: string) => {
