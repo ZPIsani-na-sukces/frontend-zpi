@@ -171,7 +171,7 @@ export const NotificationDetailsModal: React.FC<NotificationDetailsModalProps> =
                         )}
                         <span>{isSms ? 'SMS' : 'Aplikacja (In-App)'}</span>
                       </div>
-                      <span className="text-on-surface/30 hidden sm:inline">•</span>
+                      <span className="text-on-surface/30 hidden sm:inline">|</span>
 
                       <div className="flex items-center gap-1.5 text-body-small text-on-surface/80">
                         <span className={`w-2 h-2 rounded-full shrink-0 ${statusMeta.dotClass}`} />

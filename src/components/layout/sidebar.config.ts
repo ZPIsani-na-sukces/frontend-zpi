@@ -1,8 +1,16 @@
-import { Users, Bell, Contact, ListTodo, MapPin, FileText } from 'lucide-react';
-import { CareInvitationsPage, NotificationsPage, ContactsPage, RoutinesPage, GeozonesPage, MedicalRecordsPage } from '../../pages';
+import { LayoutDashboard, Users, Bell, Contact, ListTodo, MapPin, FileText } from 'lucide-react';
+import { DashboardPage, CareInvitationsPage, NotificationsPage, ContactsPage, RoutinesPage, GeozonesPage, MedicalRecordsPage } from '../../pages';
 import { type SidebarNavItem } from './sidebar.types';
 
 export const navItems: SidebarNavItem[] = [
+  {
+    id: 'dashboard',
+    path: '/dashboard',
+    label: 'Pulpit',
+    icon: LayoutDashboard,
+    component: DashboardPage,
+    requiresSeniorSelection: false
+  },
   {
     id: 'invitations',
     path: '/invitations',
