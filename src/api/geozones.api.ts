@@ -1,4 +1,4 @@
-import { apiClient } from './client';
+import { apiClient, formatEtag } from './client';
 import type { 
   HomeAddressDto, 
   SaveHomeAddressRequest, 
@@ -14,8 +14,16 @@ export const geozonesApi = {
     return apiClient.get(`/seniors/${seniorId}/home-address`);
   },
 
-  updateHomeAddress: async (seniorId: string, data: SaveHomeAddressRequest): Promise<HomeAddressDto> => {
-    return apiClient.put(`/seniors/${seniorId}/home-address`, data);
+  updateHomeAddress: async (
+    seniorId: string,
+    data: SaveHomeAddressRequest,
+    etag?: string | number
+  ): Promise<HomeAddressDto> => {
+    return apiClient.put(`/seniors/${seniorId}/home-address`, data, {
+      headers: etag !== undefined
+        ? { 'If-Match': formatEtag(etag) }
+        : { 'If-None-Match': '*' }
+    });
   },
 
   detectAddress: async (seniorId: string, data: DetectAddressRequest): Promise<DetectedAddressDto> => {
@@ -42,11 +50,20 @@ export const geozonesApi = {
     return apiClient.post(`/seniors/${seniorId}/geozones`, data);
   },
 
-  updateGeozone: async (seniorId: string, zoneId: string, data: SaveGeoZoneRequest): Promise<GeoZoneDto> => {
-    return apiClient.put(`/seniors/${seniorId}/geozones/${zoneId}`, data);
+  updateGeozone: async (
+    seniorId: string,
+    zoneId: string,
+    data: SaveGeoZoneRequest,
+    etag: string | number
+  ): Promise<GeoZoneDto> => {
+    return apiClient.put(`/seniors/${seniorId}/geozones/${zoneId}`, data, {
+      headers: { 'If-Match': formatEtag(etag) }
+    });
   },
 
-  deleteGeozone: async (seniorId: string, zoneId: string): Promise<void> => {
-    return apiClient.delete(`/seniors/${seniorId}/geozones/${zoneId}`);
+  deleteGeozone: async (seniorId: string, zoneId: string, etag: string | number): Promise<void> => {
+    return apiClient.delete(`/seniors/${seniorId}/geozones/${zoneId}`, {
+      headers: { 'If-Match': formatEtag(etag) }
+    });
   }
 };

@@ -37,7 +37,7 @@ export const geozonesMockService = {
     });
   },
 
-  updateHomeAddress: async (seniorId: string, data: SaveHomeAddressRequest): Promise<HomeAddressDto> => {
+  updateHomeAddress: async (seniorId: string, data: SaveHomeAddressRequest, _etag?: string | number): Promise<HomeAddressDto> => {
     return withDelay(() => {
       const newAddress: HomeAddressDto = {
         ...data,
@@ -104,7 +104,7 @@ export const geozonesMockService = {
     });
   },
 
-  updateGeozone: async (seniorId: string, zoneId: string, data: SaveGeoZoneRequest): Promise<GeoZoneDto> => {
+  updateGeozone: async (seniorId: string, zoneId: string, data: SaveGeoZoneRequest, _etag?: string | number): Promise<GeoZoneDto> => {
     return withDelay(() => {
       const index = geozones.findIndex(z => z.seniorId === seniorId && z.zoneId === zoneId);
       if (index === -1) throw new Error('Not found');
@@ -120,7 +120,7 @@ export const geozonesMockService = {
     });
   },
 
-  deleteGeozone: async (seniorId: string, zoneId: string): Promise<void> => {
+  deleteGeozone: async (seniorId: string, zoneId: string, _etag?: string | number): Promise<void> => {
     return withDelay(() => {
       const index = geozones.findIndex(z => z.seniorId === seniorId && z.zoneId === zoneId);
       if (index === -1) throw new Error('Not found');

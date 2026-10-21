@@ -14,8 +14,12 @@ import type {
 } from '../../types/auth.types';
 
 export const useLogin = () => {
+  const queryClient = useQueryClient();
   return useMutation<SessionDto, Error, LoginFormValues>({
     mutationFn: (credentials) => authService.login(credentials),
+    onSuccess: () => {
+      queryClient.clear();
+    },
   });
 };
 

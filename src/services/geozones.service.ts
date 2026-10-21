@@ -8,8 +8,10 @@ export const geozonesService = {
     return env.USE_MOCKS ? geozonesMockService.getHomeAddress(seniorId) : geozonesApi.getHomeAddress(seniorId);
   },
 
-  updateHomeAddress: (seniorId: string, data: SaveHomeAddressRequest): Promise<HomeAddressDto> => {
-    return env.USE_MOCKS ? geozonesMockService.updateHomeAddress(seniorId, data) : geozonesApi.updateHomeAddress(seniorId, data);
+  updateHomeAddress: (seniorId: string, data: SaveHomeAddressRequest, etag?: string | number): Promise<HomeAddressDto> => {
+    return env.USE_MOCKS
+      ? geozonesMockService.updateHomeAddress(seniorId, data, etag)
+      : geozonesApi.updateHomeAddress(seniorId, data, etag);
   },
 
   detectAddress: (seniorId: string, data: DetectAddressRequest): Promise<DetectedAddressDto> => {
@@ -32,11 +34,15 @@ export const geozonesService = {
     return env.USE_MOCKS ? geozonesMockService.createGeozone(seniorId, data) : geozonesApi.createGeozone(seniorId, data);
   },
 
-  updateGeozone: (seniorId: string, zoneId: string, data: SaveGeoZoneRequest): Promise<GeoZoneDto> => {
-    return env.USE_MOCKS ? geozonesMockService.updateGeozone(seniorId, zoneId, data) : geozonesApi.updateGeozone(seniorId, zoneId, data);
+  updateGeozone: (seniorId: string, zoneId: string, data: SaveGeoZoneRequest, etag: string | number): Promise<GeoZoneDto> => {
+    return env.USE_MOCKS
+      ? geozonesMockService.updateGeozone(seniorId, zoneId, data, etag)
+      : geozonesApi.updateGeozone(seniorId, zoneId, data, etag);
   },
 
-  deleteGeozone: (seniorId: string, zoneId: string): Promise<void> => {
-    return env.USE_MOCKS ? geozonesMockService.deleteGeozone(seniorId, zoneId) : geozonesApi.deleteGeozone(seniorId, zoneId);
+  deleteGeozone: (seniorId: string, zoneId: string, etag: string | number): Promise<void> => {
+    return env.USE_MOCKS
+      ? geozonesMockService.deleteGeozone(seniorId, zoneId, etag)
+      : geozonesApi.deleteGeozone(seniorId, zoneId, etag);
   }
 };

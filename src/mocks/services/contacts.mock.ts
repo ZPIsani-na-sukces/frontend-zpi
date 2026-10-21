@@ -50,7 +50,7 @@ export const contactsMockService = {
     return newContact;
   },
 
-  updateContact: async (seniorId: string, contactId: string, data: SaveContactRequest): Promise<ContactDto> => {
+  updateContact: async (seniorId: string, contactId: string, data: SaveContactRequest, _etag?: string | number): Promise<ContactDto> => {
     await delay(500);
     const index = mockContacts.findIndex(c => c.seniorId === seniorId && c.contactId === contactId);
     if (index === -1) throw new Error('Contact not found');
@@ -69,7 +69,7 @@ export const contactsMockService = {
     return updatedContact;
   },
 
-  deleteContact: async (seniorId: string, contactId: string): Promise<void> => {
+  deleteContact: async (seniorId: string, contactId: string, _etag?: string | number): Promise<void> => {
     await delay(500);
     const index = mockContacts.findIndex(c => c.seniorId === seniorId && c.contactId === contactId);
     if (index === -1) throw new Error('Contact not found');

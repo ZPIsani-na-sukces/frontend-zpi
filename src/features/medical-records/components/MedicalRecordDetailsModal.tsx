@@ -2,9 +2,8 @@ import React, { useState } from 'react';
 import { Download, File, Edit, Trash2 } from 'lucide-react';
 import { Modal, Button, Badge } from '../../../components/ui';
 import { ConfirmDialog } from '../../../components/ui/ConfirmDialog';
-import type { MedicalRecordDto } from '../../../types/medicalRecords.types';
-import { medicalRecordsService } from '../../../services/medicalRecords.service';
-import { useDeleteMedicalRecord } from '../../../hooks/mutations/useMedicalRecords';
+import type { MedicalRecordDto, MedicalFileDto } from '../../../types/medicalRecords.types';
+import { useDeleteMedicalRecord, useDownloadMedicalFile } from '../../../hooks/mutations/useMedicalRecords';
 import { EditMedicalRecordModal } from './EditMedicalRecordModal';
 import { RECORD_TYPE_LABELS } from '../constants';
 
@@ -25,14 +24,23 @@ export const MedicalRecordDetailsModal: React.FC<MedicalRecordDetailsModalProps>
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   
   const { mutateAsync: deleteRecord, isPending: isDeleting } = useDeleteMedicalRecord();
+  const { mutateAsync: downloadFile, isPending: isDownloading, variables: downloadingVars } = useDownloadMedicalFile();
 
-  const handleDownload = (fileId: string) => {
-    const url = medicalRecordsService.getFileContentUrl(seniorId, record.recordId, fileId);
-    window.open(url, '_blank');
+  const handleDownload = async (file: MedicalFileDto) => {
+    await downloadFile({
+      seniorId,
+      recordId: record.recordId,
+      fileId: file.fileId,
+      fileName: file.originalName
+    });
   };
 
   const handleDelete = async () => {
-    await deleteRecord({ seniorId, recordId: record.recordId });
+    await deleteRecord({
+      seniorId,
+      recordId: record.recordId,
+      etag: record.version
+    });
     setIsDeleteDialogOpen(false);
     onClose();
   };
@@ -69,7 +77,14 @@ export const MedicalRecordDetailsModal: React.FC<MedicalRecordDetailsModalProps>
                         {file.originalName}
                       </span>
                     </div>
-                    <Button variant="text" size="sm" onClick={() => handleDownload(file.fileId)} className="shrink-0">
+                    <Button
+                      variant="text"
+                      size="sm"
+                      onClick={() => handleDownload(file)}
+                      isLoading={isDownloading && downloadingVars?.fileId === file.fileId}
+                      disabled={isDownloading}
+                      className="shrink-0"
+                    >
                       <Download className="w-4 h-4 mr-1.5" />
                       Pobierz
                     </Button>

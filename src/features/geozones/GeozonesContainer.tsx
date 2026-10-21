@@ -15,13 +15,10 @@ import { MapPin, Home } from 'lucide-react';
 import type { GeoZoneDto, SaveGeoZoneRequest, SaveHomeAddressRequest } from '../../types/geozones.types';
 
 import { PageLayout } from '../../components/layout/PageLayout';
+import { NoSeniorSelectedState } from '../../components/layout/NoSeniorSelectedState';
 
 export const GeozonesContainer: React.FC = () => {
-  const { activeSenior } = useActiveSenior();
-  const seniorId = activeSenior?.senior.userId;
-  const seniorName = activeSenior
-    ? `${activeSenior.senior.firstName} ${activeSenior.senior.lastName}`.trim()
-    : undefined;
+  const { seniorId, seniorName, isLoadingSeniors } = useActiveSenior();
 
   const { data: geozones = [], isLoading: isLoadingGeozones } = useGeozones(seniorId);
   const { data: homeAddress, isLoading: isLoadingHome } = useHomeAddress(seniorId);
@@ -57,7 +54,7 @@ export const GeozonesContainer: React.FC = () => {
     
     if (editingZone) {
       updateMutation.mutate(
-        { seniorId, zoneId: editingZone.zoneId, data },
+        { seniorId, zoneId: editingZone.zoneId, data, etag: editingZone.version },
         { onSuccess: handleCloseModal }
       );
     } else {
@@ -73,9 +70,10 @@ export const GeozonesContainer: React.FC = () => {
   };
 
   const handleConfirmDeleteZone = () => {
-    if (!seniorId || !zoneToDelete) return;
+    const zone = geozones.find((z) => z.zoneId === zoneToDelete);
+    if (!seniorId || !zone) return;
     deleteMutation.mutate(
-      { seniorId, zoneId: zoneToDelete },
+      { seniorId, zoneId: zone.zoneId, etag: zone.version },
       {
         onSuccess: () => {
           setZoneToDelete(null);
@@ -86,11 +84,29 @@ export const GeozonesContainer: React.FC = () => {
 
   const handleSaveHomeAddress = (data: SaveHomeAddressRequest) => {
     if (!seniorId) return;
-    updateHomeMutation.mutate({ seniorId, data });
+    updateHomeMutation.mutate({ seniorId, data, etag: homeAddress?.version });
   };
 
+  if (isLoadingSeniors) {
+    return (
+      <PageLayout>
+        <div className="flex justify-center p-10">
+          <Spinner size="lg" />
+        </div>
+      </PageLayout>
+    );
+  }
+
   if (!seniorId) {
-    return <div className="p-4 text-center text-gray-500">Wybierz seniora, aby zarządzać geostrefami.</div>;
+    return (
+      <PageLayout>
+        <PageHeader
+          title="Zarządzanie geostrefami"
+          description="Skonfiguruj adres domowy oraz obszary bezpieczne dla seniora."
+        />
+        <NoSeniorSelectedState />
+      </PageLayout>
+    );
   }
 
   if (isLoadingGeozones || isLoadingHome) {

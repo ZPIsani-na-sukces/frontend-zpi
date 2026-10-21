@@ -6,3 +6,5 @@ export * from './AppLayout'
 export * from './sidebar.types'
 export * from './sidebar.config'
 export * from './SessionGuard'
+export * from './NoSeniorSelectedState'
+

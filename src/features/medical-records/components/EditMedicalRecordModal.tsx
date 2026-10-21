@@ -28,16 +28,22 @@ export const EditMedicalRecordModal: React.FC<EditMedicalRecordModalProps> = ({
   const [recordType, setRecordType] = useState<MedicalRecordType>(record.recordType);
   const [documentDate, setDocumentDate] = useState(record.documentDate);
   const [files, setFiles] = useState<MedicalFileDto[]>(record.files);
+  const [version, setVersion] = useState<number>(record.version);
   const [uploading, setUploading] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   
   if (prevRecord !== record) {
     setPrevRecord(record);
-    setTitle(record.title);
-    setDescription(record.description || '');
-    setRecordType(record.recordType);
-    setDocumentDate(record.documentDate);
-    setFiles(record.files);
+    if (prevRecord.recordId !== record.recordId) {
+      setTitle(record.title);
+      setDescription(record.description || '');
+      setRecordType(record.recordType);
+      setDocumentDate(record.documentDate);
+      setFiles(record.files);
+      setVersion(record.version);
+    } else if (record.version > version) {
+      setVersion(record.version);
+    }
   }
   
   const fileInputRef = React.useRef<HTMLInputElement>(null);
@@ -58,7 +64,8 @@ export const EditMedicalRecordModal: React.FC<EditMedicalRecordModalProps> = ({
         description: description || null,
         recordType,
         documentDate
-      }
+      },
+      etag: version
     });
     onClose();
   };
@@ -72,8 +79,14 @@ export const EditMedicalRecordModal: React.FC<EditMedicalRecordModalProps> = ({
       
       setUploading(true);
       try {
-        const newFile = await addFile({ seniorId, recordId: record.recordId, file });
+        const newFile = await addFile({
+          seniorId,
+          recordId: record.recordId,
+          file,
+          etag: version
+        });
         setFiles(prev => [...prev, newFile]);
+        setVersion(prev => prev + 1);
       } finally {
         setUploading(false);
         if (fileInputRef.current) fileInputRef.current.value = '';
@@ -84,8 +97,14 @@ export const EditMedicalRecordModal: React.FC<EditMedicalRecordModalProps> = ({
   const handleDeleteFile = async (fileId: string) => {
     setDeletingId(fileId);
     try {
-      await deleteFile({ seniorId, recordId: record.recordId, fileId });
+      await deleteFile({
+        seniorId,
+        recordId: record.recordId,
+        fileId,
+        etag: version
+      });
       setFiles(prev => prev.filter(f => f.fileId !== fileId));
+      setVersion(prev => prev + 1);
     } finally {
       setDeletingId(null);
     }

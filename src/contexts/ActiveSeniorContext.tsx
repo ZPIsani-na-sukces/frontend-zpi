@@ -3,9 +3,10 @@ import { useSeniors } from '../hooks/queries/useCare';
 import type { SeniorSummaryDto, UUID } from '../types/care.types';
 
 interface ActiveSeniorContextValue {
-  activeSeniorId: UUID | null;
+  seniorId: UUID | undefined;
   setActiveSeniorId: (id: UUID) => void;
   activeSenior: SeniorSummaryDto | null;
+  seniorName: string | undefined;
   isLoadingSeniors: boolean;
   seniors: SeniorSummaryDto[];
 }
@@ -18,17 +19,21 @@ export const ActiveSeniorProvider: React.FC<{ children: ReactNode }> = ({ childr
   const { data, isLoading } = useSeniors();
   const seniors = useMemo(() => data?.pages.flatMap(p => p.items) || [], [data]);
 
-  const activeSeniorId =
+  const seniorId =
     selectedSeniorId && seniors.some(s => s.senior.userId === selectedSeniorId)
       ? selectedSeniorId
-      : seniors[0]?.senior.userId ?? null;
+      : seniors[0]?.senior.userId;
 
-  const activeSenior = seniors.find((s) => s.senior.userId === activeSeniorId) || null;
+  const activeSenior = seniors.find((s) => s.senior.userId === seniorId) || null;
+  const seniorName = activeSenior
+    ? `${activeSenior.senior.firstName} ${activeSenior.senior.lastName}`.trim()
+    : undefined;
 
   const value: ActiveSeniorContextValue = {
-    activeSeniorId,
+    seniorId,
     setActiveSeniorId: (id: UUID) => setSelectedSeniorId(id),
     activeSenior,
+    seniorName,
     isLoadingSeniors: isLoading,
     seniors,
   };

@@ -18,8 +18,8 @@ export const useUpdateContact = (seniorId: string) => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ contactId, data }: { contactId: string; data: SaveContactRequest }) => 
-      contactsService.updateContact(seniorId, contactId, data),
+    mutationFn: ({ contactId, data, etag }: { contactId: string; data: SaveContactRequest; etag: string | number }) => 
+      contactsService.updateContact(seniorId, contactId, data, etag),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: contactsKeys.lists() });
     },
@@ -30,7 +30,8 @@ export const useDeleteContact = (seniorId: string) => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (contactId: string) => contactsService.deleteContact(seniorId, contactId),
+    mutationFn: ({ contactId, etag }: { contactId: string; etag: string | number }) =>
+      contactsService.deleteContact(seniorId, contactId, etag),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: contactsKeys.lists() });
     },

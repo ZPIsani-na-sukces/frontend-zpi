@@ -16,42 +16,67 @@ import { TableRowActions, CardRowActions } from '../../components/ui/RowActions'
 import type { ContactDto, SaveContactRequest } from '../../types/contacts.types';
 import { Phone } from 'lucide-react';
 import { PageLayout } from '../../components/layout/PageLayout';
+import { NoSeniorSelectedState } from '../../components/layout/NoSeniorSelectedState';
 
 export function ContactsContainer() {
-  const { activeSenior } = useActiveSenior();
-  const seniorId = activeSenior?.senior.userId;
+  const { seniorId, isLoadingSeniors } = useActiveSenior();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingContact, setEditingContact] = useState<ContactDto | null>(null);
-  const [contactToDelete, setContactToDelete] = useState<string | null>(null);
+  const [contactToDelete, setContactToDelete] = useState<ContactDto | null>(null);
 
   const { data, isLoading, error, fetchNextPage, hasNextPage, isFetchingNextPage } = useContacts(seniorId);
   const createContact = useCreateContact(seniorId!);
   const updateContact = useUpdateContact(seniorId!);
   const deleteContact = useDeleteContact(seniorId!);
 
+  if (isLoadingSeniors) {
+    return (
+      <PageLayout>
+        <div className="flex justify-center p-10">
+          <Spinner size="lg" />
+        </div>
+      </PageLayout>
+    );
+  }
+
   if (!seniorId) {
-    return <div className="text-gray-500">Wybierz seniora, aby zarządzać kontaktami.</div>;
+    return (
+      <PageLayout>
+        <PageHeader
+          title="Kontakty seniora"
+          description="Zarządzaj książką adresową i numerami ICE swojego podopiecznego."
+        />
+        <NoSeniorSelectedState />
+      </PageLayout>
+    );
   }
 
   const handleSaveContact = async (data: SaveContactRequest) => {
     if (editingContact) {
-      await updateContact.mutateAsync({ contactId: editingContact.contactId, data });
+      await updateContact.mutateAsync({
+        contactId: editingContact.contactId,
+        data,
+        etag: editingContact.version,
+      });
     } else {
       await createContact.mutateAsync(data);
     }
   };
 
-  const handleDelete = (contactId: string) => {
-    setContactToDelete(contactId);
+  const handleDelete = (contact: ContactDto) => {
+    setContactToDelete(contact);
   };
 
   const handleConfirmDelete = () => {
     if (!contactToDelete) return;
-    deleteContact.mutate(contactToDelete, {
-      onSuccess: () => {
-        setContactToDelete(null);
-      },
-    });
+    deleteContact.mutate(
+      { contactId: contactToDelete.contactId, etag: contactToDelete.version },
+      {
+        onSuccess: () => {
+          setContactToDelete(null);
+        },
+      }
+    );
   };
 
   const openModalForNew = () => {
@@ -120,7 +145,7 @@ export function ContactsContainer() {
                         <TableCell>
                           <TableRowActions
                             onEdit={() => openModalForEdit(contact)}
-                            onDelete={() => handleDelete(contact.contactId)}
+                            onDelete={() => handleDelete(contact)}
                           />
                         </TableCell>
                       </TableRow>
@@ -183,7 +208,7 @@ export function ContactsContainer() {
 
                       <CardRowActions
                         onEdit={() => openModalForEdit(contact)}
-                        onDelete={() => handleDelete(contact.contactId)}
+                        onDelete={() => handleDelete(contact)}
                       />
                     </Card>
                   ))}

@@ -18,7 +18,7 @@ export const routinesMockService = {
 
     filtered.sort((a, b) => a.title.localeCompare(b.title));
 
-        let startIndex = 0;
+    let startIndex = 0;
     if (cursor) startIndex = parseInt(cursor, 10);
     const pageItems = filtered.slice(startIndex, startIndex + limit);
     return {
@@ -44,7 +44,7 @@ export const routinesMockService = {
     return newTask;
   },
 
-  updateRoutineTask: async (seniorId: string, taskId: string, data: SaveRoutineTaskRequest): Promise<RoutineTaskDto> => {
+  updateRoutineTask: async (seniorId: string, taskId: string, data: SaveRoutineTaskRequest, _etag?: string | number): Promise<RoutineTaskDto> => {
     await delay(500);
     const index = mockRoutineTasks.findIndex(t => t.seniorId === seniorId && t.taskId === taskId);
     if (index === -1) throw new Error('Task not found');
@@ -64,7 +64,7 @@ export const routinesMockService = {
     return updatedTask;
   },
 
-  deleteRoutineTask: async (seniorId: string, taskId: string): Promise<void> => {
+  deleteRoutineTask: async (seniorId: string, taskId: string, _etag?: string | number): Promise<void> => {
     await delay(500);
     const index = mockRoutineTasks.findIndex(t => t.seniorId === seniorId && t.taskId === taskId);
     if (index === -1) throw new Error('Task not found');
@@ -97,7 +97,7 @@ export const routinesMockService = {
 
     filtered.sort((a, b) => new Date(a.scheduledAt).getTime() - new Date(b.scheduledAt).getTime());
 
-        let startIndex = 0;
+    let startIndex = 0;
     if (cursor) startIndex = parseInt(cursor, 10);
     const pageItems = filtered.slice(startIndex, startIndex + limit);
     return {
