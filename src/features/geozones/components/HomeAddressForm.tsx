@@ -33,7 +33,7 @@ const HomeAddressFormContent: React.FC<HomeAddressFormProps> = ({
     coordinates: initialData?.coordinates ? { ...initialData.coordinates } : { ...DEFAULT_MAP_CENTER }
   }));
 
-  const { activeSeniorId } = useActiveSenior();
+  const { seniorId } = useActiveSenior();
   const { mutateAsync: detectAddress, isPending: isDetecting } = useDetectAddress();
   const [showMap, setShowMap] = useState(() => Boolean(initialData));
 
@@ -47,10 +47,10 @@ const HomeAddressFormContent: React.FC<HomeAddressFormProps> = ({
   };
 
   const handleDetectAddress = async () => {
-    if (!activeSeniorId) return;
+    if (!seniorId) return;
     try {
       const data = await detectAddress({
-        seniorId: activeSeniorId,
+        seniorId,
         data: {
           latitude: formData.coordinates.latitude,
           longitude: formData.coordinates.longitude

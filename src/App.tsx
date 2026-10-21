@@ -7,26 +7,30 @@ function App() {
   return (
     <BrowserRouter>
       <SessionGuard />
-      <ActiveSeniorProvider>
-        <Routes>
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/register" element={<RegisterPage />} />
-          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+      <Routes>
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
 
-          <Route element={<AppLayout sidebarItems={navItems} />}>
-            {navItems.map((item) => {
-              const Component = item.component
-              return Component ? (
-                <Route key={item.id} path={item.path} element={<Component />} />
-              ) : null
-            })}
-            {navItems[0] && (
-              <Route path="/" element={<Navigate to={navItems[0].path} replace />} />
-            )}
-            <Route path="*" element={<Navigate to={navItems[0]?.path ?? '/'} replace />} />
-          </Route>
-        </Routes>
-      </ActiveSeniorProvider>
+        <Route
+          element={
+            <ActiveSeniorProvider>
+              <AppLayout sidebarItems={navItems} />
+            </ActiveSeniorProvider>
+          }
+        >
+          {navItems.map((item) => {
+            const Component = item.component
+            return Component ? (
+              <Route key={item.id} path={item.path} element={<Component />} />
+            ) : null
+          })}
+          {navItems[0] && (
+            <Route path="/" element={<Navigate to={navItems[0].path} replace />} />
+          )}
+          <Route path="*" element={<Navigate to={navItems[0]?.path ?? '/'} replace />} />
+        </Route>
+      </Routes>
     </BrowserRouter>
   )
 }

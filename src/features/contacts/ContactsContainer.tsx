@@ -16,10 +16,10 @@ import { TableRowActions, CardRowActions } from '../../components/ui/RowActions'
 import type { ContactDto, SaveContactRequest } from '../../types/contacts.types';
 import { Phone } from 'lucide-react';
 import { PageLayout } from '../../components/layout/PageLayout';
+import { NoSeniorSelectedState } from '../../components/layout/NoSeniorSelectedState';
 
 export function ContactsContainer() {
-  const { activeSenior } = useActiveSenior();
-  const seniorId = activeSenior?.senior.userId;
+  const { seniorId, isLoadingSeniors } = useActiveSenior();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingContact, setEditingContact] = useState<ContactDto | null>(null);
   const [contactToDelete, setContactToDelete] = useState<ContactDto | null>(null);
@@ -29,8 +29,26 @@ export function ContactsContainer() {
   const updateContact = useUpdateContact(seniorId!);
   const deleteContact = useDeleteContact(seniorId!);
 
+  if (isLoadingSeniors) {
+    return (
+      <PageLayout>
+        <div className="flex justify-center p-10">
+          <Spinner size="lg" />
+        </div>
+      </PageLayout>
+    );
+  }
+
   if (!seniorId) {
-    return <div className="text-gray-500">Wybierz seniora, aby zarządzać kontaktami.</div>;
+    return (
+      <PageLayout>
+        <PageHeader
+          title="Kontakty seniora"
+          description="Zarządzaj książką adresową i numerami ICE swojego podopiecznego."
+        />
+        <NoSeniorSelectedState />
+      </PageLayout>
+    );
   }
 
   const handleSaveContact = async (data: SaveContactRequest) => {

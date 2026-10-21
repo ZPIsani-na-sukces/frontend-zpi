@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useActiveSenior } from '../../contexts/ActiveSeniorContext';
 import { useMedicalRecordsList } from '../../hooks/queries/useMedicalRecords';
 import { PageLayout } from '../../components/layout/PageLayout';
+import { NoSeniorSelectedState } from '../../components/layout/NoSeniorSelectedState';
 import { PageHeader, Button, Input, Select, EmptyState, Spinner } from '../../components/ui';
 import { LoadMoreButton } from '../../components/ui/LoadMoreButton';
 import { Search, Plus } from 'lucide-react';
@@ -11,7 +12,7 @@ import { AddMedicalRecordModal } from './components/AddMedicalRecordModal';
 import { RECORD_TYPE_FILTER_OPTIONS, RECORD_SORT_OPTIONS } from './constants';
 
 export const MedicalRecordsContainer: React.FC = () => {
-  const { activeSenior } = useActiveSenior();
+  const { seniorId, isLoadingSeniors } = useActiveSenior();
   
   const [search, setSearch] = useState('');
   const [recordType, setRecordType] = useState<MedicalRecordType | ''>('');
@@ -19,14 +20,28 @@ export const MedicalRecordsContainer: React.FC = () => {
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
 
   const { data, isLoading, fetchNextPage, hasNextPage, isFetchingNextPage } = useMedicalRecordsList(
-    activeSenior?.senior.userId ?? '', 
+    seniorId, 
     { search, recordType, sort }
   );
 
-  if (!activeSenior) {
+  if (isLoadingSeniors) {
     return (
       <PageLayout>
-        <EmptyState title="Wybierz podopiecznego" description="Wybierz podopiecznego z górnego paska, aby zobaczyć jego historię medyczną." />
+        <div className="flex justify-center p-10">
+          <Spinner size="lg" />
+        </div>
+      </PageLayout>
+    );
+  }
+
+  if (!seniorId) {
+    return (
+      <PageLayout>
+        <PageHeader
+          title="Historia medyczna"
+          description="Przeglądaj i zarządzaj dokumentacją medyczną podopiecznego."
+        />
+        <NoSeniorSelectedState />
       </PageLayout>
     );
   }
@@ -79,7 +94,7 @@ export const MedicalRecordsContainer: React.FC = () => {
           />
         ) : (
           <>
-            <MedicalRecordsTable records={allItems} seniorId={activeSenior.senior.userId} />
+            <MedicalRecordsTable records={allItems} seniorId={seniorId} />
             {hasNextPage && (
               <div className="mt-4 sm:mt-6 flex justify-center">
                 <LoadMoreButton
@@ -95,9 +110,8 @@ export const MedicalRecordsContainer: React.FC = () => {
       <AddMedicalRecordModal
         isOpen={isAddModalOpen}
         onClose={() => setIsAddModalOpen(false)}
-        seniorId={activeSenior.senior.userId}
+        seniorId={seniorId}
       />
     </PageLayout>
   );
 };
-

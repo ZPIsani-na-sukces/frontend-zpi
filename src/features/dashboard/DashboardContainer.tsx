@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { User } from 'lucide-react';
 import { PageLayout } from '../../components/layout/PageLayout';
+import { NoSeniorSelectedState } from '../../components/layout/NoSeniorSelectedState';
 import { PageHeader } from '../../components/ui/PageHeader';
 import { Spinner } from '../../components/ui/Spinner';
-import { EmptyState } from '../../components/ui/EmptyState';
 import { useActiveSenior } from '../../contexts/ActiveSeniorContext';
 import { useMarkNotificationAsRead } from '../../hooks/mutations/useNotifications';
 import { NotificationDetailsModal } from '../notifications/components/NotificationDetailsModal';
@@ -19,11 +18,7 @@ import { DashboardQuickNav } from './components/DashboardQuickNav';
 
 export const DashboardContainer: React.FC = () => {
   const navigate = useNavigate();
-  const { activeSenior, isLoadingSeniors } = useActiveSenior();
-  const seniorId = activeSenior?.senior.userId;
-  const seniorName = activeSenior
-    ? `${activeSenior.senior.firstName} ${activeSenior.senior.lastName}`.trim()
-    : undefined;
+  const { seniorId, seniorName, isLoadingSeniors } = useActiveSenior();
 
   const [selectedNotification, setSelectedNotification] = useState<NotificationDto | null>(null);
 
@@ -56,12 +51,7 @@ export const DashboardContainer: React.FC = () => {
       />
 
       {!seniorId ? (
-        <EmptyState
-          icon={<User className="w-10 h-10" />}
-          title="Brak wybranego podopiecznego"
-          description="Wybierz podopiecznego z menu bocznego, aby wyświetlić podgląd."
-          className="py-12"
-        />
+        <NoSeniorSelectedState />
       ) : (
         <>
           <DashboardStatusCards

@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { QueryClient, QueryClientProvider, QueryCache, MutationCache } from '@tanstack/react-query'
 import toast, { Toaster } from 'react-hot-toast'
+import { ApiError } from './api/apiError'
 import './index.css'
 import App from './App.tsx'
 
@@ -9,6 +10,7 @@ const queryClient = new QueryClient({
   queryCache: new QueryCache({
     onError: (error, query) => {
       if (query.meta?.hideErrorToast) return;
+      if (error instanceof ApiError && error.status === 401) return;
       const errorMessage = query.meta?.errorMessage as string | undefined;
       toast.error(errorMessage || `Wystąpił błąd: ${error.message}`)
     },
@@ -29,7 +31,10 @@ const queryClient = new QueryClient({
     queries: {
       staleTime: 1000 * 60 * 5,
       refetchOnWindowFocus: false,
-      retry: 1,
+      retry: (failureCount, error) => {
+        if (error instanceof ApiError && error.status === 401) return false;
+        return failureCount < 1;
+      },
     },
   },
 })
@@ -42,4 +47,3 @@ createRoot(document.getElementById('root')!).render(
     </QueryClientProvider>
   </StrictMode>,
 )
-

@@ -18,11 +18,11 @@ export const medicalRecordsKeys = {
   detail: (seniorId: string, recordId: string) => [...medicalRecordsKeys.details(seniorId), recordId] as const,
 };
 
-export function useMedicalRecordsList(seniorId: string, filters: MedicalRecordsFilters) {
+export function useMedicalRecordsList(seniorId: string | undefined, filters: MedicalRecordsFilters) {
   return useInfiniteQuery({
-    queryKey: medicalRecordsKeys.list(seniorId, filters),
+    queryKey: medicalRecordsKeys.list(seniorId!, filters),
     queryFn: ({ pageParam }) => medicalRecordsService.getMedicalRecords(
-      seniorId,
+      seniorId!,
       filters.search || undefined,
       (filters.recordType as MedicalRecordType) || undefined,
       filters.documentDateFrom || undefined,
@@ -36,10 +36,10 @@ export function useMedicalRecordsList(seniorId: string, filters: MedicalRecordsF
   });
 }
 
-export function useMedicalRecord(seniorId: string, recordId: string) {
+export function useMedicalRecord(seniorId: string | undefined, recordId: string | undefined) {
   return useQuery({
-    queryKey: medicalRecordsKeys.detail(seniorId, recordId),
-    queryFn: () => medicalRecordsService.getMedicalRecord(seniorId, recordId),
+    queryKey: medicalRecordsKeys.detail(seniorId!, recordId!),
+    queryFn: () => medicalRecordsService.getMedicalRecord(seniorId!, recordId!),
     enabled: !!seniorId && !!recordId,
   });
 }

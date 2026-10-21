@@ -11,7 +11,7 @@ export interface SeniorSelectorProps {
 }
 
 export const SeniorSelector: React.FC<SeniorSelectorProps> = ({ isCollapsed, onItemClick }) => {
-  const { activeSeniorId, setActiveSeniorId, activeSenior, isLoadingSeniors, seniors } = useActiveSenior()
+  const { seniorId, setActiveSeniorId, activeSenior, isLoadingSeniors, seniors } = useActiveSenior()
   const [isOpen, setIsOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
   const containerRef = useRef<HTMLDivElement>(null)
@@ -214,7 +214,7 @@ export const SeniorSelector: React.FC<SeniorSelectorProps> = ({ isCollapsed, onI
 
           <div className="max-h-56 overflow-y-auto space-y-1 py-1" role="listbox">
             {filteredSeniors.map((item) => {
-              const isSelected = item.senior.userId === activeSeniorId
+              const isSelected = item.senior.userId === seniorId
               return (
                 <button
                   key={item.senior.userId}

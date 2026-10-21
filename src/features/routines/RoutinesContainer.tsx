@@ -9,14 +9,15 @@ import { Button } from '../../components/ui/Button';
 import { ConfirmDialog } from '../../components/ui/ConfirmDialog';
 import { PageHeader } from '../../components/ui/PageHeader';
 import { ButtonTabs } from '../../components/ui/ButtonTabs';
+import { Spinner } from '../../components/ui/Spinner';
 import { CalendarClock, ListTodo } from 'lucide-react';
 import type { RoutineTaskDto, SaveRoutineTaskRequest, RoutineType } from '../../types/routines.types';
 
 import { PageLayout } from '../../components/layout/PageLayout';
+import { NoSeniorSelectedState } from '../../components/layout/NoSeniorSelectedState';
 
 export function RoutinesContainer() {
-  const { activeSenior } = useActiveSenior();
-  const seniorId = activeSenior?.senior.userId;
+  const { seniorId, isLoadingSeniors } = useActiveSenior();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingTask, setEditingTask] = useState<RoutineTaskDto | null>(null);
   const [taskToDelete, setTaskToDelete] = useState<string | null>(null);
@@ -29,8 +30,26 @@ export function RoutinesContainer() {
   const updateTask = useUpdateRoutineTask(seniorId!);
   const deleteTask = useDeleteRoutineTask(seniorId!);
 
+  if (isLoadingSeniors) {
+    return (
+      <PageLayout>
+        <div className="flex justify-center p-10">
+          <Spinner size="lg" />
+        </div>
+      </PageLayout>
+    );
+  }
+
   if (!seniorId) {
-    return <div className="text-gray-500">Wybierz seniora, aby zarządzać zadaniami.</div>;
+    return (
+      <PageLayout>
+        <PageHeader
+          title="Zarządzanie zadaniami"
+          description="Planuj leki, posiłki i przypomnienia dla swojego podopiecznego."
+        />
+        <NoSeniorSelectedState />
+      </PageLayout>
+    );
   }
 
   const handleSaveTask = async (data: SaveRoutineTaskRequest) => {
