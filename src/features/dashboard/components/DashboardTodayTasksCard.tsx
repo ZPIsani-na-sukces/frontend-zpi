@@ -1,5 +1,6 @@
 import React from 'react';
 import { ListTodo } from 'lucide-react';
+import { ErrorState } from '../../../components/ui/ErrorState';
 import { Card, CardContent } from '../../../components/ui/Card';
 import { Button } from '../../../components/ui/Button';
 import { Spinner } from '../../../components/ui/Spinner';
@@ -21,12 +22,16 @@ import { DashboardTaskTableRow } from './DashboardTaskTableRow';
 export interface DashboardTodayTasksCardProps {
   occurrences: TaskOccurrenceDto[];
   isLoading: boolean;
+  isError: boolean;
+  onRetry: () => void;
   onNavigateRoutines: () => void;
 }
 
 export const DashboardTodayTasksCard: React.FC<DashboardTodayTasksCardProps> = ({
   occurrences,
   isLoading,
+  isError = false,
+  onRetry,
   onNavigateRoutines,
 }) => {
   const visibleOccurrences = sortOccurrencesByPriority(occurrences).slice(
@@ -40,6 +45,12 @@ export const DashboardTodayTasksCard: React.FC<DashboardTodayTasksCardProps> = (
         <div className="flex justify-center py-8">
           <Spinner />
         </div>
+      );
+    }
+
+    if (isError) {
+      return (
+        <ErrorState description="Nie udało się pobrać dzisiejszych zadań." onRetry={onRetry} compact className="py-8 px-4" />
       );
     }
 

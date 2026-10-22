@@ -12,6 +12,10 @@ export const useCreateRoutineTask = (seniorId: string) => {
       queryClient.invalidateQueries({ queryKey: routinesKeys.lists() });
       queryClient.invalidateQueries({ queryKey: routinesKeys.occurrencesLists() });
     },
+    meta: {
+      successMessage: 'Dodano zadanie',
+      errorMessage: 'Nie udało się dodać zadania',
+    },
   });
 };
 
@@ -32,6 +36,10 @@ export const useUpdateRoutineTask = (seniorId: string) => {
       queryClient.invalidateQueries({ queryKey: routinesKeys.lists() });
       queryClient.invalidateQueries({ queryKey: routinesKeys.occurrencesLists() });
     },
+    meta: {
+      successMessage: 'Zaktualizowano zadanie',
+      errorMessage: 'Nie udało się zaktualizować zadania',
+    },
   });
 };
 
@@ -44,6 +52,10 @@ export const useDeleteRoutineTask = (seniorId: string) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: routinesKeys.lists() });
       queryClient.invalidateQueries({ queryKey: routinesKeys.occurrencesLists() });
+    },
+    meta: {
+      successMessage: 'Usunięto zadanie',
+      errorMessage: 'Nie udało się usunąć zadania',
     },
   });
 };

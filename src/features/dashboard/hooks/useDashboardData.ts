@@ -53,6 +53,10 @@ export const useDashboardData = (seniorId: string | undefined) => {
     isLoadingDevices: devicesQuery.isLoading,
     isLoadingMap: geozonesQuery.isLoading || homeQuery.isLoading,
     isLoadingNotifications: notificationsQuery.isLoading,
+    isErrorNotifications: notificationsQuery.isError,
+    refetchNotifications: notificationsQuery.refetch,
     isLoadingOccurrences: occurrencesQuery.isLoading,
+    isErrorOccurrences: occurrencesQuery.isError,
+    refetchOccurrences: occurrencesQuery.refetch,
   };
 };

@@ -23,11 +23,11 @@ export const MedicalRecordDetailsModal: React.FC<MedicalRecordDetailsModalProps>
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   
-  const { mutateAsync: deleteRecord, isPending: isDeleting } = useDeleteMedicalRecord();
-  const { mutateAsync: downloadFile, isPending: isDownloading, variables: downloadingVars } = useDownloadMedicalFile();
+  const { mutate: deleteRecord, isPending: isDeleting } = useDeleteMedicalRecord();
+  const { mutate: downloadFile, isPending: isDownloading, variables: downloadingVars } = useDownloadMedicalFile();
 
-  const handleDownload = async (file: MedicalFileDto) => {
-    await downloadFile({
+  const handleDownload = (file: MedicalFileDto) => {
+    downloadFile({
       seniorId,
       recordId: record.recordId,
       fileId: file.fileId,
@@ -35,14 +35,20 @@ export const MedicalRecordDetailsModal: React.FC<MedicalRecordDetailsModalProps>
     });
   };
 
-  const handleDelete = async () => {
-    await deleteRecord({
-      seniorId,
-      recordId: record.recordId,
-      etag: record.version
-    });
-    setIsDeleteDialogOpen(false);
-    onClose();
+  const handleDelete = () => {
+    deleteRecord(
+      {
+        seniorId,
+        recordId: record.recordId,
+        etag: record.version
+      },
+      {
+        onSuccess: () => {
+          setIsDeleteDialogOpen(false);
+          onClose();
+        },
+      }
+    );
   };
 
   return (

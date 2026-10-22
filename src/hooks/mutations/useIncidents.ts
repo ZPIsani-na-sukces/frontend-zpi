@@ -23,6 +23,10 @@ export const useAcknowledgeIncident = () => {
       queryClient.invalidateQueries({ queryKey: incidentsKeys.lists() });
       queryClient.invalidateQueries({ queryKey: notificationsKeys.lists() });
     },
+    meta: {
+      successMessage: 'Zgłoszenie zostało potwierdzone',
+      errorMessage: 'Nie udało się potwierdzić zgłoszenia',
+    },
   });
 };
 
@@ -46,6 +50,10 @@ export const useResolveIncident = () => {
       );
       queryClient.invalidateQueries({ queryKey: incidentsKeys.lists() });
       queryClient.invalidateQueries({ queryKey: notificationsKeys.lists() });
+    },
+    meta: {
+      successMessage: 'Zgłoszenie zostało zamknięte',
+      errorMessage: 'Nie udało się zamknąć zgłoszenia',
     },
   });
 };

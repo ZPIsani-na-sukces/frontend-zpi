@@ -29,7 +29,7 @@ export const AddMedicalRecordModal: React.FC<AddMedicalRecordModalProps> = ({
   
   const fileInputRef = useRef<HTMLInputElement>(null);
   
-  const { mutateAsync: createRecord, isPending } = useCreateMedicalRecord();
+  const { mutate: createRecord, isPending } = useCreateMedicalRecord();
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
@@ -48,21 +48,25 @@ export const AddMedicalRecordModal: React.FC<AddMedicalRecordModalProps> = ({
     setFiles(prev => prev.filter((_, i) => i !== index));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!title || !documentDate) return;
     
-    await createRecord({
-      seniorId,
-      metadata: {
-        title,
-        description: description || null,
-        recordType,
-        documentDate
+    createRecord(
+      {
+        seniorId,
+        metadata: {
+          title,
+          description: description || null,
+          recordType,
+          documentDate
+        },
+        files
       },
-      files
-    });
-    handleClose();
+      {
+        onSuccess: handleClose,
+      }
+    );
   };
   
   const handleClose = () => {

@@ -1,8 +1,8 @@
 import React from 'react';
-import { BellOff, AlertCircle } from 'lucide-react';
+import { BellOff } from 'lucide-react';
+import { ErrorState } from '../../../components/ui/ErrorState';
 import { Spinner } from '../../../components/ui/Spinner';
 import { EmptyState } from '../../../components/ui/EmptyState';
-import { Button } from '../../../components/ui/Button';
 import { LoadMoreButton } from '../../../components/ui/LoadMoreButton';
 import { NotificationItem } from './NotificationItem';
 import type { NotificationDto } from '../../../types/notifications.types';
@@ -11,7 +11,7 @@ interface NotificationsListProps {
   items: NotificationDto[];
   isLoading: boolean;
   isError: boolean;
-  onRetry?: () => void;
+  onRetry: () => void;
   seniorMap: Record<string, string>;
   onMarkAsRead: (notificationId: string) => void;
   onOpenDetails: (notification: NotificationDto) => void;
@@ -47,18 +47,7 @@ export const NotificationsList: React.FC<NotificationsListProps> = ({
 
   if (isError) {
     return (
-      <EmptyState
-        icon={<AlertCircle className="w-10 h-10 text-error" />}
-        title="Wystąpił błąd"
-        description="Nie udało się pobrać listy powiadomień z serwera."
-        action={
-          onRetry && (
-            <Button variant="secondary" onClick={onRetry}>
-              Spróbuj ponownie
-            </Button>
-          )
-        }
-      />
+      <ErrorState description="Nie udało się pobrać listy powiadomień z serwera." onRetry={onRetry} />
     );
   }
 

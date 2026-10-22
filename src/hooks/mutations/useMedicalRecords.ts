@@ -1,5 +1,4 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import toast from 'react-hot-toast';
 import { medicalRecordsService } from '../../services/medicalRecords.service';
 import { medicalRecordsKeys } from '../queries/useMedicalRecords';
 import type { SaveMedicalRecordMetadataRequest } from '../../types/medicalRecords.types';
@@ -19,10 +18,10 @@ export function useCreateMedicalRecord() {
     }) => medicalRecordsService.createMedicalRecord(seniorId, metadata, files),
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: medicalRecordsKeys.lists(variables.seniorId) });
-      toast.success('Dokument medyczny został dodany');
     },
-    onError: () => {
-      toast.error('Nie udało się dodać dokumentu medycznego');
+    meta: {
+      successMessage: 'Dokument medyczny został dodany',
+      errorMessage: 'Nie udało się dodać dokumentu medycznego',
     },
   });
 }
@@ -45,10 +44,10 @@ export function useUpdateMedicalRecord() {
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: medicalRecordsKeys.lists(variables.seniorId) });
       queryClient.invalidateQueries({ queryKey: medicalRecordsKeys.detail(variables.seniorId, variables.recordId) });
-      toast.success('Dokument medyczny został zaktualizowany');
     },
-    onError: () => {
-      toast.error('Nie udało się zaktualizować dokumentu medycznego');
+    meta: {
+      successMessage: 'Dokument medyczny został zaktualizowany',
+      errorMessage: 'Nie udało się zaktualizować dokumentu medycznego',
     },
   });
 }
@@ -68,10 +67,10 @@ export function useDeleteMedicalRecord() {
     }) => medicalRecordsService.deleteMedicalRecord(seniorId, recordId, etag),
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: medicalRecordsKeys.lists(variables.seniorId) });
-      toast.success('Dokument medyczny został usunięty');
     },
-    onError: () => {
-      toast.error('Nie udało się usunąć dokumentu medycznego');
+    meta: {
+      successMessage: 'Dokument medyczny został usunięty',
+      errorMessage: 'Nie udało się usunąć dokumentu medycznego',
     },
   });
 }
@@ -94,10 +93,10 @@ export function useAddMedicalFile() {
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: medicalRecordsKeys.detail(variables.seniorId, variables.recordId) });
       queryClient.invalidateQueries({ queryKey: medicalRecordsKeys.lists(variables.seniorId) });
-      toast.success('Plik został dodany');
     },
-    onError: () => {
-      toast.error('Nie udało się dodać pliku');
+    meta: {
+      successMessage: 'Plik został dodany',
+      errorMessage: 'Nie udało się dodać pliku',
     },
   });
 }
@@ -120,10 +119,10 @@ export function useDeleteMedicalFile() {
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: medicalRecordsKeys.detail(variables.seniorId, variables.recordId) });
       queryClient.invalidateQueries({ queryKey: medicalRecordsKeys.lists(variables.seniorId) });
-      toast.success('Plik został usunięty');
     },
-    onError: () => {
-      toast.error('Nie udało się usunąć pliku. Być może jest to ostatni plik tego dokumentu.');
+    meta: {
+      successMessage: 'Plik został usunięty',
+      errorMessage: 'Nie udało się usunąć pliku. Być może jest to ostatni plik tego dokumentu.',
     },
   });
 }
@@ -151,8 +150,8 @@ export function useDownloadMedicalFile() {
       document.body.removeChild(link);
       URL.revokeObjectURL(objectUrl);
     },
-    onError: () => {
-      toast.error('Nie udało się pobrać pliku');
+    meta: {
+      errorMessage: 'Nie udało się pobrać pliku',
     },
   });
 }

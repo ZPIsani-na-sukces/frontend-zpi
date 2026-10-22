@@ -24,7 +24,7 @@ export function RoutinesContainer() {
   const [activeTab, setActiveTab] = useState<RoutineType | 'all'>('all');
   const [activeViewTab, setActiveViewTab] = useState<'live' | 'list'>('live');
 
-  const { data: tasksData, isLoading: tasksLoading, fetchNextPage, hasNextPage, isFetchingNextPage } = useRoutineTasks(seniorId, activeTab === 'all' ? undefined : activeTab, true);
+  const { data: tasksData, isLoading: tasksLoading, isError: tasksError, refetch: refetchTasks, fetchNextPage, hasNextPage, isFetchingNextPage } = useRoutineTasks(seniorId, activeTab === 'all' ? undefined : activeTab, true);
   
   const createTask = useCreateRoutineTask(seniorId!);
   const updateTask = useUpdateRoutineTask(seniorId!);
@@ -52,15 +52,22 @@ export function RoutinesContainer() {
     );
   }
 
-  const handleSaveTask = async (data: SaveRoutineTaskRequest) => {
+  const handleSaveTask = (data: SaveRoutineTaskRequest) => {
     if (editingTask) {
-      await updateTask.mutateAsync({
-        taskId: editingTask.taskId,
-        data,
-        etag: editingTask.version,
-      });
+      updateTask.mutate(
+        {
+          taskId: editingTask.taskId,
+          data,
+          etag: editingTask.version,
+        },
+        {
+          onSuccess: () => setIsModalOpen(false),
+        }
+      );
     } else {
-      await createTask.mutateAsync(data);
+      createTask.mutate(data, {
+        onSuccess: () => setIsModalOpen(false),
+      });
     }
   };
 
@@ -135,6 +142,8 @@ export function RoutinesContainer() {
       {activeViewTab === 'list' && (
         <RoutineTasksList
           isLoading={tasksLoading}
+          isError={tasksError}
+          onRetry={() => refetchTasks()}
           data={tasksData}
           fetchNextPage={fetchNextPage}
           hasNextPage={hasNextPage}
@@ -151,6 +160,7 @@ export function RoutinesContainer() {
         onClose={() => setIsModalOpen(false)}
         onSave={handleSaveTask}
         task={editingTask}
+        isLoading={createTask.isPending || updateTask.isPending}
       />
 
       <ConfirmDialog

@@ -11,6 +11,10 @@ export const useCreateContact = (seniorId: string) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: contactsKeys.lists() });
     },
+    meta: {
+      successMessage: 'Dodano kontakt',
+      errorMessage: 'Nie udało się dodać kontaktu',
+    },
   });
 };
 
@@ -23,6 +27,10 @@ export const useUpdateContact = (seniorId: string) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: contactsKeys.lists() });
     },
+    meta: {
+      successMessage: 'Zaktualizowano kontakt',
+      errorMessage: 'Nie udało się zaktualizować kontaktu',
+    },
   });
 };
 
@@ -34,6 +42,10 @@ export const useDeleteContact = (seniorId: string) => {
       contactsService.deleteContact(seniorId, contactId, etag),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: contactsKeys.lists() });
+    },
+    meta: {
+      successMessage: 'Usunięto kontakt',
+      errorMessage: 'Nie udało się usunąć kontaktu',
     },
   });
 };

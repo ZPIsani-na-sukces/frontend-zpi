@@ -8,8 +8,8 @@ import { GeozoneListItem } from './GeozoneListItem';
 
 interface GeozonesMapProps {
   geozones: GeoZoneDto[];
-  homeAddress?: HomeAddressDto;
-  latestLocation?: LatestLocationDto;
+  homeAddress?: HomeAddressDto | null;
+  latestLocation?: LatestLocationDto | null;
   seniorName?: string;
   onEdit: (zone: GeoZoneDto) => void;
   onDelete: (zoneId: string) => void;

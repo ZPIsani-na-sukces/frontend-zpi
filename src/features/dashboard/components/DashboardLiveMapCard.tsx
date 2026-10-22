@@ -11,8 +11,8 @@ import { DashboardInfoTile } from './DashboardInfoTile';
 
 export interface DashboardLiveMapCardProps {
   geozones: GeoZoneDto[];
-  homeAddress?: HomeAddressDto;
-  latestLocation?: LatestLocationDto;
+  homeAddress?: HomeAddressDto | null;
+  latestLocation?: LatestLocationDto | null;
   seniorName?: string;
   isLoading: boolean;
   onNavigateGeozones: () => void;

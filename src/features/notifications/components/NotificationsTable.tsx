@@ -1,5 +1,6 @@
 import React from 'react';
-import { CheckCheck, Eye, AlertCircle, BellOff } from 'lucide-react';
+import { CheckCheck, Eye, BellOff } from 'lucide-react';
+import { ErrorState } from '../../../components/ui/ErrorState';
 import {
   Table,
   TableHeader,
@@ -25,7 +26,7 @@ interface NotificationsTableProps {
   items: NotificationDto[];
   isLoading: boolean;
   isError: boolean;
-  onRetry?: () => void;
+  onRetry: () => void;
   seniorMap: Record<string, string>;
   onMarkAsRead: (notificationId: string) => void;
   onOpenDetails: (notification: NotificationDto) => void;
@@ -77,18 +78,7 @@ export const NotificationsTable: React.FC<NotificationsTableProps> = ({
 
   if (isError) {
     return (
-      <EmptyState
-        icon={<AlertCircle className="w-10 h-10 text-error" />}
-        title="Wystąpił błąd"
-        description="Nie udało się pobrać listy powiadomień z serwera."
-        action={
-          onRetry && (
-            <Button variant="secondary" onClick={onRetry}>
-              Spróbuj ponownie
-            </Button>
-          )
-        }
-      />
+      <ErrorState description="Nie udało się pobrać listy powiadomień z serwera." onRetry={onRetry} />
     );
   }
 

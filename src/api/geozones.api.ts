@@ -1,4 +1,4 @@
-import { apiClient, formatEtag } from './client';
+import { ApiError, apiClient, formatEtag } from './client';
 import type { 
   HomeAddressDto, 
   SaveHomeAddressRequest, 
@@ -10,8 +10,15 @@ import type {
 } from '../types/geozones.types';
 
 export const geozonesApi = {
-  getHomeAddress: async (seniorId: string): Promise<HomeAddressDto> => {
-    return apiClient.get(`/seniors/${seniorId}/home-address`);
+  getHomeAddress: async (seniorId: string): Promise<HomeAddressDto | null> => {
+    try {
+      return await apiClient.get(`/seniors/${seniorId}/home-address`);
+    } catch (error) {
+      if (error instanceof ApiError && error.status === 404) {
+        return null;
+      }
+      throw error;
+    }
   },
 
   updateHomeAddress: async (
@@ -30,8 +37,15 @@ export const geozonesApi = {
     return apiClient.post(`/seniors/${seniorId}/home-address/detect`, data);
   },
 
-  getLatestLocation: async (seniorId: string): Promise<LatestLocationDto> => {
-    return apiClient.get(`/seniors/${seniorId}/locations/latest`);
+  getLatestLocation: async (seniorId: string): Promise<LatestLocationDto | null> => {
+    try {
+      return await apiClient.get(`/seniors/${seniorId}/locations/latest`);
+    } catch (error) {
+      if (error instanceof ApiError && error.status === 404) {
+        return null;
+      }
+      throw error;
+    }
   },
 
   getGeozones: async (seniorId: string, isActive?: boolean): Promise<GeoZoneDto[]> => {
