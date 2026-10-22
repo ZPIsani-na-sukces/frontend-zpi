@@ -9,6 +9,7 @@ import { Spinner } from '../../components/ui/Spinner';
 import { EmptyState } from '../../components/ui/EmptyState';
 
 import { UserPlus, User, Clock } from 'lucide-react';
+import { ErrorState } from '../../components/ui/ErrorState';
 import { InviteModal } from './components/InviteModal';
 import { SeniorListItem } from './components/SeniorListItem';
 import { InvitationListItem } from './components/InvitationListItem';
@@ -21,6 +22,8 @@ export const CareInvitationsContainer: React.FC = () => {
   const { 
     data: seniorsData, 
     isLoading: isLoadingSeniors,
+    isError: isErrorSeniors,
+    refetch: refetchSeniors,
     fetchNextPage: fetchNextSeniors,
     hasNextPage: hasNextSeniors,
     isFetchingNextPage: isFetchingNextSeniors
@@ -29,6 +32,8 @@ export const CareInvitationsContainer: React.FC = () => {
   const { 
     data: invitationsData, 
     isLoading: isLoadingInvitations,
+    isError: isErrorInvitations,
+    refetch: refetchInvitations,
     fetchNextPage: fetchNextInvitations,
     hasNextPage: hasNextInvitations,
     isFetchingNextPage: isFetchingNextInvitations
@@ -66,6 +71,8 @@ export const CareInvitationsContainer: React.FC = () => {
               <div className="flex justify-center p-4">
                 <Spinner />
               </div>
+            ) : isErrorSeniors ? (
+              <ErrorState description="Nie udało się pobrać listy seniorów." onRetry={() => refetchSeniors()} />
             ) : hasSeniors ? (
               <>
                 <ul className="flex flex-col">
@@ -107,6 +114,8 @@ export const CareInvitationsContainer: React.FC = () => {
               <div className="flex justify-center p-4">
                 <Spinner variant="warning" />
               </div>
+            ) : isErrorInvitations ? (
+              <ErrorState description="Nie udało się pobrać listy zaproszeń." onRetry={() => refetchInvitations()} />
             ) : hasInvitations ? (
               <>
                 <ul className="flex flex-col">

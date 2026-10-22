@@ -4,6 +4,7 @@ import { useTaskOccurrences } from '../../../hooks/queries/useRoutines';
 import { Button } from '../../../components/ui/Button';
 import { LoadMoreButton } from '../../../components/ui/LoadMoreButton';
 import { ChevronLeft, ChevronRight, Clock } from 'lucide-react';
+import { ErrorState } from '../../../components/ui/ErrorState';
 import { Card } from '../../../components/ui/Card';
 import { Spinner } from '../../../components/ui/Spinner';
 import { EmptyState } from '../../../components/ui/EmptyState';
@@ -27,7 +28,7 @@ export function TaskOccurrencesLive({ seniorId }: TaskOccurrencesLiveProps) {
   const endOfDay = new Date(selectedDate);
   endOfDay.setHours(23, 59, 59, 999);
   
-  const { data, isLoading, fetchNextPage, hasNextPage, isFetchingNextPage } = useTaskOccurrences(
+  const { data, isLoading, isError, refetch, fetchNextPage, hasNextPage, isFetchingNextPage } = useTaskOccurrences(
     seniorId, 
     startOfDay.toISOString(), 
     endOfDay.toISOString(),
@@ -84,6 +85,8 @@ export function TaskOccurrencesLive({ seniorId }: TaskOccurrencesLiveProps) {
         <div className="flex justify-center p-8 sm:p-10">
           <Spinner />
         </div>
+      ) : isError ? (
+        <ErrorState description="Nie udało się pobrać realizacji zadań z serwera." onRetry={() => refetch()} className="py-10" />
       ) : (
         <>
           <Card className="hidden md:block overflow-hidden p-0">

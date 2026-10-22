@@ -22,9 +22,8 @@ const queryClient = new QueryClient({
       toast.error(errorMessage || `Błąd operacji: ${error.message}`)
     },
     onSuccess: (_data, _variables, _context, mutation) => {
-      if (mutation.meta?.hideSuccessToast) return;
       const successMessage = mutation.meta?.successMessage as string | undefined;
-      toast.success(successMessage || 'Operacja zakończona sukcesem')
+      if (successMessage) toast.success(successMessage)
     },
   }),
   defaultOptions: {

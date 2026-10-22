@@ -11,6 +11,7 @@ import { PageHeader } from '../../components/ui/PageHeader';
 import { ButtonTabs } from '../../components/ui/ButtonTabs';
 import { Spinner } from '../../components/ui/Spinner';
 import { MapPin, Home } from 'lucide-react';
+import { ErrorState } from '../../components/ui/ErrorState';
 
 import type { GeoZoneDto, SaveGeoZoneRequest, SaveHomeAddressRequest } from '../../types/geozones.types';
 
@@ -20,8 +21,8 @@ import { NoSeniorSelectedState } from '../../components/layout/NoSeniorSelectedS
 export const GeozonesContainer: React.FC = () => {
   const { seniorId, seniorName, isLoadingSeniors } = useActiveSenior();
 
-  const { data: geozones = [], isLoading: isLoadingGeozones } = useGeozones(seniorId);
-  const { data: homeAddress, isLoading: isLoadingHome } = useHomeAddress(seniorId);
+  const { data: geozones = [], isLoading: isLoadingGeozones, isError: isErrorGeozones, refetch: refetchGeozones } = useGeozones(seniorId);
+  const { data: homeAddress, isLoading: isLoadingHome, isError: isErrorHome, refetch: refetchHome } = useHomeAddress(seniorId);
   const { data: latestLocation } = useLatestLocation(seniorId);
 
   const createMutation = useCreateGeozone();
@@ -111,9 +112,11 @@ export const GeozonesContainer: React.FC = () => {
 
   if (isLoadingGeozones || isLoadingHome) {
     return (
-      <div className="flex justify-center p-8 sm:p-10">
-        <Spinner />
-      </div>
+      <PageLayout>
+        <div className="flex justify-center p-8 sm:p-10">
+          <Spinner />
+        </div>
+      </PageLayout>
     );
   }
 
@@ -141,22 +144,30 @@ export const GeozonesContainer: React.FC = () => {
       />
 
       {activeTab === 'home' && (
-        <HomeAddressForm
-          initialData={homeAddress}
-          onSave={handleSaveHomeAddress}
-          isLoading={updateHomeMutation.isPending}
-        />
+        isErrorHome ? (
+          <ErrorState description="Nie udało się pobrać adresu domowego z serwera." onRetry={() => refetchHome()} className="py-10" />
+        ) : (
+          <HomeAddressForm
+            initialData={homeAddress}
+            onSave={handleSaveHomeAddress}
+            isLoading={updateHomeMutation.isPending}
+          />
+        )
       )}
 
       {activeTab === 'geozones' && (
-        <GeozonesMap
-          geozones={geozones}
-          homeAddress={homeAddress}
-          latestLocation={latestLocation}
-          seniorName={seniorName}
-          onEdit={handleOpenEditModal}
-          onDelete={handleDeleteGeozone}
-        />
+        isErrorGeozones ? (
+          <ErrorState description="Nie udało się pobrać geostref z serwera." onRetry={() => refetchGeozones()} className="py-10" />
+        ) : (
+          <GeozonesMap
+            geozones={geozones}
+            homeAddress={homeAddress}
+            latestLocation={latestLocation}
+            seniorName={seniorName}
+            onEdit={handleOpenEditModal}
+            onDelete={handleDeleteGeozone}
+          />
+        )
       )}
 
       <GeozoneModal

@@ -13,14 +13,14 @@ interface GeozoneModalProps {
   onClose: () => void;
   onSave: (data: SaveGeoZoneRequest) => void;
   initialData?: GeoZoneDto;
-  isLoading?: boolean;
+  isLoading: boolean;
 }
 
 interface GeozoneFormProps {
   initialData?: GeoZoneDto;
   onClose: () => void;
   onSave: (data: SaveGeoZoneRequest) => void;
-  isLoading?: boolean;
+  isLoading: boolean;
 }
 
 const getDefaultFormData = (): SaveGeoZoneRequest => ({

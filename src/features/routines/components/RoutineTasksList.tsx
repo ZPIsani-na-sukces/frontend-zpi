@@ -1,5 +1,6 @@
 import React from 'react';
 import { Clock } from 'lucide-react';
+import { ErrorState } from '../../../components/ui/ErrorState';
 import type { InfiniteData } from '@tanstack/react-query';
 import type { PageDto, RoutineTaskDto, RoutineType } from '../../../types/routines.types';
 import { translateType } from '../utils';
@@ -13,6 +14,8 @@ import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell, TableEmp
 
 interface RoutineTasksListProps {
   isLoading: boolean;
+  isError: boolean;
+  onRetry: () => void;
   data: InfiniteData<PageDto<RoutineTaskDto>> | undefined;
   fetchNextPage: () => void;
   hasNextPage: boolean;
@@ -25,6 +28,8 @@ interface RoutineTasksListProps {
 
 export function RoutineTasksList({
   isLoading,
+  isError = false,
+  onRetry,
   data,
   activeTab,
   onTabChange,
@@ -51,6 +56,8 @@ export function RoutineTasksList({
         <div className="flex justify-center p-8 sm:p-10">
           <Spinner />
         </div>
+      ) : isError ? (
+        <ErrorState description="Nie udało się pobrać listy zadań z serwera." onRetry={onRetry} className="py-10" />
       ) : (
         <>
           <Card className="hidden md:block overflow-hidden p-0">

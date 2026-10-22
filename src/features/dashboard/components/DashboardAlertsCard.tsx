@@ -1,5 +1,6 @@
 import React from 'react';
 import { Bell } from 'lucide-react';
+import { ErrorState } from '../../../components/ui/ErrorState';
 import { Card, CardContent } from '../../../components/ui/Card';
 import { Spinner } from '../../../components/ui/Spinner';
 import { EmptyState } from '../../../components/ui/EmptyState';
@@ -11,6 +12,8 @@ import { DashboardCardHeader } from './DashboardCardHeader';
 export interface DashboardAlertsCardProps {
   notifications: NotificationDto[];
   isLoading: boolean;
+  isError: boolean;
+  onRetry: () => void;
   onMarkAsRead: (notificationId: string) => void;
   isMarkingRead: boolean;
   onOpenDetails: (notification: NotificationDto) => void;
@@ -20,6 +23,8 @@ export interface DashboardAlertsCardProps {
 export const DashboardAlertsCard: React.FC<DashboardAlertsCardProps> = ({
   notifications,
   isLoading,
+  isError = false,
+  onRetry,
   onMarkAsRead,
   isMarkingRead,
   onOpenDetails,
@@ -31,6 +36,12 @@ export const DashboardAlertsCard: React.FC<DashboardAlertsCardProps> = ({
         <div className="flex justify-center py-10">
           <Spinner />
         </div>
+      );
+    }
+
+    if (isError) {
+      return (
+        <ErrorState description="Nie udało się pobrać powiadomień." onRetry={onRetry} compact className="py-10 px-4" />
       );
     }
 

@@ -6,14 +6,14 @@ import { DashboardStatCard } from '../DashboardStatCard';
 
 export interface DashboardGeozonesCardProps {
   geozones: GeoZoneDto[];
-  homeAddress: HomeAddressDto | undefined;
-  latestLocation: LatestLocationDto | undefined;
+  homeAddress: HomeAddressDto | null | undefined;
+  latestLocation: LatestLocationDto | null | undefined;
   onClick: () => void;
 }
 
 const getLocationSummary = (
-  latestLocation: LatestLocationDto | undefined,
-  homeAddress: HomeAddressDto | undefined
+  latestLocation: LatestLocationDto | null | undefined,
+  homeAddress: HomeAddressDto | null | undefined
 ): string => {
   if (latestLocation) return `Ostatni sygnał GPS: ${formatTime(latestLocation.capturedAt)}`;
   if (homeAddress) return `Dom: ${homeAddress.city}`;

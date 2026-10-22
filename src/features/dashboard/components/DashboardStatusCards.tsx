@@ -16,8 +16,8 @@ export interface DashboardStatusCardsProps {
   unreadNotificationsCount: number;
   todayOccurrences: TaskOccurrenceDto[];
   geozones: GeoZoneDto[];
-  homeAddress: HomeAddressDto | undefined;
-  latestLocation: LatestLocationDto | undefined;
+  homeAddress: HomeAddressDto | null | undefined;
+  latestLocation: LatestLocationDto | null | undefined;
   onNavigate: (path: string) => void;
 }
 

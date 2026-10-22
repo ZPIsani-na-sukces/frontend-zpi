@@ -11,5 +11,9 @@ export const useCreateCareInvitation = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: careKeys.invitations('sent') });
     },
+    meta: {
+      successMessage: 'Wysłano zaproszenie',
+      errorMessage: 'Nie udało się wysłać zaproszenia',
+    },
   });
 };

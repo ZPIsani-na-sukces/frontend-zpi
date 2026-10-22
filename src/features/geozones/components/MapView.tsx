@@ -8,8 +8,8 @@ import { DEFAULT_MAP_CENTER, MAP_COLORS } from '../constants';
 
 const MapBoundsFitter: React.FC<{
   geozones: GeoZoneDto[];
-  homeAddress?: HomeAddressDto;
-  latestLocation?: LatestLocationDto;
+  homeAddress?: HomeAddressDto | null;
+  latestLocation?: LatestLocationDto | null;
 }> = ({ geozones, homeAddress, latestLocation }) => {
   const map = useMap();
   const hasLocation = Boolean(latestLocation);
@@ -37,8 +37,8 @@ const MapBoundsFitter: React.FC<{
 
 export interface MapViewProps {
   geozones: GeoZoneDto[];
-  homeAddress?: HomeAddressDto;
-  latestLocation?: LatestLocationDto;
+  homeAddress?: HomeAddressDto | null;
+  latestLocation?: LatestLocationDto | null;
   seniorName?: string;
 }
 

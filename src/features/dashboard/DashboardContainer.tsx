@@ -82,6 +82,8 @@ export const DashboardContainer: React.FC = () => {
               <DashboardAlertsCard
                 notifications={data.notifications}
                 isLoading={data.isLoadingNotifications}
+                isError={data.isErrorNotifications}
+                onRetry={() => data.refetchNotifications()}
                 onMarkAsRead={handleMarkAsRead}
                 isMarkingRead={markAsReadMutation.isPending}
                 onOpenDetails={setSelectedNotification}
@@ -93,6 +95,8 @@ export const DashboardContainer: React.FC = () => {
           <DashboardTodayTasksCard
             occurrences={data.todayOccurrences}
             isLoading={data.isLoadingOccurrences}
+            isError={data.isErrorOccurrences}
+            onRetry={() => data.refetchOccurrences()}
             onNavigateRoutines={() => navigate(DASHBOARD_ROUTES.routines)}
           />
         </>

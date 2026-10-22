@@ -13,21 +13,18 @@ const homeAddresses = { ...mockHomeAddresses };
 const latestLocations = { ...mockLatestLocations };
 
 export const geozonesMockService = {
-  getHomeAddress: async (seniorId: string): Promise<HomeAddressDto> => {
+  getHomeAddress: async (seniorId: string): Promise<HomeAddressDto | null> => {
     return withDelay(() => {
       const address = homeAddresses[seniorId];
-      if (!address) {
-        throw new Error('Not found');
-      }
-      return address;
+      return address ?? null;
     });
   },
 
-  getLatestLocation: async (seniorId: string): Promise<LatestLocationDto> => {
+  getLatestLocation: async (seniorId: string): Promise<LatestLocationDto | null> => {
     return withDelay(() => {
       const location = latestLocations[seniorId];
       if (!location) {
-        throw new Error('Not found');
+        return null;
       }
       return {
         ...location,

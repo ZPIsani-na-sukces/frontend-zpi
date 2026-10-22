@@ -1,5 +1,5 @@
 import { env } from '../config/env';
-import { createApiError } from './apiError';
+import { ApiError, createApiError } from './apiError';
 import { REFRESH_EXEMPT_PATHS, refreshSession } from './sessionRefresh';
 import { tokenStorage } from './tokenStorage';
 import type { QueryParams, RequestOptions } from '../types/api.types';
@@ -56,21 +56,34 @@ const buildBody = (body: unknown): BodyInit | undefined => {
 const parseBody = async <T>(response: Response): Promise<T> => {
   if (response.status === 204) return undefined as T;
   const text = await response.text();
-  return (text ? JSON.parse(text) : undefined) as T;
+  if (!text) return undefined as T;
+  try {
+    return JSON.parse(text) as T;
+  } catch {
+    throw new ApiError(response.status, 'Nieprawidłowa odpowiedź z serwera');
+  }
 };
 
 const requestResponse = async (method: HttpMethod, path: string, config: RequestConfig = {}): Promise<Response> => {
   const { body, params, headers, signal } = config;
   const hasJsonBody = body !== undefined && !(body instanceof FormData);
 
-  const send = (): Promise<Response> =>
-    fetch(buildUrl(path, params), {
-      method,
-      headers: buildHeaders(headers, hasJsonBody),
-      credentials: 'include',
-      body: buildBody(body),
-      signal,
-    });
+  const send = async (): Promise<Response> => {
+    try {
+      return await fetch(buildUrl(path, params), {
+        method,
+        headers: buildHeaders(headers, hasJsonBody),
+        credentials: 'include',
+        body: buildBody(body),
+        signal,
+      });
+    } catch (error) {
+      if (error instanceof DOMException && error.name === 'AbortError') {
+        throw error;
+      }
+      throw new ApiError(0, 'Błąd połączenia z serwerem');
+    }
+  };
 
   let response = await send();
 

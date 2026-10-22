@@ -7,15 +7,14 @@ import { useDetectAddress } from '../../../hooks/mutations/useGeozones';
 import { useActiveSenior } from '../../../contexts/ActiveSeniorContext';
 import { Home, MapPin, Loader2 } from 'lucide-react';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
-import toast from 'react-hot-toast';
 import { LocationPicker } from './LocationPicker';
 import { homeIcon } from '../utils/mapIcons';
 import { DEFAULT_MAP_CENTER } from '../constants';
 
 interface HomeAddressFormProps {
-  initialData?: HomeAddressDto;
+  initialData?: HomeAddressDto | null;
   onSave: (data: SaveHomeAddressRequest) => void;
-  isLoading?: boolean;
+  isLoading: boolean;
 }
 
 const HomeAddressFormContent: React.FC<HomeAddressFormProps> = ({
@@ -65,9 +64,8 @@ const HomeAddressFormContent: React.FC<HomeAddressFormProps> = ({
         street: data.address.road || prev.street,
         buildingNumber: data.address.houseNumber || prev.buildingNumber,
       }));
-      toast.success('Pomyślnie pobrano adres na podstawie mapy!');
     } catch {
-      toast.error('Nie udało się pobrać adresu z mapy.');
+      return;
     }
   };
 

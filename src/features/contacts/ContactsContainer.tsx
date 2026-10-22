@@ -15,6 +15,7 @@ import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell, TableEmp
 import { TableRowActions, CardRowActions } from '../../components/ui/RowActions';
 import type { ContactDto, SaveContactRequest } from '../../types/contacts.types';
 import { Phone } from 'lucide-react';
+import { ErrorState } from '../../components/ui/ErrorState';
 import { PageLayout } from '../../components/layout/PageLayout';
 import { NoSeniorSelectedState } from '../../components/layout/NoSeniorSelectedState';
 
@@ -24,7 +25,7 @@ export function ContactsContainer() {
   const [editingContact, setEditingContact] = useState<ContactDto | null>(null);
   const [contactToDelete, setContactToDelete] = useState<ContactDto | null>(null);
 
-  const { data, isLoading, error, fetchNextPage, hasNextPage, isFetchingNextPage } = useContacts(seniorId);
+  const { data, isLoading, isError, refetch, fetchNextPage, hasNextPage, isFetchingNextPage } = useContacts(seniorId);
   const createContact = useCreateContact(seniorId!);
   const updateContact = useUpdateContact(seniorId!);
   const deleteContact = useDeleteContact(seniorId!);
@@ -51,15 +52,22 @@ export function ContactsContainer() {
     );
   }
 
-  const handleSaveContact = async (data: SaveContactRequest) => {
+  const handleSaveContact = (data: SaveContactRequest) => {
     if (editingContact) {
-      await updateContact.mutateAsync({
-        contactId: editingContact.contactId,
-        data,
-        etag: editingContact.version,
-      });
+      updateContact.mutate(
+        {
+          contactId: editingContact.contactId,
+          data,
+          etag: editingContact.version,
+        },
+        {
+          onSuccess: () => setIsModalOpen(false),
+        }
+      );
     } else {
-      await createContact.mutateAsync(data);
+      createContact.mutate(data, {
+        onSuccess: () => setIsModalOpen(false),
+      });
     }
   };
 
@@ -105,8 +113,8 @@ export function ContactsContainer() {
         <div className="flex justify-center p-8 sm:p-10">
           <Spinner />
         </div>
-      ) : error ? (
-        <div className="text-red-500 text-center py-6">Wystąpił błąd podczas pobierania kontaktów.</div>
+      ) : isError ? (
+        <ErrorState description="Nie udało się pobrać listy kontaktów z serwera." onRetry={() => refetch()} className="py-10" />
       ) : (
         <>
           <Card className="hidden md:block overflow-hidden p-0">
@@ -233,6 +241,7 @@ export function ContactsContainer() {
         onClose={() => setIsModalOpen(false)}
         onSave={handleSaveContact}
         contact={editingContact}
+        isLoading={createContact.isPending || updateContact.isPending}
       />
 
       <ConfirmDialog

@@ -7,42 +7,35 @@ import type { ContactDto, SaveContactRequest } from '../../../types/contacts.typ
 interface ContactModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onSave: (data: SaveContactRequest) => Promise<void>;
+  onSave: (data: SaveContactRequest) => void;
   contact?: ContactDto | null;
+  isLoading: boolean;
 }
 
 interface ContactFormProps {
   contact?: ContactDto | null;
   onClose: () => void;
-  onSave: (data: SaveContactRequest) => Promise<void>;
+  onSave: (data: SaveContactRequest) => void;
+  isLoading: boolean;
 }
 
-function ContactForm({ contact, onClose, onSave }: ContactFormProps) {
+function ContactForm({ contact, onClose, onSave, isLoading }: ContactFormProps) {
   const [displayName, setDisplayName] = useState(contact?.displayName ?? '');
   const [firstName, setFirstName] = useState(contact?.firstName ?? '');
   const [lastName, setLastName] = useState(contact?.lastName ?? '');
   const [phoneNumber, setPhoneNumber] = useState(contact?.phoneNumber ?? '');
   const [relationshipLabel, setRelationshipLabel] = useState(contact?.relationshipLabel ?? '');
-  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    try {
-      await onSave({
-        displayName,
-        firstName: firstName || null,
-        lastName: lastName || null,
-        phoneNumber,
-        relationshipLabel: relationshipLabel || null,
-        isActive: contact ? contact.isActive : true,
-      });
-      onClose();
-    } catch (error) {
-      console.error(error);
-    } finally {
-      setIsSubmitting(false);
-    }
+    onSave({
+      displayName,
+      firstName: firstName || null,
+      lastName: lastName || null,
+      phoneNumber,
+      relationshipLabel: relationshipLabel || null,
+      isActive: contact ? contact.isActive : true,
+    });
   };
 
   return (
@@ -76,18 +69,18 @@ function ContactForm({ contact, onClose, onSave }: ContactFormProps) {
       />
 
       <div className="flex flex-col-reverse sm:flex-row justify-end gap-2 sm:gap-3 mt-6">
-        <Button type="button" variant="secondary" onClick={onClose} disabled={isSubmitting} className="w-full sm:w-auto">
+        <Button type="button" variant="secondary" onClick={onClose} disabled={isLoading} className="w-full sm:w-auto">
           Anuluj
         </Button>
-        <Button type="submit" disabled={isSubmitting} className="w-full sm:w-auto">
-          {isSubmitting ? 'Zapisywanie...' : 'Zapisz'}
+        <Button type="submit" disabled={isLoading} className="w-full sm:w-auto">
+          {isLoading ? 'Zapisywanie...' : 'Zapisz'}
         </Button>
       </div>
     </form>
   );
 }
 
-export function ContactModal({ isOpen, onClose, onSave, contact }: ContactModalProps) {
+export function ContactModal({ isOpen, onClose, onSave, contact, isLoading }: ContactModalProps) {
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={contact ? "Edytuj kontakt" : "Dodaj nowy kontakt"}>
       {isOpen && (
@@ -96,6 +89,7 @@ export function ContactModal({ isOpen, onClose, onSave, contact }: ContactModalP
           contact={contact}
           onClose={onClose}
           onSave={onSave}
+          isLoading={isLoading}
         />
       )}
     </Modal>

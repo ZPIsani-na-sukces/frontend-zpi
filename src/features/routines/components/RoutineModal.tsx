@@ -8,17 +8,19 @@ import type { RoutineTaskDto, SaveRoutineTaskRequest, RoutineType } from '../../
 interface RoutineModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onSave: (data: SaveRoutineTaskRequest) => Promise<void>;
+  onSave: (data: SaveRoutineTaskRequest) => void;
   task: RoutineTaskDto | null;
+  isLoading: boolean;
 }
 
 interface RoutineFormProps {
   task: RoutineTaskDto | null;
   onClose: () => void;
-  onSave: (data: SaveRoutineTaskRequest) => Promise<void>;
+  onSave: (data: SaveRoutineTaskRequest) => void;
+  isLoading: boolean;
 }
 
-function RoutineForm({ task, onClose, onSave }: RoutineFormProps) {
+function RoutineForm({ task, onClose, onSave, isLoading }: RoutineFormProps) {
   const [type, setType] = useState<RoutineType>(task?.type ?? 'medication');
   const [title, setTitle] = useState(task?.title ?? '');
   const [instructions, setInstructions] = useState(task?.instructions ?? '');
@@ -27,38 +29,29 @@ function RoutineForm({ task, onClose, onSave }: RoutineFormProps) {
       ? task.schedule.times.map(t => t.substring(0, 5))
       : ['08:00']
   );
-  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!title || times.length === 0) return;
 
-    setIsSubmitting(true);
-    try {
-      const today = new Date().toISOString().split('T')[0];
-      const formattedTimes = times.map(t => (t.length === 5 ? `${t}:00` : t)).sort();
-      
-      const payload: SaveRoutineTaskRequest = {
-        type,
-        title,
-        instructions,
-        startsOn: task ? task.startsOn : today,
-        endsOn: null,
-        isActive: true,
-        schedule: {
-          timeZone: 'Europe/Warsaw',
-          daysOfWeek: [1, 2, 3, 4, 5, 6, 7],
-          times: formattedTimes
-        }
-      };
+    const today = new Date().toISOString().split('T')[0];
+    const formattedTimes = times.map(t => (t.length === 5 ? `${t}:00` : t)).sort();
+    
+    const payload: SaveRoutineTaskRequest = {
+      type,
+      title,
+      instructions,
+      startsOn: task ? task.startsOn : today,
+      endsOn: null,
+      isActive: true,
+      schedule: {
+        timeZone: 'Europe/Warsaw',
+        daysOfWeek: [1, 2, 3, 4, 5, 6, 7],
+        times: formattedTimes
+      }
+    };
 
-      await onSave(payload);
-      onClose();
-    } catch (error) {
-      console.error('Failed to save task:', error);
-    } finally {
-      setIsSubmitting(false);
-    }
+    onSave(payload);
   };
 
   const typeOptions = [
@@ -139,24 +132,24 @@ function RoutineForm({ task, onClose, onSave }: RoutineFormProps) {
             type="button" 
             variant="secondary" 
             onClick={onClose} 
-            disabled={isSubmitting}
+            disabled={isLoading}
             className="w-full sm:w-auto"
           >
             Anuluj
           </Button>
           <Button 
             type="submit" 
-            disabled={isSubmitting}
+            disabled={isLoading}
             className="w-full sm:w-auto"
           >
-            {isSubmitting ? 'Zapisywanie...' : 'Zapisz'}
+            {isLoading ? 'Zapisywanie...' : 'Zapisz'}
           </Button>
         </div>
       </form>
   );
 }
 
-export function RoutineModal({ isOpen, onClose, onSave, task }: RoutineModalProps) {
+export function RoutineModal({ isOpen, onClose, onSave, task, isLoading }: RoutineModalProps) {
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={task ? 'Edytuj zadanie' : 'Dodaj nowe zadanie'}>
       {isOpen && (
@@ -165,6 +158,7 @@ export function RoutineModal({ isOpen, onClose, onSave, task }: RoutineModalProp
           task={task}
           onClose={onClose}
           onSave={onSave}
+          isLoading={isLoading}
         />
       )}
     </Modal>

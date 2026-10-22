@@ -6,6 +6,7 @@ import { NoSeniorSelectedState } from '../../components/layout/NoSeniorSelectedS
 import { PageHeader, Button, Input, Select, EmptyState, Spinner } from '../../components/ui';
 import { LoadMoreButton } from '../../components/ui/LoadMoreButton';
 import { Search, Plus } from 'lucide-react';
+import { ErrorState } from '../../components/ui/ErrorState';
 import type { MedicalRecordType } from '../../types/medicalRecords.types';
 import { MedicalRecordsTable } from './components/MedicalRecordsTable';
 import { AddMedicalRecordModal } from './components/AddMedicalRecordModal';
@@ -19,7 +20,7 @@ export const MedicalRecordsContainer: React.FC = () => {
   const [sort, setSort] = useState('-documentDate');
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
 
-  const { data, isLoading, fetchNextPage, hasNextPage, isFetchingNextPage } = useMedicalRecordsList(
+  const { data, isLoading, isError, refetch, fetchNextPage, hasNextPage, isFetchingNextPage } = useMedicalRecordsList(
     seniorId, 
     { search, recordType, sort }
   );
@@ -86,6 +87,8 @@ export const MedicalRecordsContainer: React.FC = () => {
           <div className="flex justify-center p-8 sm:p-10">
             <Spinner size="lg" />
           </div>
+        ) : isError ? (
+          <ErrorState description="Nie udało się pobrać dokumentacji medycznej z serwera." onRetry={() => refetch()} className="py-10" />
         ) : allItems.length === 0 ? (
           <EmptyState
             title="Brak dokumentów"
