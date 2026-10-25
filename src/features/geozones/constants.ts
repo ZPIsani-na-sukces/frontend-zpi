@@ -5,6 +5,8 @@ export const DEFAULT_MAP_CENTER: CoordinatesDto = {
   longitude: 21.0122,
 };
 
+export const DEFAULT_MAP_ZOOM = 12;
+
 export const MAP_COLORS = {
   activeZone: { stroke: '#16a34a', fill: '#22c55e' },
   inactiveZone: { stroke: '#9ca3af', fill: '#e5e7eb' },
