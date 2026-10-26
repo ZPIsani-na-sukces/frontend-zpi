@@ -1,11 +1,14 @@
 import React, { useState } from 'react';
-import { Download, File, Edit, Trash2 } from 'lucide-react';
-import { Modal, Button, Badge } from '../../../components/ui';
+import { Edit, Trash2 } from 'lucide-react';
+import { Modal, Button } from '../../../components/ui';
 import { ConfirmDialog } from '../../../components/ui/ConfirmDialog';
 import type { MedicalRecordDto, MedicalFileDto } from '../../../types/medicalRecords.types';
 import { useDeleteMedicalRecord, useDownloadMedicalFile } from '../../../hooks/mutations/useMedicalRecords';
-import { EditMedicalRecordModal } from './EditMedicalRecordModal';
-import { RECORD_TYPE_LABELS } from '../constants';
+import { useMedicalRecordEditor } from '../hooks/useMedicalRecordEditor';
+import { MedicalRecordFields } from './MedicalRecordFields';
+import { MedicalRecordFilesSection } from './MedicalRecordFilesSection';
+
+const FORM_ID = 'medical-record-form';
 
 interface MedicalRecordDetailsModalProps {
   isOpen: boolean;
@@ -18,11 +21,11 @@ export const MedicalRecordDetailsModal: React.FC<MedicalRecordDetailsModalProps>
   isOpen,
   onClose,
   record,
-  seniorId
+  seniorId,
 }) => {
-  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
-  
+
+  const editor = useMedicalRecordEditor(record, seniorId);
   const { mutate: deleteRecord, isPending: isDeleting } = useDeleteMedicalRecord();
   const { mutate: downloadFile, isPending: isDownloading, variables: downloadingVars } = useDownloadMedicalFile();
 
@@ -31,7 +34,7 @@ export const MedicalRecordDetailsModal: React.FC<MedicalRecordDetailsModalProps>
       seniorId,
       recordId: record.recordId,
       fileId: file.fileId,
-      fileName: file.originalName
+      fileName: file.originalName,
     });
   };
 
@@ -40,7 +43,7 @@ export const MedicalRecordDetailsModal: React.FC<MedicalRecordDetailsModalProps>
       {
         seniorId,
         recordId: record.recordId,
-        etag: record.version
+        etag: record.version,
       },
       {
         onSuccess: () => {
@@ -51,83 +54,77 @@ export const MedicalRecordDetailsModal: React.FC<MedicalRecordDetailsModalProps>
     );
   };
 
+  const footer = editor.isEditing ? (
+    <div className="flex w-full flex-col-reverse sm:flex-row sm:justify-end gap-2 sm:gap-3">
+      <Button
+        variant="secondary"
+        onClick={editor.cancelEditing}
+        disabled={editor.isSaving}
+        className="w-full sm:w-auto"
+      >
+        Anuluj
+      </Button>
+      <Button
+        type="submit"
+        form={FORM_ID}
+        isLoading={editor.isSaving}
+        disabled={!editor.canSave}
+        className="w-full sm:w-auto"
+      >
+        Zapisz zmiany
+      </Button>
+    </div>
+  ) : (
+    <div className="flex w-full flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-3">
+      <Button variant="danger" onClick={() => setIsDeleteDialogOpen(true)} className="w-full sm:w-auto">
+        <Trash2 className="w-4 h-4 mr-2" />
+        Usuń
+      </Button>
+      <div className="flex flex-col-reverse sm:flex-row gap-2 sm:gap-3">
+        <Button variant="secondary" onClick={onClose} className="w-full sm:w-auto">
+          Zamknij
+        </Button>
+        <Button onClick={editor.startEditing} className="w-full sm:w-auto">
+          <Edit className="w-4 h-4 mr-2" />
+          Edytuj
+        </Button>
+      </div>
+    </div>
+  );
+
   return (
     <>
-      <Modal isOpen={isOpen} onClose={onClose} title={record.title} size="md">
-        <div className="flex flex-col gap-6">
-          <div className="flex flex-col gap-2">
-            <div className="flex justify-between items-center">
-              <Badge variant="secondary">{RECORD_TYPE_LABELS[record.recordType]}</Badge>
-              <span className="text-sm font-medium text-slate-700">Data: {record.documentDate}</span>
-            </div>
-          </div>
-
-          {record.description && (
-            <div>
-              <h4 className="text-sm font-medium text-slate-900 mb-2">Opis</h4>
-              <p className="text-sm text-slate-600 whitespace-pre-wrap bg-slate-50 p-4 rounded-lg border border-slate-100">
-                {record.description}
-              </p>
-            </div>
-          )}
-
-          <div>
-            <h4 className="text-sm font-medium text-slate-900 mb-2">Załączone pliki</h4>
-            {record.files.length > 0 ? (
-              <div className="flex flex-col gap-2">
-                {record.files.map(file => (
-                  <div key={file.fileId} className="flex items-center justify-between p-3 bg-slate-50 border border-slate-100 rounded-lg gap-2">
-                    <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                      <File className="w-4 h-4 text-slate-400 shrink-0" />
-                      <span className="text-sm text-slate-700 truncate" title={file.originalName}>
-                        {file.originalName}
-                      </span>
-                    </div>
-                    <Button
-                      variant="text"
-                      size="sm"
-                      onClick={() => handleDownload(file)}
-                      isLoading={isDownloading && downloadingVars?.fileId === file.fileId}
-                      disabled={isDownloading}
-                      className="shrink-0"
-                    >
-                      <Download className="w-4 h-4 mr-1.5" />
-                      Pobierz
-                    </Button>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <p className="text-sm text-slate-500 italic">Brak załączonych plików.</p>
-            )}
-          </div>
-          
-          <div className="flex flex-col-reverse sm:flex-row justify-between sm:items-center gap-3 pt-4 border-t border-slate-100 mt-2">
-            <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
-              <Button variant="secondary" onClick={() => setIsEditModalOpen(true)} className="w-full sm:w-auto">
-                <Edit className="w-4 h-4 mr-2" />
-                Edytuj
-              </Button>
-              <Button variant="danger" onClick={() => setIsDeleteDialogOpen(true)} className="w-full sm:w-auto">
-                <Trash2 className="w-4 h-4 mr-2" />
-                Usuń
-              </Button>
-            </div>
-            <Button variant="secondary" onClick={onClose} className="w-full sm:w-auto">
-              Zamknij
-            </Button>
-          </div>
-        </div>
+      <Modal
+        isOpen={isOpen}
+        onClose={onClose}
+        size="full"
+        title={record.title}
+        description={editor.isEditing ? 'Tryb edycji – wprowadź zmiany i zapisz' : 'Podgląd dokumentu medycznego'}
+        footer={footer}
+      >
+        <form
+          id={FORM_ID}
+          onSubmit={editor.save}
+          className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 w-full max-w-6xl mx-auto p-4 sm:p-6"
+        >
+          <MedicalRecordFields
+            values={editor.values}
+            isEditing={editor.isEditing}
+            onChange={editor.setField}
+          />
+          <MedicalRecordFilesSection
+            files={editor.files}
+            isEditing={editor.isEditing}
+            uploading={editor.uploading}
+            deletingId={editor.deletingId}
+            downloadingId={isDownloading ? (downloadingVars?.fileId ?? null) : null}
+            fileInputRef={editor.fileInputRef}
+            onDownload={handleDownload}
+            onDelete={editor.removeFile}
+            onUpload={editor.uploadFile}
+          />
+        </form>
       </Modal>
-
-      {isEditModalOpen && (
-        <EditMedicalRecordModal
-          isOpen={isEditModalOpen}
-          onClose={() => setIsEditModalOpen(false)}
-          record={record}
-          seniorId={seniorId}
-        />
-      )}
 
       {isDeleteDialogOpen && (
         <ConfirmDialog

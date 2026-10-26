@@ -18,10 +18,10 @@ interface GeozoneModalProps {
 
 interface GeozoneFormProps {
   initialData?: GeoZoneDto;
-  onClose: () => void;
   onSave: (data: SaveGeoZoneRequest) => void;
-  isLoading: boolean;
 }
+
+const GEOZONE_FORM_ID = 'geozone-form';
 
 const getDefaultFormData = (): SaveGeoZoneRequest => ({
   name: '',
@@ -33,9 +33,7 @@ const getDefaultFormData = (): SaveGeoZoneRequest => ({
 
 const GeozoneForm: React.FC<GeozoneFormProps> = ({
   initialData,
-  onClose,
   onSave,
-  isLoading,
 }) => {
   const [formData, setFormData] = useState<SaveGeoZoneRequest>(() =>
     initialData
@@ -74,78 +72,67 @@ const GeozoneForm: React.FC<GeozoneFormProps> = ({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <Input
-        label="Nazwa strefy *"
-        name="name"
-        value={formData.name}
-        onChange={handleChange}
-        placeholder="np. Dom, Park, Sklep"
-        required
-      />
+    <form id={GEOZONE_FORM_ID} onSubmit={handleSubmit} className="flex flex-col lg:flex-row lg:h-full">
+      <div className="flex flex-col lg:w-[400px] lg:shrink-0 lg:border-r border-input-border-subtle/60 lg:overflow-y-auto order-2 lg:order-1">
+        <div className="space-y-4 p-4 sm:p-6 flex-1">
+          <Input
+            label="Nazwa strefy *"
+            name="name"
+            value={formData.name}
+            onChange={handleChange}
+            placeholder="np. Dom, Park, Sklep"
+            required
+          />
 
-      <Input
-        label="Promień strefy (w metrach) *"
-        name="radiusMeters"
-        type="number"
-        min={50}
-        max={10000}
-        value={formData.radiusMeters}
-        onChange={handleChange}
-        required
-      />
+          <Input
+            label="Promień strefy (w metrach) *"
+            name="radiusMeters"
+            type="number"
+            min={50}
+            max={10000}
+            value={formData.radiusMeters}
+            onChange={handleChange}
+            required
+          />
 
-      <div className="space-y-2">
-        <label className="text-label-medium text-on-surface">Środek strefy na mapie (kliknij, aby zmienić)</label>
-        <div className="h-44 sm:h-52 border border-black/10 rounded-lg overflow-hidden relative z-0">
-          <MapContainer
-            center={[formData.center.latitude, formData.center.longitude]}
-            zoom={14}
-            style={{ height: '100%', width: '100%', zIndex: 0 }}
-          >
-            <TileLayer
-              attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-              url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-            />
-            <LocationPicker
-              position={formData.center}
-              radius={formData.radiusMeters}
-              onChange={handleLocationChange}
-            />
-          </MapContainer>
-        </div>
-        <p className="text-caption text-on-surface-variant">
-          Obecnie wybrano: {formData.center.latitude.toFixed(4)}, {formData.center.longitude.toFixed(4)}
-        </p>
-      </div>
+          <p className="text-caption text-on-surface-variant">
+            Kliknij na mapie, aby ustawić środek strefy. Obecnie wybrano: {formData.center.latitude.toFixed(4)}, {formData.center.longitude.toFixed(4)}
+          </p>
 
-      <div className="pt-2">
-        <Checkbox
-          label="Wysyłaj powiadomienia SMS po opuszczeniu tej strefy"
-          name="smsOnExitEnabled"
-          checked={formData.smsOnExitEnabled}
-          onChange={handleChange}
-        />
-      </div>
-
-      {initialData && (
-        <div>
           <Checkbox
-            label="Strefa aktywna"
-            name="isActive"
-            checked={formData.isActive}
+            label="Wysyłaj powiadomienia SMS po opuszczeniu tej strefy"
+            name="smsOnExitEnabled"
+            checked={formData.smsOnExitEnabled}
             onChange={handleChange}
           />
-        </div>
-      )}
 
-      <div className="flex flex-col-reverse sm:flex-row justify-end gap-2 pt-4">
-        <Button type="button" variant="secondary" onClick={onClose} className="w-full sm:w-auto">
-          Anuluj
-        </Button>
-        <Button type="submit" disabled={isLoading} className="w-full sm:w-auto">
-          Zapisz
-        </Button>
+          {initialData && (
+            <Checkbox
+              label="Strefa aktywna"
+              name="isActive"
+              checked={formData.isActive}
+              onChange={handleChange}
+            />
+          )}
+        </div>
+      </div>
+
+      <div className="relative z-0 order-1 lg:order-2 h-[40dvh] shrink-0 lg:h-auto lg:flex-1">
+        <MapContainer
+          center={[formData.center.latitude, formData.center.longitude]}
+          zoom={14}
+          style={{ height: '100%', width: '100%', zIndex: 0 }}
+        >
+          <TileLayer
+            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          />
+          <LocationPicker
+            position={formData.center}
+            radius={formData.radiusMeters}
+            onChange={handleLocationChange}
+          />
+        </MapContainer>
       </div>
     </form>
   );
@@ -162,15 +149,24 @@ export const GeozoneModal: React.FC<GeozoneModalProps> = ({
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title={initialData ? 'Edytuj geostrefę' : 'Konfiguracja nowej geostrefy'}
+      size="full"
+      footer={
+        <>
+          <Button type="button" variant="secondary" onClick={onClose} className="flex-1 sm:flex-none">
+            Anuluj
+          </Button>
+          <Button type="submit" form={GEOZONE_FORM_ID} disabled={isLoading} className="flex-1 sm:flex-none">
+            Zapisz
+          </Button>
+        </>
+      }
+      title={initialData ? 'Edytuj geostrefÄ™' : 'Konfiguracja nowej geostrefy'}
     >
       {isOpen && (
         <GeozoneForm
           key={initialData?.zoneId ?? 'new'}
           initialData={initialData}
-          onClose={onClose}
           onSave={onSave}
-          isLoading={isLoading}
         />
       )}
     </Modal>

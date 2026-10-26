@@ -45,3 +45,10 @@ export interface SaveMedicalRecordMetadataRequest {
   documentDate: LocalDate;
 }
 
+
+export interface MedicalRecordFormValues {
+  title: string;
+  description: string;
+  recordType: MedicalRecordType;
+  documentDate: LocalDate;
+}
