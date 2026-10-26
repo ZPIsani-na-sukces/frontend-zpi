@@ -10,8 +10,16 @@ export interface ModalProps {
   description?: React.ReactNode
   children: React.ReactNode
   footer?: React.ReactNode
-  size?: 'sm' | 'md' | 'lg' | 'xl'
+  size?: 'sm' | 'md' | 'lg' | 'xl' | 'full'
   className?: string
+}
+
+const sizeStyles: Record<NonNullable<ModalProps['size']>, string> = {
+  sm: 'max-w-[384px]',
+  md: 'max-w-[512px]',
+  lg: 'max-w-[672px]',
+  xl: 'max-w-[896px]',
+  full: 'max-w-none h-dvh',
 }
 
 export const Modal: React.FC<ModalProps> = ({
@@ -44,23 +52,19 @@ export const Modal: React.FC<ModalProps> = ({
 
   if (!isOpen) return null
 
-  const sizeStyles: Record<'sm' | 'md' | 'lg' | 'xl', string> = {
-    sm: 'max-w-[384px]',
-    md: 'max-w-[512px]',
-    lg: 'max-w-[672px]',
-    xl: 'max-w-[896px]',
-  }
+  const isFull = size === 'full'
 
   return createPortal(
     <div className="fixed inset-0 z-50 overflow-y-auto">
       <div className="fixed inset-0 bg-on-surface/60 backdrop-blur-[2px] transition-opacity" onClick={onClose} />
 
-      <div className="flex min-h-full items-center justify-center p-3 sm:p-4">
+      <div className={cn('flex min-h-full items-center justify-center', !isFull && 'p-3 sm:p-4')}>
         <div
           role="dialog"
           aria-modal="true"
           className={cn(
-            'relative w-full bg-surface rounded-[16px] shadow-xl z-10 flex flex-col max-h-[calc(100dvh-2rem)] sm:max-h-[90vh] my-4 sm:my-8 overflow-hidden transition-all',
+            'relative w-full bg-surface shadow-xl z-10 flex flex-col overflow-hidden transition-all',
+            !isFull && 'rounded-[16px] max-h-[calc(100dvh-2rem)] sm:max-h-[90vh] my-4 sm:my-8',
             sizeStyles[size],
             className
           )}
@@ -80,7 +84,7 @@ export const Modal: React.FC<ModalProps> = ({
             </button>
           </div>
 
-          <div className="p-4 sm:p-6 overflow-y-auto flex-1">{children}</div>
+          <div className={cn('overflow-y-auto flex-1 min-h-0', isFull ? 'p-0' : 'p-4 sm:p-6')}>{children}</div>
 
           {footer && (
             <div className="flex items-center justify-end gap-3 p-4 sm:p-6 pt-3 sm:pt-4 border-t border-input-border-subtle/60 bg-background/50">
