@@ -3,33 +3,36 @@ import type {
   PageDto,
   SeniorSummaryDto,
   CareInvitationDto,
-  CreateCareInvitationRequest,
-  InvitationStatus,
-  CareRelationshipDto
+  InvitationPreviewDto,
+  InvitationCodeRequest,
+  CareRelationshipDto,
 } from '../types/care.types';
 
 export const careApi = {
   getSeniors: (search?: string, cursor?: string, limit?: number) => {
-    return apiClient.get<PageDto<SeniorSummaryDto>>(`/me/seniors`, { search, cursor, limit });
+    return apiClient.get<PageDto<SeniorSummaryDto>>('/me/seniors', {
+      search,
+      cursor,
+      limit,
+    });
   },
 
-  getCareInvitations: (direction: 'received' | 'sent' = 'received', status?: InvitationStatus, cursor?: string, limit?: number) => {
-    return apiClient.get<PageDto<CareInvitationDto>>(`/me/care-invitations`, { direction, status, cursor, limit });
+  createCareInvitation: () => {
+    return apiClient.post<CareInvitationDto>('/care-invitations');
   },
 
-  createCareInvitation: (data: CreateCareInvitationRequest) => {
-    return apiClient.post<CareInvitationDto>('/care-invitations', data);
+  getCareInvitationPreview: (code: string) => {
+    return apiClient.get<InvitationPreviewDto>(`/care-invitations/${code}`);
   },
 
-  acceptCareInvitation: (invitationId: string) => {
-    return apiClient.post<CareRelationshipDto>(`/care-invitations/${invitationId}/accept`);
+  acceptCareInvitation: (data: InvitationCodeRequest) => {
+    return apiClient.post<CareRelationshipDto, InvitationCodeRequest>(
+      '/care-invitations/accept',
+      data
+    );
   },
 
-  rejectCareInvitation: (invitationId: string) => {
-    return apiClient.post<CareInvitationDto>(`/care-invitations/${invitationId}/reject`);
+  removeCareRelationship: (relationshipId: string) => {
+    return apiClient.delete(`/care-relationships/${relationshipId}`);
   },
-
-  deleteCareInvitation: (invitationId: string) => {
-    return apiClient.delete(`/care-invitations/${invitationId}`);
-  }
 };

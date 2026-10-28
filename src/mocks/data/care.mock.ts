@@ -1,10 +1,24 @@
-import type { CareInvitationDto, SeniorSummaryDto, UserSummaryDto } from '../../types/care.types';
+import type {
+  SeniorSummaryDto,
+  UserSummaryDto,
+  InvitationStatus,
+} from '../../types/care.types';
+
+export interface MockStoredInvitation {
+  code: string;
+  sender: UserSummaryDto;
+  recipientUserId: string | null;
+  relationshipId: string | null;
+  status: InvitationStatus;
+  createdAt: string;
+  expiresAt: string;
+}
 
 export const mockCurrentUser: UserSummaryDto = {
   userId: 'care-123',
   firstName: 'Anna',
   lastName: 'Nowak',
-  role: 'caretaker'
+  role: 'caretaker',
 };
 
 export const mockSeniors: SeniorSummaryDto[] = [
@@ -14,8 +28,8 @@ export const mockSeniors: SeniorSummaryDto[] = [
       userId: 'sen-1',
       firstName: 'Jan',
       lastName: 'Kowalski',
-      role: 'senior'
-    }
+      role: 'senior',
+    },
   },
   {
     relationshipId: 'rel-2',
@@ -23,28 +37,10 @@ export const mockSeniors: SeniorSummaryDto[] = [
       userId: 'sen-2',
       firstName: 'Maria',
       lastName: 'Wiśniewska',
-      role: 'senior'
-    }
-  }
-];
-
-export const mockSentInvitations: CareInvitationDto[] = [
-  {
-    invitationId: 'inv-1',
-    sender: mockCurrentUser,
-    recipient: {
-      userId: 'sen-3',
-      firstName: 'Piotr',
-      lastName: 'Zieliński',
-      role: 'senior'
+      role: 'senior',
     },
-    status: 'pending',
-    createdAt: new Date(Date.now() - 86400000).toISOString(),
-    expiresAt: new Date(Date.now() + 86400000 * 6).toISOString(),
-    respondedAt: null
-  }
+  },
 ];
-
 
 for (let i = 3; i <= 25; i++) {
   mockSeniors.push({
@@ -53,22 +49,38 @@ for (let i = 3; i <= 25; i++) {
       userId: `sen-${i}`,
       firstName: `Senior ${i}`,
       lastName: `Nazwisko ${i}`,
-      role: 'senior'
-    }
-  });
-
-  mockSentInvitations.push({
-    invitationId: `inv-${i}`,
-    sender: mockCurrentUser,
-    recipient: {
-      userId: `sen-inv-${i}`,
-      firstName: `Oczekujący ${i}`,
-      lastName: `Senior ${i}`,
-      role: 'senior'
+      role: 'senior',
     },
-    status: 'pending',
-    createdAt: new Date(Date.now() - i * 86400000).toISOString(),
-    expiresAt: new Date(Date.now() + i * 86400000).toISOString(),
-    respondedAt: null
   });
 }
+
+export const mockPendingInvitations: MockStoredInvitation[] = [
+  {
+    code: '123456',
+    sender: {
+      userId: 'sen-inv-1',
+      firstName: 'Piotr',
+      lastName: 'Zieliński',
+      role: 'senior',
+    },
+    recipientUserId: null,
+    relationshipId: null,
+    status: 'pending',
+    createdAt: new Date().toISOString(),
+    expiresAt: new Date(Date.now() + 15 * 60 * 1000).toISOString(),
+  },
+  {
+    code: '654321',
+    sender: {
+      userId: 'sen-inv-2',
+      firstName: 'Zofia',
+      lastName: 'Dąbrowska',
+      role: 'senior',
+    },
+    recipientUserId: null,
+    relationshipId: null,
+    status: 'pending',
+    createdAt: new Date().toISOString(),
+    expiresAt: new Date(Date.now() + 15 * 60 * 1000).toISOString(),
+  },
+];

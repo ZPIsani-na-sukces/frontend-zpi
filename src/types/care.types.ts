@@ -8,6 +8,8 @@ export interface PageDto<T> {
   nextCursor: string | null;
 }
 
+export type CursorPageDto<T> = PageDto<T>;
+
 export interface UserSummaryDto {
   userId: UUID;
   firstName: string;
@@ -29,18 +31,29 @@ export interface CareRelationshipDto {
   removedAt: Instant | null;
 }
 
-export type InvitationStatus = "pending" | "accepted" | "rejected" | "cancelled" | "expired";
+export type InvitationStatus = "pending" | "accepted";
 
 export interface CareInvitationDto {
-  invitationId: UUID;
-  sender: UserSummaryDto;
-  recipient: UserSummaryDto;
+  code: string;
   status: InvitationStatus;
   createdAt: Instant;
   expiresAt: Instant;
-  respondedAt: Instant | null;
 }
 
-export interface CreateCareInvitationRequest {
-  recipientIdentifier: string;
+export interface InvitationSenderDto {
+  firstName: string;
+  role: Role;
 }
+
+export interface InvitationPreviewDto {
+  sender: InvitationSenderDto;
+  status: InvitationStatus;
+  createdAt: Instant;
+  expiresAt: Instant;
+}
+
+export interface InvitationCodeRequest {
+  code: string;
+}
+
+export type InvitationTabId = "enter-code" | "generate-code";
