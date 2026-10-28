@@ -1,68 +1,41 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Modal } from '../../../components/ui/Modal';
 import { Button } from '../../../components/ui/Button';
-import { Input } from '../../../components/ui/Input';
-import { useCreateCareInvitation } from '../../../hooks/mutations/useCare';
+import { useCareInvitationFlow } from '../hooks/useCareInvitationFlow';
+import { CareInvitationTabsContent } from './CareInvitationTabsContent';
 
 interface InviteModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-export const InviteModal: React.FC<InviteModalProps> = ({ isOpen, onClose }) => {
-  const [identifier, setIdentifier] = useState('');
-  const createMutation = useCreateCareInvitation();
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!identifier.trim()) return;
-    
-    createMutation.mutate(
-      { recipientIdentifier: identifier },
-      {
-        onSuccess: () => {
-          setIdentifier('');
-          onClose();
-        },
-      }
-    );
-  };
+export const InviteModal: React.FC<InviteModalProps> = ({
+  isOpen,
+  onClose,
+}) => {
+  const flow = useCareInvitationFlow({
+    onAcceptSuccess: onClose,
+  });
 
   return (
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title="Zaproś seniora"
-      description="Wpisz e-mail lub numer telefonu seniora, aby wysłać zaproszenie do połączenia."
+      title="Połącz z podopiecznym"
+      description="Wpisz kod otrzymany od seniora lub wygeneruj własny kod zaproszenia."
       footer={
-        <div className="flex flex-col-reverse sm:flex-row justify-end gap-2 w-full">
-          <Button 
-            variant="secondary" 
-            onClick={onClose} 
-            disabled={createMutation.isPending}
+        <div className="flex justify-end w-full">
+          <Button
+            variant="secondary"
+            onClick={onClose}
             className="w-full sm:w-auto"
           >
-            Anuluj
-          </Button>
-          <Button 
-            onClick={handleSubmit} 
-            isLoading={createMutation.isPending}
-            className="w-full sm:w-auto"
-          >
-            Wyślij zaproszenie
+            Zamknij
           </Button>
         </div>
       }
     >
-      <form onSubmit={handleSubmit} className="py-2 sm:py-4">
-        <Input
-          label="E-mail lub numer telefonu"
-          value={identifier}
-          onChange={(e) => setIdentifier(e.target.value)}
-          placeholder="np. jan.kowalski@example.com"
-          disabled={createMutation.isPending}
-        />
-      </form>
+      <CareInvitationTabsContent flow={flow} />
     </Modal>
   );
 };
