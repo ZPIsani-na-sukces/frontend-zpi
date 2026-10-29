@@ -7,4 +7,5 @@ export * from './sidebar.types'
 export * from './sidebar.config'
 export * from './SessionGuard'
 export * from './NoSeniorSelectedState'
-
+export * from './BackendUnavailableScreen'
+export * from './BackendConnectionGuard'
