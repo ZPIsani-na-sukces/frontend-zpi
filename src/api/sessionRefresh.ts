@@ -31,12 +31,17 @@ const hasAccessToken = (payload: unknown): payload is { accessToken: string } =>
   typeof (payload as { accessToken?: unknown }).accessToken === 'string';
 
 const performRefresh = async (): Promise<void> => {
-  const response = await fetch(`${env.API_URL}${REFRESH_PATH}`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    credentials: 'include',
-    body: JSON.stringify({ clientType: 'web' }),
-  });
+  let response: Response;
+  try {
+    response = await fetch(`${env.API_URL}${REFRESH_PATH}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({ clientType: 'web' }),
+    });
+  } catch {
+    throw new ApiError(0, 'Błąd połączenia z serwerem');
+  }
 
   if (!response.ok) {
     throw await createApiError(response, 'POST', REFRESH_PATH);
@@ -70,4 +75,3 @@ export const refreshSession = (): Promise<void> => {
   }
   return refreshPromise;
 };
-
