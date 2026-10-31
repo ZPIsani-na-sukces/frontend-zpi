@@ -1,7 +1,7 @@
 import { env } from '../config/env';
 import { contactsApi } from '../api/contacts.api';
 import { contactsMockService } from '../mocks/services/contacts.mock';
-import type { ContactDto, SaveContactRequest } from '../types/contacts.types';
+import type { ContactDto, ContactSettingsDto, SaveContactRequest, SaveContactSettingsRequest } from '../types/contacts.types';
 import type { PageDto } from '../types/care.types';
 
 export const contactsService = {
@@ -23,5 +23,17 @@ export const contactsService = {
     return env.USE_MOCKS
       ? contactsMockService.deleteContact(seniorId, contactId, etag)
       : contactsApi.deleteContact(seniorId, contactId, etag);
+  },
+
+  getContactSettings: (seniorId: string): Promise<ContactSettingsDto> => {
+    return env.USE_MOCKS
+      ? contactsMockService.getContactSettings(seniorId)
+      : contactsApi.getContactSettings(seniorId);
+  },
+
+  updateContactSettings: (seniorId: string, data: SaveContactSettingsRequest, etag: string | number): Promise<ContactSettingsDto> => {
+    return env.USE_MOCKS
+      ? contactsMockService.updateContactSettings(seniorId, data, etag)
+      : contactsApi.updateContactSettings(seniorId, data, etag);
   }
 };

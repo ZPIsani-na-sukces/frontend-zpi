@@ -1,5 +1,5 @@
 import { apiClient, formatEtag } from './client';
-import type { ContactDto, SaveContactRequest } from '../types/contacts.types';
+import type { ContactDto, ContactSettingsDto, SaveContactRequest, SaveContactSettingsRequest } from '../types/contacts.types';
 import type { PageDto } from '../types/care.types';
 
 export const contactsApi = {
@@ -23,5 +23,17 @@ export const contactsApi = {
     return apiClient.delete(`/seniors/${seniorId}/contacts/${contactId}`, {
       headers: { 'If-Match': formatEtag(etag) }
     });
+  },
+
+  getContactSettings: (seniorId: string): Promise<ContactSettingsDto> => {
+    return apiClient.get<ContactSettingsDto>(`/seniors/${seniorId}/contacts/settings`);
+  },
+
+  updateContactSettings: (seniorId: string, data: SaveContactSettingsRequest, etag: string | number): Promise<ContactSettingsDto> => {
+    return apiClient.put<ContactSettingsDto, SaveContactSettingsRequest>(
+      `/seniors/${seniorId}/contacts/settings`,
+      data,
+      { headers: { 'If-Match': formatEtag(etag) } }
+    );
   }
 };

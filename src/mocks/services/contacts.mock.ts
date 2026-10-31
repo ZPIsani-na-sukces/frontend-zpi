@@ -1,6 +1,6 @@
-import type { ContactDto, SaveContactRequest } from '../../types/contacts.types';
+import type { ContactDto, ContactSettingsDto, SaveContactRequest, SaveContactSettingsRequest } from '../../types/contacts.types';
 import type { PageDto } from '../../types/care.types';
-import { mockContacts, setMockContacts } from '../data/contacts.mock';
+import { mockContacts, setMockContacts, mockContactSettings, setMockContactSettings } from '../data/contacts.mock';
 import { mockCurrentUser } from '../data/care.mock';
 
 const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
@@ -78,5 +78,36 @@ export const contactsMockService = {
     const newContacts = [...mockContacts];
     newContacts[index] = updatedContact;
     setMockContacts(newContacts);
+  },
+
+  getContactSettings: async (seniorId: string): Promise<ContactSettingsDto> => {
+    await delay(300);
+    const existing = mockContactSettings[seniorId];
+    if (existing) {
+      return existing;
+    }
+    const created: ContactSettingsDto = {
+      seniorId,
+      seniorEditingLocked: false,
+      version: 1,
+    };
+    setMockContactSettings(seniorId, created);
+    return created;
+  },
+
+  updateContactSettings: async (seniorId: string, data: SaveContactSettingsRequest, _etag?: string | number): Promise<ContactSettingsDto> => {
+    await delay(300);
+    const current = mockContactSettings[seniorId] ?? {
+      seniorId,
+      seniorEditingLocked: false,
+      version: 1,
+    };
+    const updated: ContactSettingsDto = {
+      ...current,
+      seniorEditingLocked: data.seniorEditingLocked,
+      version: current.version + 1,
+    };
+    setMockContactSettings(seniorId, updated);
+    return updated;
   }
 };

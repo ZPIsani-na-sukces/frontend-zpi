@@ -1,4 +1,4 @@
-import type { ContactDto } from '../../types/contacts.types';
+import type { ContactDto, ContactSettingsDto } from '../../types/contacts.types';
 import { mockCurrentUser } from './care.mock';
 
 export let mockContacts: ContactDto[] = [
@@ -32,8 +32,6 @@ export let mockContacts: ContactDto[] = [
   }
 ];
 
-
-
 for (let i = 3; i <= 30; i++) {
   mockContacts.push({
     contactId: `contact-${i}`,
@@ -53,4 +51,19 @@ for (let i = 3; i <= 30; i++) {
 
 export const setMockContacts = (contacts: ContactDto[]) => {
   mockContacts = contacts;
+};
+
+export let mockContactSettings: Record<string, ContactSettingsDto> = {
+  'sen-1': {
+    seniorId: 'sen-1',
+    seniorEditingLocked: false,
+    version: 1,
+  },
+};
+
+export const setMockContactSettings = (seniorId: string, settings: ContactSettingsDto) => {
+  mockContactSettings = {
+    ...mockContactSettings,
+    [seniorId]: settings,
+  };
 };

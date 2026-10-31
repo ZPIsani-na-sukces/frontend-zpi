@@ -1,8 +1,14 @@
 import React, { useState } from 'react';
 import { useActiveSenior } from '../../contexts/ActiveSeniorContext';
-import { useContacts } from '../../hooks/queries/useContacts';
-import { useCreateContact, useUpdateContact, useDeleteContact } from '../../hooks/mutations/useContacts';
+import { useContacts, useContactSettings } from '../../hooks/queries/useContacts';
+import {
+  useCreateContact,
+  useUpdateContact,
+  useDeleteContact,
+  useUpdateContactSettings,
+} from '../../hooks/mutations/useContacts';
 import { ContactModal } from './components/ContactModal';
+import { ContactSettingsBanner } from './components/ContactSettingsBanner';
 import { Button } from '../../components/ui/Button';
 import { ConfirmDialog } from '../../components/ui/ConfirmDialog';
 import { LoadMoreButton } from '../../components/ui/LoadMoreButton';
@@ -26,9 +32,11 @@ export function ContactsContainer() {
   const [contactToDelete, setContactToDelete] = useState<ContactDto | null>(null);
 
   const { data, isLoading, isError, refetch, fetchNextPage, hasNextPage, isFetchingNextPage } = useContacts(seniorId);
+  const { data: contactSettings, isLoading: isLoadingSettings } = useContactSettings(seniorId);
   const createContact = useCreateContact(seniorId!);
   const updateContact = useUpdateContact(seniorId!);
   const deleteContact = useDeleteContact(seniorId!);
+  const updateContactSettings = useUpdateContactSettings(seniorId!);
 
   if (isLoadingSeniors) {
     return (
@@ -87,6 +95,14 @@ export function ContactsContainer() {
     );
   };
 
+  const handleToggleLock = (locked: boolean) => {
+    if (!contactSettings) return;
+    updateContactSettings.mutate({
+      data: { seniorEditingLocked: locked },
+      etag: contactSettings.version,
+    });
+  };
+
   const openModalForNew = () => {
     setEditingContact(null);
     setIsModalOpen(true);
@@ -107,6 +123,13 @@ export function ContactsContainer() {
             Dodaj kontakt
           </Button>
         }
+      />
+
+      <ContactSettingsBanner
+        settings={contactSettings}
+        isLoading={isLoadingSettings}
+        isUpdating={updateContactSettings.isPending}
+        onToggleLock={handleToggleLock}
       />
 
       {isLoading ? (
