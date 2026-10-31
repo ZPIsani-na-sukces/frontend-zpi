@@ -17,3 +17,12 @@ export interface ContactDto extends SaveContactRequest {
   updatedAt: Instant;
   version: number;
 }
+
+export interface SaveContactSettingsRequest {
+  seniorEditingLocked: boolean;
+}
+
+export interface ContactSettingsDto extends SaveContactSettingsRequest {
+  seniorId: UUID;
+  version: number;
+}

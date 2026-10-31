@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { contactsService } from '../../services/contacts.service';
 import { contactsKeys } from '../queries/useContacts';
-import type { SaveContactRequest } from '../../types/contacts.types';
+import type { SaveContactRequest, SaveContactSettingsRequest } from '../../types/contacts.types';
 
 export const useCreateContact = (seniorId: string) => {
   const queryClient = useQueryClient();
@@ -46,6 +46,23 @@ export const useDeleteContact = (seniorId: string) => {
     meta: {
       successMessage: 'Usunięto kontakt',
       errorMessage: 'Nie udało się usunąć kontaktu',
+    },
+  });
+};
+
+export const useUpdateContactSettings = (seniorId: string) => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ data, etag }: { data: SaveContactSettingsRequest; etag: string | number }) =>
+      contactsService.updateContactSettings(seniorId, data, etag),
+    onSuccess: (updatedSettings) => {
+      queryClient.setQueryData(contactsKeys.settings(seniorId), updatedSettings);
+      queryClient.invalidateQueries({ queryKey: contactsKeys.settings(seniorId) });
+    },
+    meta: {
+      successMessage: 'Zaktualizowano uprawnienia edycji kontaktów',
+      errorMessage: 'Nie udało się zmienić uprawnień edycji kontaktów',
     },
   });
 };
