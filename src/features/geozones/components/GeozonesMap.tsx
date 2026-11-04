@@ -31,12 +31,12 @@ export const GeozonesMap: React.FC<GeozonesMapProps> = ({
           Mapa i zdefiniowane strefy
         </CardTitle>
         {latestLocation && (
-          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-error/10 border border-error/20 text-error text-label-small w-fit">
+          <div className="inline-flex items-center gap-2 text-body-small font-medium text-gray-600 w-fit">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-error opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-error" />
             </span>
-            Pozycja na żywo
+            <span>Pozycja na żywo</span>
           </div>
         )}
       </CardHeader>
@@ -50,7 +50,7 @@ export const GeozonesMap: React.FC<GeozonesMapProps> = ({
 
         <div className="grid gap-3 grid-cols-1 md:grid-cols-2">
           {homeAddress && (
-            <div className="flex items-center gap-3 p-3 rounded-lg bg-primary/5 border border-primary/15">
+            <div className="flex items-center gap-3 p-3 rounded-lg border border-gray-200">
               <Home className="w-4 h-4 text-primary shrink-0" />
               <div className="min-w-0 flex-1">
                 <span className="text-label-medium text-on-surface">Adres domowy</span>
@@ -60,7 +60,7 @@ export const GeozonesMap: React.FC<GeozonesMapProps> = ({
           )}
 
           {latestLocation ? (
-            <div className="flex items-center gap-3 p-3 rounded-lg bg-error/5 border border-error/15">
+            <div className="flex items-center gap-3 p-3 rounded-lg border border-gray-200">
               <Navigation className="w-4 h-4 text-error shrink-0" />
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between gap-2 flex-wrap">

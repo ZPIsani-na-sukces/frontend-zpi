@@ -1,6 +1,5 @@
 import React from 'react';
 import { Trash2 } from 'lucide-react';
-import { Badge } from '../../../components/ui/Badge';
 import type { SeniorSummaryDto } from '../../../types/care.types';
 
 interface SeniorListItemProps {
@@ -32,14 +31,6 @@ export const SeniorListItem: React.FC<SeniorListItemProps> = ({
       </div>
 
       <div className="flex items-center gap-2 shrink-0">
-        <Badge
-          variant="success"
-          size="sm"
-          className="px-2.5 sm:px-3 py-1 font-semibold rounded-full shadow-2xs bg-success-50 text-success-700 border border-success-200"
-        >
-          Aktywny
-        </Badge>
-
         <button
           type="button"
           onClick={() => onRemove(item)}

@@ -1,5 +1,5 @@
 import React from 'react';
-import { getStatusBadge, translateType } from '../../routines/utils';
+import { renderTaskStatus, translateType } from '../../routines/utils';
 import type { TaskOccurrenceDto } from '../../../types/routines.types';
 import { formatTime } from '../utils/formatters';
 import { getKeyboardActivationProps } from '../utils/interactive';
@@ -28,7 +28,6 @@ export const DashboardTaskListItem: React.FC<DashboardTaskListItemProps> = ({
         <p className="text-body-small text-gray-500 truncate mt-0.5">{occurrence.instructions}</p>
       )}
     </div>
-    <div className="shrink-0">{getStatusBadge(occurrence.status, 'sm')}</div>
+    <div className="shrink-0">{renderTaskStatus(occurrence.status)}</div>
   </li>
 );
-

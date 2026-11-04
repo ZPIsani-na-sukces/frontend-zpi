@@ -1,27 +1,53 @@
-import { Badge, type BadgeSize } from '../../components/ui/Badge';
 import { CheckCircle, Clock, XCircle } from 'lucide-react';
 
-export const getStatusBadge = (status: string, size: BadgeSize = 'md') => {
+export const renderTaskStatus = (status: string) => {
   switch (status) {
     case 'confirmed':
-      return <Badge variant="success" size={size} icon={<CheckCircle className={size === 'sm' ? "w-3.5 h-3.5" : "w-4 h-4"} />}>Wykonano</Badge>;
+      return (
+        <span className="inline-flex items-center gap-1.5 text-body-small font-medium text-green-700">
+          <CheckCircle className="w-4 h-4 shrink-0" />
+          <span>Wykonano</span>
+        </span>
+      );
     case 'pending':
-      return <Badge variant="warning" size={size} icon={<Clock className={size === 'sm' ? "w-3.5 h-3.5" : "w-4 h-4"} />}>Oczekuje</Badge>;
+      return (
+        <span className="inline-flex items-center gap-1.5 text-body-small font-medium text-amber-700">
+          <Clock className="w-4 h-4 shrink-0" />
+          <span>Oczekuje</span>
+        </span>
+      );
     case 'skipped':
     case 'missed':
-      return <Badge variant="error" size={size} icon={<XCircle className={size === 'sm' ? "w-3.5 h-3.5" : "w-4 h-4"} />}>Pominięto</Badge>;
+      return (
+        <span className="inline-flex items-center gap-1.5 text-body-small font-semibold text-error">
+          <XCircle className="w-4 h-4 shrink-0" />
+          <span>Pominięto</span>
+        </span>
+      );
     case 'cancelled':
-      return <Badge variant="neutral" size={size}>Anulowano</Badge>;
+      return (
+        <span className="inline-flex items-center gap-1.5 text-body-small text-gray-500">
+          <span>Anulowano</span>
+        </span>
+      );
     default:
-      return <Badge variant="neutral" size={size}>{status}</Badge>;
+      return (
+        <span className="inline-flex items-center gap-1.5 text-body-small text-gray-500">
+          <span>{status}</span>
+        </span>
+      );
   }
 };
 
 export const translateType = (type: string) => {
-  switch(type) {
-    case 'medication': return 'Leki';
-    case 'meal': return 'Posiłek';
-    case 'hydration': return 'Nawodnienie';
-    default: return type;
+  switch (type) {
+    case 'medication':
+      return 'Leki';
+    case 'meal':
+      return 'Posiłek';
+    case 'hydration':
+      return 'Nawodnienie';
+    default:
+      return type;
   }
 };
