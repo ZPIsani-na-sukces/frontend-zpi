@@ -1,6 +1,5 @@
 import React from 'react';
 import { ShieldAlert, ShieldCheck } from 'lucide-react';
-import { Badge } from '../../../../components/ui/Badge';
 import type { IncidentDto } from '../../../../types/incidents.types';
 import { pluralizePl } from '../../utils/formatters';
 import { DashboardStatCard } from '../DashboardStatCard';
@@ -37,19 +36,18 @@ export const DashboardSecurityCard: React.FC<DashboardSecurityCardProps> = ({
         </>
       }
     >
-      <div className="flex items-center gap-2 flex-wrap">
+      <div className="flex items-baseline gap-2 flex-wrap">
         <span className="text-headline-small font-bold text-gray-900">
           {incidentsCount === 0
             ? 'Brak alertów'
             : `${incidentsCount} ${pluralizePl(incidentsCount, ['incydent', 'incydenty', 'incydentów'])}`}
         </span>
         {hasSosIncident && (
-          <Badge variant="error" size="sm">
-            SOS
-          </Badge>
+          <span className="text-body-small font-bold text-error">
+            (w tym SOS)
+          </span>
         )}
       </div>
     </DashboardStatCard>
   );
 };
-

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { getStatusBadge, translateType } from '../utils';
+import { renderTaskStatus, translateType } from '../utils';
 import { useTaskOccurrences } from '../../../hooks/queries/useRoutines';
 import { Button } from '../../../components/ui/Button';
 import { LoadMoreButton } from '../../../components/ui/LoadMoreButton';
@@ -119,7 +119,7 @@ export function TaskOccurrencesLive({ seniorId }: TaskOccurrencesLiveProps) {
                             {time}
                           </TableCell>
                           <TableCell className="text-right">
-                            {getStatusBadge(occ.status)}
+                            {renderTaskStatus(occ.status)}
                           </TableCell>
                         </TableRow>
                       );
@@ -152,17 +152,18 @@ export function TaskOccurrencesLive({ seniorId }: TaskOccurrencesLiveProps) {
                     return (
                       <Card key={occ.occurrenceId} className="p-4 shadow-xs">
                         <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-gray-100">
-                          <div className="flex items-center gap-2 flex-wrap">
-                            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-primary/10 text-primary border border-primary/20">
+                          <div className="flex items-center gap-2 flex-wrap text-caption text-gray-500">
+                            <span className="font-semibold text-gray-600">
                               {translateType(occ.type)}
                             </span>
-                            <div className="flex items-center gap-1 text-caption text-gray-500 font-medium">
+                            <span className="text-gray-300">|</span>
+                            <div className="flex items-center gap-1 font-medium">
                               <Clock className="w-3.5 h-3.5" />
                               <span>{time}</span>
                             </div>
                           </div>
                           <div className="shrink-0">
-                            {getStatusBadge(occ.status, 'sm')}
+                            {renderTaskStatus(occ.status)}
                           </div>
                         </div>
 

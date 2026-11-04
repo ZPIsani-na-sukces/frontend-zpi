@@ -1,11 +1,12 @@
 import React from 'react';
 import { Check, ChevronRight, User, Clock } from 'lucide-react';
 import { Button } from '../../../components/ui/Button';
-import { Badge } from '../../../components/ui/Badge';
-import { NotificationTypeBadge } from './NotificationTypeBadge';
-import { NotificationDeliveryStatusBadge } from './NotificationDeliveryStatusBadge';
 import { IncidentStatusCell } from './IncidentStatusCell';
-import type { NotificationDto } from '../../../types/notifications.types';
+import type {
+  NotificationDto,
+  NotificationType,
+  NotificationDeliveryStatus,
+} from '../../../types/notifications.types';
 
 interface NotificationItemProps {
   notification: NotificationDto;
@@ -14,6 +15,22 @@ interface NotificationItemProps {
   onOpenDetails: (notification: NotificationDto) => void;
   isMarkingRead?: boolean;
 }
+
+const typeLabels: Record<NotificationType, string> = {
+  sos: 'SOS',
+  geofenceExit: 'Geostrefa',
+  lowBattery: 'Bateria',
+  routineReminder: 'Zadanie',
+  careInvitation: 'Zaproszenie',
+};
+
+const deliveryStatusLabels: Record<NotificationDeliveryStatus, string> = {
+  delivered: 'Doręczono',
+  sent: 'Wysłano',
+  pending: 'Oczekuje',
+  failed: 'Błąd',
+  cancelled: 'Anulowano',
+};
 
 export const NotificationItem: React.FC<NotificationItemProps> = ({
   notification,
@@ -41,45 +58,50 @@ export const NotificationItem: React.FC<NotificationItemProps> = ({
           : 'bg-surface/80 border-input-border-subtle/80 opacity-90 hover:opacity-100 hover:border-input-border-subtle'
       }`}
     >
-      <div className="flex items-start gap-3 sm:gap-4 flex-1 min-w-0 w-full">
-        <div className="shrink-0 mt-0.5">
-          <NotificationTypeBadge type={notification.type} />
-        </div>
-
-        <div className="flex flex-col gap-1 sm:gap-1.5 flex-1 min-w-0">
-          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-            <h3
-              className={`text-title-small sm:text-title-medium truncate ${
-                isUnread ? 'font-bold text-on-surface' : 'font-medium text-on-surface/85'
-              }`}
-            >
-              {notification.title}
-            </h3>
-
-            {isUnread && (
-              <Badge variant="primary" size="sm">
-                Nowe
-              </Badge>
-            )}
-
-            {notification.target?.kind === 'incident' && (
+      <div className="flex flex-col gap-1 sm:gap-1.5 flex-1 min-w-0 w-full">
+        <div className="flex flex-wrap items-center gap-2 text-caption text-on-surface/65">
+          {isUnread && (
+            <>
+              <span className="inline-flex items-center gap-1.5 font-bold text-primary">
+                <span className="w-2 h-2 rounded-full bg-primary shrink-0" />
+                <span>Nowe</span>
+              </span>
+              <span className="text-on-surface/30">|</span>
+            </>
+          )}
+          <span className="font-semibold text-on-surface/80">
+            {typeLabels[notification.type]}
+          </span>
+          <span className="text-on-surface/30">|</span>
+          <span className="inline-flex items-center gap-1">
+            <Clock className="w-3.5 h-3.5" />
+            <span>{formattedDate}</span>
+          </span>
+          {notification.target?.kind === 'incident' && (
+            <>
+              <span className="text-on-surface/30">|</span>
               <IncidentStatusCell
                 seniorId={notification.seniorId}
                 incidentId={notification.target.incidentId}
               />
-            )}
-          </div>
+            </>
+          )}
+        </div>
 
-          <p className="text-body-small sm:text-body-medium text-on-surface/80 line-clamp-2">
-            {notification.message}
-          </p>
+        <h3
+          className={`text-title-small sm:text-title-medium truncate ${
+            isUnread ? 'font-bold text-on-surface' : 'font-medium text-on-surface/85'
+          }`}
+        >
+          {notification.title}
+        </h3>
 
+        <p className="text-body-small sm:text-body-medium text-on-surface/80 line-clamp-2">
+          {notification.message}
+        </p>
+
+        {(seniorName || notification.deliveries.length > 0) && (
           <div className="flex flex-wrap items-center gap-2 sm:gap-3 pt-1 text-caption text-on-surface/65">
-            <div className="flex items-center gap-1 shrink-0">
-              <Clock className="w-3.5 h-3.5" />
-              <span>{formattedDate}</span>
-            </div>
-
             {seniorName && (
               <div className="flex items-center gap-1 font-medium text-on-surface/80 shrink-0">
                 <User className="w-3.5 h-3.5 text-primary" />
@@ -87,17 +109,23 @@ export const NotificationItem: React.FC<NotificationItemProps> = ({
               </div>
             )}
 
-            <div className="flex flex-wrap items-center gap-1.5 w-full sm:w-auto mt-0.5 sm:mt-0">
-              {notification.deliveries.map((delivery, index) => (
-                <NotificationDeliveryStatusBadge
-                  key={index}
-                  channel={delivery.channel}
-                  status={delivery.status}
-                />
-              ))}
-            </div>
+            {notification.deliveries.map((delivery, index) => {
+              const channelName = delivery.channel === 'sms' ? 'SMS' : 'In-App';
+              const statusLabel = deliveryStatusLabels[delivery.status];
+
+              return (
+                <React.Fragment key={index}>
+                  {(seniorName || index > 0) && (
+                    <span className="text-on-surface/30">|</span>
+                  )}
+                  <span>
+                    {channelName}: {statusLabel}
+                  </span>
+                </React.Fragment>
+              );
+            })}
           </div>
-        </div>
+        )}
       </div>
 
       <div

@@ -1,6 +1,6 @@
 import React from 'react';
 import { TableRow, TableCell } from '../../../components/ui/Table';
-import { getStatusBadge, translateType } from '../../routines/utils';
+import { renderTaskStatus, translateType } from '../../routines/utils';
 import type { TaskOccurrenceDto } from '../../../types/routines.types';
 import { formatTime } from '../utils/formatters';
 import { getKeyboardActivationProps } from '../utils/interactive';
@@ -23,7 +23,6 @@ export const DashboardTaskTableRow: React.FC<DashboardTaskTableRowProps> = ({
     </TableCell>
     <TableCell className="text-gray-600 font-medium">{translateType(occurrence.type)}</TableCell>
     <TableCell className="text-gray-600 font-medium">{formatTime(occurrence.scheduledAt)}</TableCell>
-    <TableCell className="text-right">{getStatusBadge(occurrence.status, 'sm')}</TableCell>
+    <TableCell className="text-right">{renderTaskStatus(occurrence.status)}</TableCell>
   </TableRow>
 );
-

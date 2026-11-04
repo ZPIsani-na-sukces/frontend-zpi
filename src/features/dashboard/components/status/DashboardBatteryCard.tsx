@@ -1,6 +1,5 @@
 import React from 'react';
 import { Battery, BatteryCharging, BatteryLow } from 'lucide-react';
-import { Badge } from '../../../../components/ui/Badge';
 import { Spinner } from '../../../../components/ui/Spinner';
 import type { DeviceDto } from '../../../../types/devices.types';
 import { LOW_BATTERY_THRESHOLD_PERCENT } from '../../constants';
@@ -41,9 +40,9 @@ export const DashboardBatteryCard: React.FC<DashboardBatteryCardProps> = ({ devi
         <span className="text-headline-small font-bold text-gray-900">{batteryLevel}%</span>
         {isCharging && <span className="text-body-small text-gray-500">Ładowanie</span>}
         {isLow && (
-          <Badge variant="error" size="sm">
+          <span className="text-body-small font-semibold text-error">
             Niski poziom
-          </Badge>
+          </span>
         )}
       </div>
     );
@@ -66,4 +65,3 @@ export const DashboardBatteryCard: React.FC<DashboardBatteryCardProps> = ({ devi
     </DashboardStatCard>
   );
 };
-

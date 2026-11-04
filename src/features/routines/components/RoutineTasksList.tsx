@@ -82,10 +82,10 @@ export function RoutineTasksList({
                           )}
                         </TableCell>
                         <TableCell className="text-gray-600 font-medium">
-                            {translateType(task.type)}
+                          {translateType(task.type)}
                         </TableCell>
                         <TableCell className="text-gray-600 font-medium">
-                            {task.schedule.times.map(t => t.substring(0, 5)).join(', ')}
+                          {task.schedule.times.map(t => t.substring(0, 5)).join(', ')}
                         </TableCell>
                         <TableCell>
                           <TableRowActions
@@ -122,11 +122,12 @@ export function RoutineTasksList({
                     <Card key={task.taskId} className="p-4 shadow-xs">
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-2 flex-wrap mb-1.5">
-                            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-primary/10 text-primary border border-primary/20">
+                          <div className="flex items-center gap-2 flex-wrap mb-1 text-caption text-gray-500">
+                            <span className="font-semibold text-gray-600">
                               {translateType(task.type)}
                             </span>
-                            <div className="flex items-center gap-1 text-caption text-gray-500 font-medium">
+                            <span className="text-gray-300">|</span>
+                            <div className="flex items-center gap-1 font-medium">
                               <Clock className="w-3.5 h-3.5" />
                               <span>{task.schedule.times.map(t => t.substring(0, 5)).join(', ')}</span>
                             </div>

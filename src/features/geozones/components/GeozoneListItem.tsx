@@ -1,6 +1,5 @@
 import React from 'react';
 import { Button } from '../../../components/ui/Button';
-import { Badge } from '../../../components/ui/Badge';
 import { Trash2, Edit, MessageSquare } from 'lucide-react';
 import type { GeoZoneDto } from '../../../types/geozones.types';
 import { MAP_COLORS } from '../constants';
@@ -28,16 +27,25 @@ export const GeozoneListItem: React.FC<GeozoneListItemProps> = ({ zone, onEdit, 
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
             <span className="text-label-large text-on-surface break-words font-bold">{zone.name}</span>
-            {!zone.isActive && <Badge variant="neutral" size="sm">Nieaktywna</Badge>}
+          </div>
+          <div className="flex items-center gap-2 flex-wrap text-body-small text-gray-500 mt-0.5">
+            <span>Promień: {zone.radiusMeters} m</span>
             {zone.smsOnExitEnabled && (
-              <Badge variant="primary" size="sm" icon={<MessageSquare className="w-3 h-3" />}>
-                SMS
-              </Badge>
+              <>
+                <span className="text-gray-300">|</span>
+                <span className="inline-flex items-center gap-1 text-gray-600">
+                  <MessageSquare className="w-3.5 h-3.5 shrink-0" />
+                  <span>Powiadomienia SMS</span>
+                </span>
+              </>
+            )}
+            {!zone.isActive && (
+              <>
+                <span className="text-gray-300">|</span>
+                <span className="text-gray-400 font-medium">Nieaktywna</span>
+              </>
             )}
           </div>
-          <span className="text-body-small text-on-surface-variant block mt-0.5">
-            Promień: {zone.radiusMeters}m
-          </span>
         </div>
       </div>
       <div className="flex items-center gap-1 shrink-0">

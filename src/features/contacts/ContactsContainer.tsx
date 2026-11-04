@@ -14,7 +14,6 @@ import { ConfirmDialog } from '../../components/ui/ConfirmDialog';
 import { LoadMoreButton } from '../../components/ui/LoadMoreButton';
 import { PageHeader } from '../../components/ui/PageHeader';
 import { Card } from '../../components/ui/Card';
-import { Badge } from '../../components/ui/Badge';
 import { Spinner } from '../../components/ui/Spinner';
 import { EmptyState } from '../../components/ui/EmptyState';
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell, TableEmpty } from '../../components/ui/Table';
@@ -208,19 +207,19 @@ export function ContactsContainer() {
                     <Card key={contact.contactId} className="p-4 shadow-xs">
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-2 flex-wrap mb-1">
+                          <div className="flex items-baseline gap-2 flex-wrap mb-0.5">
                             <h4 className="text-label-large font-bold text-gray-900 break-words">
                               {contact.displayName}
                             </h4>
                             {contact.relationshipLabel && (
-                              <Badge variant="secondary" size="sm">
-                                {contact.relationshipLabel}
-                              </Badge>
+                              <span className="text-body-small text-gray-500">
+                                · {contact.relationshipLabel}
+                              </span>
                             )}
                           </div>
 
                           {(contact.firstName || contact.lastName) && (
-                            <p className="text-body-small text-gray-500 mb-2">
+                            <p className="text-body-small text-gray-500">
                               {contact.firstName} {contact.lastName}
                             </p>
                           )}
@@ -228,9 +227,9 @@ export function ContactsContainer() {
                           <div className="mt-2">
                             <a
                               href={`tel:${contact.phoneNumber}`}
-                              className="inline-flex items-center text-primary font-semibold text-label-medium gap-1.5 py-1 px-2.5 rounded-lg bg-primary/10 border border-primary/20 w-fit"
+                              className="inline-flex items-center text-primary-600 hover:text-primary-700 font-medium text-body-medium gap-2"
                             >
-                              <Phone className="w-3.5 h-3.5" />
+                              <Phone className="w-4 h-4 shrink-0" />
                               <span>{contact.phoneNumber}</span>
                             </a>
                           </div>

@@ -8,7 +8,7 @@ import {
   TableHead, 
   TableCell 
 } from '../../../components/ui/Table';
-import { Badge, Card } from '../../../components/ui';
+import { Card } from '../../../components/ui';
 import type { MedicalRecordDto } from '../../../types/medicalRecords.types';
 import { MedicalRecordDetailsModal } from './MedicalRecordDetailsModal';
 import { RECORD_TYPE_LABELS } from '../constants';
@@ -54,8 +54,8 @@ export const MedicalRecordsTable: React.FC<MedicalRecordsTableProps> = ({ record
                     </div>
                   )}
                 </TableCell>
-                <TableCell>
-                  <Badge variant="secondary">{RECORD_TYPE_LABELS[record.recordType]}</Badge>
+                <TableCell className="text-gray-600 font-medium">
+                  {RECORD_TYPE_LABELS[record.recordType]}
                 </TableCell>
                 <TableCell className="text-right">
                   <div className="flex items-center justify-end text-sm text-slate-500">
@@ -86,11 +86,12 @@ export const MedicalRecordsTable: React.FC<MedicalRecordsTableProps> = ({ record
             onClick={() => setSelectedRecord(record)}
           >
             <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-gray-100">
-              <div className="flex items-center gap-2 flex-wrap">
-                <Badge variant="secondary" size="sm">
+              <div className="flex items-center gap-2 flex-wrap text-caption text-gray-500">
+                <span className="font-semibold text-gray-600">
                   {RECORD_TYPE_LABELS[record.recordType]}
-                </Badge>
-                <span className="text-caption text-gray-500 font-medium">
+                </span>
+                <span className="text-gray-300">|</span>
+                <span className="font-medium">
                   {record.documentDate}
                 </span>
               </div>
