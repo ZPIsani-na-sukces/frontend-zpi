@@ -137,12 +137,12 @@ export const NotificationIncidentDetails: React.FC<
           <span>Zgłoszono: {occurredDate}</span>
         </div>
 
-        {incident.position && (
+        {incident.position?.coordinates && (
           <div className="flex items-center gap-1.5">
             <MapPin className="w-4 h-4 text-on-surface/50 shrink-0" />
             <span>
-              Pozycja GPS: {incident.position.latitude.toFixed(4)},{' '}
-              {incident.position.longitude.toFixed(4)}
+              Pozycja GPS: {incident.position.coordinates.latitude.toFixed(4)},{' '}
+              {incident.position.coordinates.longitude.toFixed(4)}
             </span>
           </div>
         )}

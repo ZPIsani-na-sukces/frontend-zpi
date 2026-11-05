@@ -10,8 +10,10 @@ export const mockIncidents: IncidentDto[] = [
     occurredAt: new Date(Date.now() - 15 * 60 * 1000).toISOString(),
     receivedAt: new Date(Date.now() - 15 * 60 * 1000).toISOString(),
     position: {
-      latitude: 51.1079,
-      longitude: 17.0385,
+      coordinates: {
+        latitude: 51.1079,
+        longitude: 17.0385,
+      },
       accuracyMeters: 5,
       speedMps: 0,
       capturedAt: new Date(Date.now() - 15 * 60 * 1000).toISOString(),
@@ -34,8 +36,10 @@ export const mockIncidents: IncidentDto[] = [
     occurredAt: new Date(Date.now() - 2 * 3600 * 1000).toISOString(),
     receivedAt: new Date(Date.now() - 2 * 3600 * 1000).toISOString(),
     position: {
-      latitude: 51.112,
-      longitude: 17.045,
+      coordinates: {
+        latitude: 51.112,
+        longitude: 17.045,
+      },
       accuracyMeters: 10,
       speedMps: 1.2,
       capturedAt: new Date(Date.now() - 2 * 3600 * 1000).toISOString(),

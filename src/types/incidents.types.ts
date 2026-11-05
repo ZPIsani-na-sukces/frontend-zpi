@@ -1,12 +1,12 @@
 import type { UUID, Instant, PageDto, UserSummaryDto } from './care.types';
+import type { CoordinatesDto } from './geozones.types';
 
 export type IncidentStatus = 'open' | 'acknowledged' | 'resolved';
 
 export type IncidentType = 'sos' | 'geofenceExit' | 'lowBattery';
 
 export interface PositionDto {
-  latitude: number;
-  longitude: number;
+  coordinates: CoordinatesDto;
   accuracyMeters: number | null;
   speedMps: number | null;
   capturedAt: Instant;
