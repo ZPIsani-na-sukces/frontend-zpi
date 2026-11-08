@@ -1,27 +1,37 @@
+export type AccountRole = 'senior' | 'caretaker';
+
+export type AccountStatus =
+  | 'pendingPhoneVerification'
+  | 'active'
+  | 'blocked'
+  | 'pendingDeletion';
+
+export type ChallengeChannel = 'sms' | 'email';
+
 export interface AccountDto {
   userId: string;
   id?: string;
-  role: 'senior' | 'caretaker';
+  role: AccountRole;
   firstName: string;
   lastName: string;
   email: string | null;
   phoneNumber: string;
   phoneVerified: boolean;
   emailVerified: boolean;
-  status: string;
+  status: AccountStatus;
   version: number;
 }
 
 export interface ChallengeDto {
   challengeId: string;
-  channel: 'sms' | 'email';
+  channel: ChallengeChannel;
   expiresAt: string;
   resendAfter: string;
 }
 
 export interface RegistrationDto {
   userId: string;
-  status: string;
+  status: AccountStatus;
   verificationTicket: string;
   ticketExpiresAt: string;
   phoneChallenge: ChallengeDto;

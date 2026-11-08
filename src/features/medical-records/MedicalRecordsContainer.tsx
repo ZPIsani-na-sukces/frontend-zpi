@@ -73,13 +73,13 @@ export const MedicalRecordsContainer: React.FC = () => {
             options={RECORD_TYPE_FILTER_OPTIONS}
             value={recordType}
             onChange={(e) => setRecordType(e.target.value as MedicalRecordType | '')}
-            placeholder="Typ dokumentu"
+            aria-label="Typ dokumentu"
           />
           <Select
             options={RECORD_SORT_OPTIONS}
             value={sort}
             onChange={(e) => setSort(e.target.value)}
-            placeholder="Sortuj"
+            aria-label="Sortuj"
           />
         </div>
 

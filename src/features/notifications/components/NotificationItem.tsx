@@ -110,7 +110,12 @@ export const NotificationItem: React.FC<NotificationItemProps> = ({
             )}
 
             {notification.deliveries.map((delivery, index) => {
-              const channelName = delivery.channel === 'sms' ? 'SMS' : 'In-App';
+              const channelName =
+                delivery.channel === 'sms'
+                  ? 'SMS'
+                  : delivery.channel === 'push'
+                    ? 'Push'
+                    : 'In-App';
               const statusLabel = deliveryStatusLabels[delivery.status];
 
               return (
