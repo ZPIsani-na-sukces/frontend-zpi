@@ -208,7 +208,11 @@ export const NotificationsTable: React.FC<NotificationsTableProps> = ({
                         ) : (
                           notification.deliveries.map((delivery, idx) => {
                             const channelName =
-                              delivery.channel === 'sms' ? 'SMS' : 'In-App';
+                              delivery.channel === 'sms'
+                                ? 'SMS'
+                                : delivery.channel === 'push'
+                                  ? 'Push'
+                                  : 'In-App';
                             const statusLabel =
                               deliveryStatusLabels[delivery.status];
 

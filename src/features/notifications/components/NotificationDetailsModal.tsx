@@ -142,6 +142,12 @@ export const NotificationDetailsModal: React.FC<NotificationDetailsModalProps> =
               {notification.deliveries.map((delivery, index) => {
                 const statusMeta = deliveryStatusConfig[delivery.status];
                 const isSms = delivery.channel === 'sms';
+                const channelLabel =
+                  delivery.channel === 'sms'
+                    ? 'SMS'
+                    : delivery.channel === 'push'
+                      ? 'Powiadomienie Push'
+                      : 'Aplikacja (In-App)';
                 const sentTime = delivery.sentAt
                   ? new Date(delivery.sentAt).toLocaleTimeString('pl-PL', {
                       hour: '2-digit',
@@ -169,7 +175,7 @@ export const NotificationDetailsModal: React.FC<NotificationDetailsModalProps> =
                         ) : (
                           <Bell className="w-4 h-4 text-primary shrink-0" />
                         )}
-                        <span>{isSms ? 'SMS' : 'Aplikacja (In-App)'}</span>
+                        <span>{channelLabel}</span>
                       </div>
                       <span className="text-on-surface/30 hidden sm:inline">|</span>
 

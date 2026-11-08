@@ -7,7 +7,7 @@ export type NotificationType =
   | 'routineReminder'
   | 'careInvitation';
 
-export type NotificationDeliveryChannel = 'sms' | 'inApp';
+export type NotificationDeliveryChannel = 'sms' | 'inApp' | 'push';
 
 export type NotificationDeliveryStatus =
   | 'pending'
