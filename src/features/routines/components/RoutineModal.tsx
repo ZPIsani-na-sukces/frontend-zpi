@@ -92,6 +92,7 @@ function RoutineForm({ task, onClose, onSave, isLoading }: RoutineFormProps) {
               <div key={index} className="flex gap-2 items-center">
                 <Input
                   type="time"
+                  aria-label="Godzina przypomnienia"
                   value={time}
                   onChange={(e) => {
                     const newTimes = [...times];
