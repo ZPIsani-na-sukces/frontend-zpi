@@ -30,17 +30,25 @@ function RoutineForm({ task, onClose, onSave, isLoading }: RoutineFormProps) {
       : ['08:00']
   );
 
+  const canSave = Boolean(
+    type &&
+      title.trim() &&
+      instructions.trim() &&
+      times.length > 0 &&
+      times.every(t => Boolean(t.trim()))
+  );
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!title || times.length === 0) return;
+    if (!canSave) return;
 
     const today = new Date().toISOString().split('T')[0];
     const formattedTimes = times.map(t => (t.length === 5 ? `${t}:00` : t)).sort();
     
     const payload: SaveRoutineTaskRequest = {
       type,
-      title,
-      instructions,
+      title: title.trim(),
+      instructions: instructions.trim(),
       startsOn: task ? task.startsOn : today,
       endsOn: null,
       isActive: true,
@@ -83,6 +91,7 @@ function RoutineForm({ task, onClose, onSave, isLoading }: RoutineFormProps) {
           value={instructions}
           onChange={(e) => setInstructions(e.target.value)}
           placeholder="np. Jedna tabletka po posiłku"
+          required
         />
 
         <div>
@@ -140,7 +149,8 @@ function RoutineForm({ task, onClose, onSave, isLoading }: RoutineFormProps) {
           </Button>
           <Button 
             type="submit" 
-            disabled={isLoading}
+            isLoading={isLoading}
+            disabled={!canSave}
             className="w-full sm:w-auto"
           >
             {isLoading ? 'Zapisywanie...' : 'Zapisz'}
