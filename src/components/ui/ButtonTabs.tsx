@@ -26,6 +26,8 @@ export function ButtonTabs<T extends string = string>({
   size = 'lg',
   'aria-label': ariaLabel,
 }: ButtonTabsProps<T>) {
+  const hideIconsOnMobile = tabs.length > 2;
+
   return (
     <div role="tablist" aria-label={ariaLabel} className={cn('flex gap-1.5 sm:gap-2 overflow-x-auto max-w-full', className)}>
       {tabs.map((tab) => {
@@ -40,9 +42,10 @@ export function ButtonTabs<T extends string = string>({
             variant={isActive ? 'primary' : 'secondary'}
             size={size}
             leftIcon={icon}
+            leftIconClassName={hideIconsOnMobile ? 'hidden sm:inline-flex' : undefined}
             disabled={tab.disabled}
             onClick={() => onChange(tab.id)}
-            className="flex-1 min-w-0 max-sm:px-2.5 max-sm:text-xs shrink-0 sm:shrink"
+            className="flex-auto sm:flex-1 whitespace-nowrap max-sm:px-2 max-sm:gap-1.5 max-sm:text-xs"
           >
             {tab.label}
           </Button>

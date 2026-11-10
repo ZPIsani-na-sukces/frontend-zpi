@@ -10,6 +10,7 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   size?: ButtonSize
   isLoading?: boolean
   leftIcon?: React.ReactNode
+  leftIconClassName?: string
   rightIcon?: React.ReactNode
 }
 
@@ -23,6 +24,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       isLoading = false,
       disabled = false,
       leftIcon,
+      leftIconClassName,
       rightIcon,
       type = 'button',
       ...props
@@ -68,7 +70,11 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         {isLoading ? (
           <Loader2 className="w-5 h-5 animate-spin shrink-0" />
         ) : (
-          leftIcon && <span className="inline-flex shrink-0 items-center">{leftIcon}</span>
+          leftIcon && (
+            <span className={cn('inline-flex shrink-0 items-center', leftIconClassName)}>
+              {leftIcon}
+            </span>
+          )
         )}
         <span>{children}</span>
         {!isLoading && rightIcon && (
