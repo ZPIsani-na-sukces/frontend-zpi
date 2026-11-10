@@ -90,6 +90,7 @@ export const GenerateInvitationCodeSection: React.FC<
               <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 w-full">
                 <div className="inline-flex items-center gap-2.5 py-2 pl-4 pr-2.5 rounded-xl bg-surface border border-primary/20 shadow-2xs">
                   <span
+                    aria-label="Wygenerowany kod zaproszenia"
                     className={cn(
                       'text-2xl sm:text-3xl font-bold tracking-[0.18em] select-all tabular-nums',
                       isGeneratedCodeExpired
