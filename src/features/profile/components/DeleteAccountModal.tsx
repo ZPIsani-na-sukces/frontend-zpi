@@ -45,7 +45,7 @@ export const DeleteAccountModal: React.FC<DeleteAccountModalProps> = ({
         </p>
 
         <Input
-          label="Hasło *"
+          label="Hasło"
           type="password"
           placeholder="Wprowadź obecne hasło"
           value={password}

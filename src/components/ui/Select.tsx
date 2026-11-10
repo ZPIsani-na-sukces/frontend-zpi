@@ -36,6 +36,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
       containerClassName,
       id,
       disabled = false,
+      required = false,
       children,
       ...props
     },
@@ -74,6 +75,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
                 )}
               >
                 {label}
+                {required && <span aria-hidden="true"> *</span>}
               </label>
             )}
             {optionalTag && (
@@ -94,6 +96,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
             ref={ref}
             id={selectId}
             disabled={disabled}
+            required={required}
             className={cn(
               'w-full h-full bg-transparent text-body-medium text-on-surface focus:outline-none appearance-none pr-8 cursor-pointer disabled:cursor-not-allowed disabled:text-input-text-disabled',
               className

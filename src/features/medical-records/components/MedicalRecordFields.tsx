@@ -30,7 +30,7 @@ export const MedicalRecordFields: React.FC<MedicalRecordFieldsProps> = ({
         value={values.title}
         onChange={(e) => onChange('title', e.target.value)}
         disabled={disabled}
-        required
+        required={isEditing}
         maxLength={200}
       />
 
@@ -40,7 +40,7 @@ export const MedicalRecordFields: React.FC<MedicalRecordFieldsProps> = ({
         value={values.recordType}
         onChange={(e) => onChange('recordType', e.target.value as MedicalRecordType)}
         disabled={disabled}
-        required
+        required={isEditing}
       />
 
       <Input
@@ -49,7 +49,7 @@ export const MedicalRecordFields: React.FC<MedicalRecordFieldsProps> = ({
         value={values.documentDate}
         onChange={(e) => onChange('documentDate', e.target.value)}
         disabled={disabled}
-        required
+        required={isEditing}
         max={new Date().toISOString().split('T')[0]}
       />
 

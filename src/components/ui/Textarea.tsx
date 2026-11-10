@@ -29,6 +29,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
       id,
       disabled = false,
       readOnly = false,
+      required = false,
       value,
       defaultValue,
       onChange,
@@ -85,6 +86,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
                 )}
               >
                 {label}
+                {required && <span aria-hidden="true"> *</span>}
               </label>
             )}
             <div className="flex items-center gap-2 ml-auto">
@@ -112,6 +114,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
             rows={rows}
             disabled={disabled}
             readOnly={readOnly}
+            required={required}
             maxLength={maxLength}
             value={value}
             defaultValue={defaultValue}
