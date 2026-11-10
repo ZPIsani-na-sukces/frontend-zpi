@@ -47,6 +47,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onSubmit, isLoading, error
           leftIcon={<Mail className="w-5 h-5" />}
           errorText={validationErrors.identifier}
           placeholder="Wprowadź e-mail lub numer telefonu"
+          required
         />
         <div className="flex flex-col gap-1">
           <Input
@@ -57,6 +58,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onSubmit, isLoading, error
             leftIcon={<Lock className="w-5 h-5" />}
             errorText={validationErrors.password}
             placeholder="Wprowadź hasło"
+            required
           />
           <div className="flex justify-end">
             <button

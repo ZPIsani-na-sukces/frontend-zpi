@@ -123,7 +123,7 @@ export const ProfilePersonalDataCard: React.FC<ProfilePersonalDataCardProps> = (
         <form onSubmit={handleSubmit} className="space-y-4" noValidate>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Input
-              label="Imię *"
+              label="Imię"
               value={firstName}
               onChange={(e) => {
                 setFirstName(e.target.value);
@@ -138,7 +138,7 @@ export const ProfilePersonalDataCard: React.FC<ProfilePersonalDataCardProps> = (
             />
 
             <Input
-              label="Nazwisko *"
+              label="Nazwisko"
               value={lastName}
               onChange={(e) => {
                 setLastName(e.target.value);
@@ -154,7 +154,7 @@ export const ProfilePersonalDataCard: React.FC<ProfilePersonalDataCardProps> = (
           </div>
 
           <Input
-            label="Numer telefonu *"
+            label="Numer telefonu"
             type="tel"
             placeholder="+48123456789"
             value={phoneNumber}
@@ -176,7 +176,7 @@ export const ProfilePersonalDataCard: React.FC<ProfilePersonalDataCardProps> = (
 
           <div className="space-y-2">
             <Input
-              label="Adres e-mail *"
+              label="Adres e-mail"
               type="email"
               placeholder="jan.kowalski@example.com"
               value={email}

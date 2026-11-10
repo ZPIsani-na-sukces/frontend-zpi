@@ -88,7 +88,7 @@ const HomeAddressFormContent: React.FC<HomeAddressFormProps> = ({
               />
               <div className="grid grid-cols-2 gap-3 sm:gap-4">
                 <Input
-                  label="Nr budynku *"
+                  label="Nr budynku"
                   name="buildingNumber"
                   value={formData.buildingNumber}
                   onChange={handleChange}
@@ -102,14 +102,14 @@ const HomeAddressFormContent: React.FC<HomeAddressFormProps> = ({
                 />
               </div>
               <Input
-                label="Kod pocztowy *"
+                label="Kod pocztowy"
                 name="postalCode"
                 value={formData.postalCode}
                 onChange={handleChange}
                 required
               />
               <Input
-                label="Miasto *"
+                label="Miasto"
                 name="city"
                 value={formData.city}
                 onChange={handleChange}

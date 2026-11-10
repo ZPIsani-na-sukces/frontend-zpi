@@ -95,7 +95,10 @@ function RoutineForm({ task, onClose, onSave, isLoading }: RoutineFormProps) {
         />
 
         <div>
-          <label className="block text-label-medium text-on-surface mb-1">Godziny przypomnień</label>
+          <label className="block text-label-medium text-on-surface mb-1">
+            Godziny przypomnień
+            <span aria-hidden="true"> *</span>
+          </label>
           <div className="space-y-2">
             {times.map((time, index) => (
               <div key={index} className="flex gap-2 items-center">

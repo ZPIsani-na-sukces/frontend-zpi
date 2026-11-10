@@ -16,11 +16,6 @@ interface GeozoneModalProps {
   isLoading: boolean;
 }
 
-interface GeozoneFormProps {
-  initialData?: GeoZoneDto;
-  onSave: (data: SaveGeoZoneRequest) => void;
-}
-
 const GEOZONE_FORM_ID = 'geozone-form';
 
 const getDefaultFormData = (): SaveGeoZoneRequest => ({
@@ -31,9 +26,12 @@ const getDefaultFormData = (): SaveGeoZoneRequest => ({
   smsOnExitEnabled: true,
 });
 
-const GeozoneForm: React.FC<GeozoneFormProps> = ({
-  initialData,
+const GeozoneModalContent: React.FC<GeozoneModalProps> = ({
+  isOpen,
+  onClose,
   onSave,
+  initialData,
+  isLoading,
 }) => {
   const [formData, setFormData] = useState<SaveGeoZoneRequest>(() =>
     initialData
@@ -45,6 +43,15 @@ const GeozoneForm: React.FC<GeozoneFormProps> = ({
           smsOnExitEnabled: initialData.smsOnExitEnabled,
         }
       : getDefaultFormData()
+  );
+
+  const canSave = Boolean(
+    formData.name.trim() &&
+      Number.isFinite(formData.radiusMeters) &&
+      formData.radiusMeters >= 50 &&
+      formData.radiusMeters <= 10000 &&
+      Number.isFinite(formData.center.latitude) &&
+      Number.isFinite(formData.center.longitude)
   );
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -68,83 +75,13 @@ const GeozoneForm: React.FC<GeozoneFormProps> = ({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    onSave(formData);
+    if (!canSave) return;
+    onSave({
+      ...formData,
+      name: formData.name.trim(),
+    });
   };
 
-  return (
-    <form id={GEOZONE_FORM_ID} onSubmit={handleSubmit} className="flex flex-col lg:flex-row lg:h-full">
-      <div className="flex flex-col lg:w-[400px] lg:shrink-0 lg:border-r border-input-border-subtle/60 lg:overflow-y-auto order-2 lg:order-1">
-        <div className="space-y-4 p-4 sm:p-6 flex-1">
-          <Input
-            label="Nazwa strefy *"
-            name="name"
-            value={formData.name}
-            onChange={handleChange}
-            placeholder="np. Dom, Park, Sklep"
-            required
-          />
-
-          <Input
-            label="Promień strefy (w metrach) *"
-            name="radiusMeters"
-            type="number"
-            min={50}
-            max={10000}
-            value={formData.radiusMeters}
-            onChange={handleChange}
-            required
-          />
-
-          <p className="text-caption text-on-surface-variant">
-            Kliknij na mapie, aby ustawić środek strefy. Obecnie wybrano: {formData.center.latitude.toFixed(4)}, {formData.center.longitude.toFixed(4)}
-          </p>
-
-          <Checkbox
-            label="Wysyłaj powiadomienia SMS po opuszczeniu tej strefy"
-            name="smsOnExitEnabled"
-            checked={formData.smsOnExitEnabled}
-            onChange={handleChange}
-          />
-
-          {initialData && (
-            <Checkbox
-              label="Strefa aktywna"
-              name="isActive"
-              checked={formData.isActive}
-              onChange={handleChange}
-            />
-          )}
-        </div>
-      </div>
-
-      <div className="relative z-0 order-1 lg:order-2 h-[40dvh] shrink-0 lg:h-auto lg:flex-1">
-        <MapContainer
-          center={[formData.center.latitude, formData.center.longitude]}
-          zoom={14}
-          style={{ height: '100%', width: '100%', zIndex: 0 }}
-        >
-          <TileLayer
-            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-          />
-          <LocationPicker
-            position={formData.center}
-            radius={formData.radiusMeters}
-            onChange={handleLocationChange}
-          />
-        </MapContainer>
-      </div>
-    </form>
-  );
-};
-
-export const GeozoneModal: React.FC<GeozoneModalProps> = ({
-  isOpen,
-  onClose,
-  onSave,
-  initialData,
-  isLoading,
-}) => {
   return (
     <Modal
       isOpen={isOpen}
@@ -152,24 +89,103 @@ export const GeozoneModal: React.FC<GeozoneModalProps> = ({
       size="full"
       footer={
         <>
-          <Button type="button" variant="secondary" onClick={onClose} className="flex-1 sm:flex-none">
+          <Button
+            type="button"
+            variant="secondary"
+            onClick={onClose}
+            disabled={isLoading}
+            className="flex-1 sm:flex-none"
+          >
             Anuluj
           </Button>
-          <Button type="submit" form={GEOZONE_FORM_ID} disabled={isLoading} className="flex-1 sm:flex-none">
+          <Button
+            type="submit"
+            form={GEOZONE_FORM_ID}
+            isLoading={isLoading}
+            disabled={!canSave}
+            className="flex-1 sm:flex-none"
+          >
             Zapisz
           </Button>
         </>
       }
-      title={initialData ? 'Edytuj geostrefÄ™' : 'Konfiguracja nowej geostrefy'}
+      title={initialData ? 'Edytuj geostrefę' : 'Konfiguracja nowej geostrefy'}
     >
-      {isOpen && (
-        <GeozoneForm
-          key={initialData?.zoneId ?? 'new'}
-          initialData={initialData}
-          onSave={onSave}
-        />
-      )}
+      <form id={GEOZONE_FORM_ID} onSubmit={handleSubmit} className="flex flex-col lg:flex-row lg:h-full">
+        <div className="flex flex-col lg:w-[400px] lg:shrink-0 lg:border-r border-input-border-subtle/60 lg:overflow-y-auto order-2 lg:order-1">
+          <div className="space-y-4 p-4 sm:p-6 flex-1">
+            <Input
+              label="Nazwa strefy"
+              name="name"
+              value={formData.name}
+              onChange={handleChange}
+              placeholder="np. Dom, Park, Sklep"
+              required
+            />
+
+            <Input
+              label="Promień strefy (w metrach)"
+              name="radiusMeters"
+              type="number"
+              min={50}
+              max={10000}
+              value={formData.radiusMeters}
+              onChange={handleChange}
+              required
+            />
+
+            <p className="text-caption text-on-surface-variant">
+              Kliknij na mapie, aby ustawić środek strefy. Obecnie wybrano: {formData.center.latitude.toFixed(4)}, {formData.center.longitude.toFixed(4)}
+            </p>
+
+            <Checkbox
+              label="Wysyłaj powiadomienia SMS po opuszczeniu tej strefy"
+              name="smsOnExitEnabled"
+              checked={formData.smsOnExitEnabled}
+              onChange={handleChange}
+            />
+
+            {initialData && (
+              <Checkbox
+                label="Strefa aktywna"
+                name="isActive"
+                checked={formData.isActive}
+                onChange={handleChange}
+              />
+            )}
+          </div>
+        </div>
+
+        <div className="relative z-0 order-1 lg:order-2 h-[40dvh] shrink-0 lg:h-auto lg:flex-1">
+          <MapContainer
+            center={[formData.center.latitude, formData.center.longitude]}
+            zoom={14}
+            style={{ height: '100%', width: '100%', zIndex: 0 }}
+          >
+            <TileLayer
+              attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+              url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+            />
+            <LocationPicker
+              position={formData.center}
+              radius={formData.radiusMeters}
+              onChange={handleLocationChange}
+            />
+          </MapContainer>
+        </div>
+      </form>
     </Modal>
+  );
+};
+
+export const GeozoneModal: React.FC<GeozoneModalProps> = (props) => {
+  if (!props.isOpen) return null;
+
+  return (
+    <GeozoneModalContent
+      key={props.initialData?.zoneId ?? 'new'}
+      {...props}
+    />
   );
 };
 

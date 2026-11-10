@@ -26,14 +26,17 @@ function ContactForm({ contact, onClose, onSave, isLoading }: ContactFormProps) 
   const [phoneNumber, setPhoneNumber] = useState(contact?.phoneNumber ?? '');
   const [relationshipLabel, setRelationshipLabel] = useState(contact?.relationshipLabel ?? '');
 
+  const canSave = Boolean(displayName.trim() && phoneNumber.trim());
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!canSave) return;
     onSave({
-      displayName,
-      firstName: firstName || null,
-      lastName: lastName || null,
-      phoneNumber,
-      relationshipLabel: relationshipLabel || null,
+      displayName: displayName.trim(),
+      firstName: firstName.trim() || null,
+      lastName: lastName.trim() || null,
+      phoneNumber: phoneNumber.trim(),
+      relationshipLabel: relationshipLabel.trim() || null,
       isActive: contact ? contact.isActive : true,
     });
   };
@@ -41,7 +44,7 @@ function ContactForm({ contact, onClose, onSave, isLoading }: ContactFormProps) 
   return (
     <form onSubmit={handleSubmit} className="space-y-4 mt-4">
       <Input
-        label="Nazwa wyświetlana *"
+        label="Nazwa wyświetlana"
         value={displayName}
         onChange={(e) => setDisplayName(e.target.value)}
         required
@@ -57,7 +60,7 @@ function ContactForm({ contact, onClose, onSave, isLoading }: ContactFormProps) 
         onChange={(e) => setLastName(e.target.value)}
       />
       <Input
-        label="Numer telefonu *"
+        label="Numer telefonu"
         value={phoneNumber}
         onChange={(e) => setPhoneNumber(e.target.value)}
         required
@@ -72,7 +75,7 @@ function ContactForm({ contact, onClose, onSave, isLoading }: ContactFormProps) 
         <Button type="button" variant="secondary" onClick={onClose} disabled={isLoading} className="w-full sm:w-auto">
           Anuluj
         </Button>
-        <Button type="submit" disabled={isLoading} className="w-full sm:w-auto">
+        <Button type="submit" isLoading={isLoading} disabled={!canSave} className="w-full sm:w-auto">
           {isLoading ? 'Zapisywanie...' : 'Zapisz'}
         </Button>
       </div>

@@ -35,6 +35,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
       type = 'text',
       disabled = false,
       readOnly = false,
+      required = false,
       value,
       defaultValue,
       onChange,
@@ -93,6 +94,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
                 )}
               >
                 {label}
+                {required && <span aria-hidden="true"> *</span>}
               </label>
             )}
             <div className="flex items-center gap-2 ml-auto">
@@ -127,6 +129,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             type={actualType}
             disabled={disabled}
             readOnly={readOnly}
+            required={required}
             maxLength={maxLength}
             value={value}
             defaultValue={defaultValue}

@@ -79,7 +79,7 @@ export const ProfilePasswordCard: React.FC<ProfilePasswordCardProps> = ({
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-4" noValidate>
           <Input
-            label="Obecne hasło *"
+            label="Obecne hasło"
             type="password"
             value={currentPassword}
             onChange={(e) => {
@@ -95,7 +95,7 @@ export const ProfilePasswordCard: React.FC<ProfilePasswordCardProps> = ({
           />
 
           <Input
-            label="Nowe hasło *"
+            label="Nowe hasło"
             type="password"
             value={newPassword}
             onChange={(e) => {
@@ -113,7 +113,7 @@ export const ProfilePasswordCard: React.FC<ProfilePasswordCardProps> = ({
           />
 
           <Input
-            label="Powtórz nowe hasło *"
+            label="Powtórz nowe hasło"
             type="password"
             value={confirmPassword}
             onChange={(e) => {
