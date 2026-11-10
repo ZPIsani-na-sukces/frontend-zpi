@@ -13,6 +13,16 @@ import type {
   ResetPasswordRequest,
   AccountDto,
   ChallengeDto,
+  UpdateProfileRequest,
+  StartEmailChangeRequest,
+  UpdateEmailRequest,
+  StartPhoneNumberChangeRequest,
+  UpdatePhoneNumberRequest,
+  ChangePasswordRequest,
+  AccountVerificationStatusDto,
+  ConfirmEmailVerificationRequest,
+  DeleteAccountRequest,
+  AccountDeletionDto,
 } from '../types/auth.types';
 
 export const authService = {
@@ -58,5 +68,78 @@ export const authService = {
 
   getMe: (): Promise<AccountDto> => {
     return env.USE_MOCKS ? authMockService.getMe() : authApi.getMe();
+  },
+
+  getVerificationStatus: (): Promise<AccountVerificationStatusDto> => {
+    return env.USE_MOCKS
+      ? authMockService.getVerificationStatus()
+      : authApi.getVerificationStatus();
+  },
+
+  updateProfile: (
+    data: UpdateProfileRequest,
+    etag: string | number
+  ): Promise<AccountDto> => {
+    return env.USE_MOCKS
+      ? authMockService.updateProfile(data, etag)
+      : authApi.updateProfile(data, etag);
+  },
+
+  startEmailChange: (data: StartEmailChangeRequest): Promise<ChallengeDto> => {
+    return env.USE_MOCKS
+      ? authMockService.startEmailChange(data)
+      : authApi.startEmailChange(data);
+  },
+
+  updateEmail: (
+    data: UpdateEmailRequest,
+    etag: string | number
+  ): Promise<AccountDto> => {
+    return env.USE_MOCKS
+      ? authMockService.updateEmail(data, etag)
+      : authApi.updateEmail(data, etag);
+  },
+
+  startPhoneNumberChange: (
+    data: StartPhoneNumberChangeRequest
+  ): Promise<ChallengeDto> => {
+    return env.USE_MOCKS
+      ? authMockService.startPhoneNumberChange(data)
+      : authApi.startPhoneNumberChange(data);
+  },
+
+  updatePhoneNumber: (
+    data: UpdatePhoneNumberRequest,
+    etag: string | number
+  ): Promise<AccountDto> => {
+    return env.USE_MOCKS
+      ? authMockService.updatePhoneNumber(data, etag)
+      : authApi.updatePhoneNumber(data, etag);
+  },
+
+  changePassword: (data: ChangePasswordRequest): Promise<void> => {
+    return env.USE_MOCKS
+      ? authMockService.changePassword(data)
+      : authApi.changePassword(data);
+  },
+
+  startEmailVerification: (): Promise<ChallengeDto> => {
+    return env.USE_MOCKS
+      ? authMockService.startEmailVerification()
+      : authApi.startEmailVerification();
+  },
+
+  confirmEmailVerification: (
+    data: ConfirmEmailVerificationRequest
+  ): Promise<void> => {
+    return env.USE_MOCKS
+      ? authMockService.confirmEmailVerification(data)
+      : authApi.confirmEmailVerification(data);
+  },
+
+  deleteAccount: (data: DeleteAccountRequest): Promise<AccountDeletionDto> => {
+    return env.USE_MOCKS
+      ? authMockService.deleteAccount(data)
+      : authApi.deleteAccount(data);
   },
 };

@@ -1,4 +1,4 @@
-import { apiClient, tokenStorage } from './client';
+import { apiClient, formatEtag, tokenStorage } from './client';
 import type {
   SessionDto,
   LoginFormValues,
@@ -11,6 +11,16 @@ import type {
   ResetPasswordRequest,
   AccountDto,
   ChallengeDto,
+  UpdateProfileRequest,
+  StartEmailChangeRequest,
+  UpdateEmailRequest,
+  StartPhoneNumberChangeRequest,
+  UpdatePhoneNumberRequest,
+  ChangePasswordRequest,
+  AccountVerificationStatusDto,
+  ConfirmEmailVerificationRequest,
+  DeleteAccountRequest,
+  AccountDeletionDto,
 } from '../types/auth.types';
 
 export const authApi = {
@@ -80,5 +90,94 @@ export const authApi = {
 
   getMe: async (): Promise<AccountDto> => {
     return apiClient.get<AccountDto>('/me');
+  },
+
+  getVerificationStatus: async (): Promise<AccountVerificationStatusDto> => {
+    return apiClient.get<AccountVerificationStatusDto>('/me/verification-status');
+  },
+
+  updateProfile: async (
+    data: UpdateProfileRequest,
+    etag: string | number
+  ): Promise<AccountDto> => {
+    return apiClient.put<AccountDto, UpdateProfileRequest>('/me/profile', data, {
+      headers: {
+        'If-Match': formatEtag(etag),
+      },
+    });
+  },
+
+  startEmailChange: async (
+    data: StartEmailChangeRequest
+  ): Promise<ChallengeDto> => {
+    return apiClient.post<ChallengeDto, StartEmailChangeRequest>(
+      '/me/profile/email/change-requests',
+      data
+    );
+  },
+
+  updateEmail: async (
+    data: UpdateEmailRequest,
+    etag: string | number
+  ): Promise<AccountDto> => {
+    return apiClient.put<AccountDto, UpdateEmailRequest>(
+      '/me/profile/email',
+      data,
+      {
+        headers: {
+          'If-Match': formatEtag(etag),
+        },
+      }
+    );
+  },
+
+  startPhoneNumberChange: async (
+    data: StartPhoneNumberChangeRequest
+  ): Promise<ChallengeDto> => {
+    return apiClient.post<ChallengeDto, StartPhoneNumberChangeRequest>(
+      '/me/profile/phone-number/change-requests',
+      data
+    );
+  },
+
+  updatePhoneNumber: async (
+    data: UpdatePhoneNumberRequest,
+    etag: string | number
+  ): Promise<AccountDto> => {
+    return apiClient.put<AccountDto, UpdatePhoneNumberRequest>(
+      '/me/profile/phone-number',
+      data,
+      {
+        headers: {
+          'If-Match': formatEtag(etag),
+        },
+      }
+    );
+  },
+
+  changePassword: async (data: ChangePasswordRequest): Promise<void> => {
+    await apiClient.put<void, ChangePasswordRequest>('/auth/password', data);
+    tokenStorage.setToken(null);
+  },
+
+  startEmailVerification: async (): Promise<ChallengeDto> => {
+    return apiClient.post<ChallengeDto>('/auth/email-verifications');
+  },
+
+  confirmEmailVerification: async (
+    data: ConfirmEmailVerificationRequest
+  ): Promise<void> => {
+    return apiClient.post<void, ConfirmEmailVerificationRequest>(
+      '/auth/email-verifications/confirm',
+      data
+    );
+  },
+
+  deleteAccount: async (data: DeleteAccountRequest): Promise<AccountDeletionDto> => {
+    const result = await apiClient.delete<AccountDeletionDto>('/me', {
+      body: data,
+    });
+    tokenStorage.setToken(null);
+    return result;
   },
 };
