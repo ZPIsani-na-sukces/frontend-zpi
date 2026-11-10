@@ -46,6 +46,12 @@ export const getAuthErrorMessage = (error: unknown, fallback: string): string =>
     if (error.code === 'deliveryUnavailable') {
       return 'Wysyłka wiadomości z kodem jest chwilowo niedostępna. Spróbuj później.';
     }
+    if (error.code === 'versionMismatch') {
+      return 'Dane konta zostały w międzyczasie zmienione. Odświeżono widok, spróbuj ponownie.';
+    }
+    if (error.code === 'rateLimitExceeded' || error.status === 429) {
+      return 'Zbyt wiele prób. Odczekaj chwilę przed ponownym wykonaniem operacji.';
+    }
     if (error.code === 'validationFailed' && error.errors) {
       const messages = Object.values(error.errors).flat();
       if (messages.length > 0) {

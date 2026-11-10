@@ -1,5 +1,5 @@
-import { LayoutDashboard, Users, Bell, Contact, ListTodo, MapPin, FileText } from 'lucide-react';
-import { DashboardPage, CareInvitationsPage, NotificationsPage, ContactsPage, RoutinesPage, GeozonesPage, MedicalRecordsPage } from '../../pages';
+import { LayoutDashboard, Users, Bell, Contact, ListTodo, MapPin, FileText, UserCog } from 'lucide-react';
+import { DashboardPage, CareInvitationsPage, NotificationsPage, ContactsPage, RoutinesPage, GeozonesPage, MedicalRecordsPage, ProfilePage } from '../../pages';
 import { type SidebarNavItem } from './sidebar.types';
 
 export const navItems: SidebarNavItem[] = [
@@ -58,5 +58,13 @@ export const navItems: SidebarNavItem[] = [
     icon: FileText,
     component: MedicalRecordsPage,
     requiresSeniorSelection: true
+  },
+  {
+    id: 'profile',
+    path: '/profile',
+    label: 'Konto i bezpieczeństwo',
+    icon: UserCog,
+    component: ProfilePage,
+    requiresSeniorSelection: false
   }
 ];

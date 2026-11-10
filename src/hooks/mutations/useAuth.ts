@@ -1,5 +1,9 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { authService } from '../../services/auth.service';
+import {
+  CURRENT_USER_QUERY_KEY,
+  VERIFICATION_STATUS_QUERY_KEY,
+} from '../queries/useCurrentUser';
 import type {
   SessionDto,
   LoginFormValues,
@@ -11,6 +15,16 @@ import type {
   VerifyPasswordResetCodeRequest,
   ResetPasswordRequest,
   ChallengeDto,
+  AccountDto,
+  UpdateProfileRequest,
+  StartEmailChangeRequest,
+  UpdateEmailRequest,
+  StartPhoneNumberChangeRequest,
+  UpdatePhoneNumberRequest,
+  ChangePasswordRequest,
+  ConfirmEmailVerificationRequest,
+  DeleteAccountRequest,
+  AccountDeletionDto,
 } from '../../types/auth.types';
 
 export const useLogin = () => {
@@ -92,6 +106,134 @@ export const useLogout = () => {
     },
     meta: {
       successMessage: 'Pomyślnie wylogowano',
+    },
+  });
+};
+
+export interface UpdateProfileVariables {
+  data: UpdateProfileRequest;
+  etag: string | number;
+}
+
+export interface UpdateEmailVariables {
+  data: UpdateEmailRequest;
+  etag: string | number;
+}
+
+export interface UpdatePhoneNumberVariables {
+  data: UpdatePhoneNumberRequest;
+  etag: string | number;
+}
+
+export const useUpdateProfile = () => {
+  const queryClient = useQueryClient();
+  return useMutation<AccountDto, Error, UpdateProfileVariables>({
+    mutationFn: ({ data, etag }) => authService.updateProfile(data, etag),
+    onSuccess: (updatedAccount) => {
+      queryClient.setQueryData<AccountDto>(CURRENT_USER_QUERY_KEY, updatedAccount);
+    },
+    meta: {
+      hideErrorToast: true,
+    },
+  });
+};
+
+export const useStartEmailChange = () => {
+  return useMutation<ChallengeDto, Error, StartEmailChangeRequest>({
+    mutationFn: (data) => authService.startEmailChange(data),
+    meta: {
+      hideErrorToast: true,
+    },
+  });
+};
+
+export const useUpdateEmail = () => {
+  const queryClient = useQueryClient();
+  return useMutation<AccountDto, Error, UpdateEmailVariables>({
+    mutationFn: ({ data, etag }) => authService.updateEmail(data, etag),
+    onSuccess: (updatedAccount) => {
+      queryClient.setQueryData<AccountDto>(CURRENT_USER_QUERY_KEY, updatedAccount);
+      void queryClient.invalidateQueries({ queryKey: VERIFICATION_STATUS_QUERY_KEY });
+    },
+    meta: {
+      hideErrorToast: true,
+      successMessage: 'Adres e-mail został zweryfikowany i zapisany',
+    },
+  });
+};
+
+export const useStartPhoneNumberChange = () => {
+  return useMutation<ChallengeDto, Error, StartPhoneNumberChangeRequest>({
+    mutationFn: (data) => authService.startPhoneNumberChange(data),
+    meta: {
+      hideErrorToast: true,
+    },
+  });
+};
+
+export const useUpdatePhoneNumber = () => {
+  const queryClient = useQueryClient();
+  return useMutation<AccountDto, Error, UpdatePhoneNumberVariables>({
+    mutationFn: ({ data, etag }) => authService.updatePhoneNumber(data, etag),
+    onSuccess: (updatedAccount) => {
+      queryClient.setQueryData<AccountDto>(CURRENT_USER_QUERY_KEY, updatedAccount);
+      void queryClient.invalidateQueries({ queryKey: VERIFICATION_STATUS_QUERY_KEY });
+    },
+    meta: {
+      hideErrorToast: true,
+      successMessage: 'Numer telefonu został zweryfikowany i zapisany',
+    },
+  });
+};
+
+export const useChangePassword = () => {
+  const queryClient = useQueryClient();
+  return useMutation<void, Error, ChangePasswordRequest>({
+    mutationFn: (data) => authService.changePassword(data),
+    onSuccess: () => {
+      queryClient.clear();
+    },
+    meta: {
+      hideErrorToast: true,
+      successMessage: 'Hasło zostało zmienione. Zaloguj się ponownie.',
+    },
+  });
+};
+
+export const useStartEmailVerification = () => {
+  return useMutation<ChallengeDto, Error, void>({
+    mutationFn: () => authService.startEmailVerification(),
+    meta: {
+      hideErrorToast: true,
+    },
+  });
+};
+
+export const useConfirmEmailVerification = () => {
+  const queryClient = useQueryClient();
+  return useMutation<void, Error, ConfirmEmailVerificationRequest>({
+    mutationFn: (data) => authService.confirmEmailVerification(data),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: CURRENT_USER_QUERY_KEY });
+      void queryClient.invalidateQueries({ queryKey: VERIFICATION_STATUS_QUERY_KEY });
+    },
+    meta: {
+      hideErrorToast: true,
+      successMessage: 'Adres e-mail został pomyślnie zweryfikowany',
+    },
+  });
+};
+
+export const useDeleteAccount = () => {
+  const queryClient = useQueryClient();
+  return useMutation<AccountDeletionDto, Error, DeleteAccountRequest>({
+    mutationFn: (data) => authService.deleteAccount(data),
+    onSuccess: () => {
+      queryClient.clear();
+    },
+    meta: {
+      hideErrorToast: true,
+      successMessage: 'Zlecono usunięcie konta. Zostałeś wylogowany.',
     },
   });
 };

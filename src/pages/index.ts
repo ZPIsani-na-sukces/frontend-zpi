@@ -5,6 +5,7 @@ export * from './RoutinesPage';
 export * from './GeozonesPage';
 export * from './MedicalRecordsPage';
 export * from './NotificationsPage';
+export * from './ProfilePage';
 export * from './auth/LoginPage';
 export * from './auth/RegisterPage';
 export * from './auth/ForgotPasswordPage';

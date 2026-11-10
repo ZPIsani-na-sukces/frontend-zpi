@@ -89,6 +89,47 @@ export interface ChangePasswordRequest {
   newPassword: string;
 }
 
+export interface UpdateProfileRequest {
+  firstName: string;
+  lastName: string;
+}
+
+export interface StartEmailChangeRequest {
+  email: string;
+}
+
+export interface UpdateEmailRequest {
+  challengeId: string;
+  code: string;
+}
+
+export interface StartPhoneNumberChangeRequest {
+  phoneNumber: string;
+}
+
+export interface UpdatePhoneNumberRequest {
+  challengeId: string;
+  code: string;
+}
+
+export interface AccountVerificationStatusDto {
+  phoneVerified: boolean;
+  emailVerified: boolean;
+}
+
+export interface ConfirmEmailVerificationRequest {
+  challengeId: string;
+  code: string;
+}
+
+export interface DeleteAccountRequest {
+  password: string;
+}
+
+export interface AccountDeletionDto {
+  deletionScheduledAt: string;
+}
+
 export interface ForgotPasswordFormValues {
   email: string;
 }
