@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
-import { UserPlus, User, Link2 } from 'lucide-react';
+import { User, Link2 } from 'lucide-react';
 import { useSeniors } from '../../hooks/queries/useCare';
 import { useRemoveCareRelationship } from '../../hooks/mutations/useCare';
 import type { SeniorSummaryDto } from '../../types/care.types';
-import { Button } from '../../components/ui/Button';
 import { LoadMoreButton } from '../../components/ui/LoadMoreButton';
 import { ConfirmDialog } from '../../components/ui/ConfirmDialog';
 import {
@@ -17,13 +16,11 @@ import { Spinner } from '../../components/ui/Spinner';
 import { EmptyState } from '../../components/ui/EmptyState';
 import { ErrorState } from '../../components/ui/ErrorState';
 import { PageLayout } from '../../components/layout/PageLayout';
-import { InviteModal } from './components/InviteModal';
 import { SeniorListItem } from './components/SeniorListItem';
 import { CareInvitationTabsContent } from './components/CareInvitationTabsContent';
 import { useCareInvitationFlow } from './hooks/useCareInvitationFlow';
 
 export const CareInvitationsContainer: React.FC = () => {
-  const [isModalOpen, setIsModalOpen] = useState(false);
   const [seniorToRemove, setSeniorToRemove] =
     useState<SeniorSummaryDto | null>(null);
   const invitationFlow = useCareInvitationFlow();
@@ -57,15 +54,6 @@ export const CareInvitationsContainer: React.FC = () => {
       <PageHeader
         title="Podopieczni"
         description="Zarządzaj swoimi seniorami i łącz konta za pomocą kodów zaproszeń."
-        action={
-          <Button
-            leftIcon={<UserPlus size={18} />}
-            onClick={() => setIsModalOpen(true)}
-            className="w-full sm:w-auto"
-          >
-            Dodaj seniora
-          </Button>
-        }
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 items-start">
@@ -131,11 +119,6 @@ export const CareInvitationsContainer: React.FC = () => {
           </CardContent>
         </Card>
       </div>
-
-      <InviteModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-      />
 
       <ConfirmDialog
         isOpen={Boolean(seniorToRemove)}
