@@ -93,10 +93,14 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
               isCollapsed={false}
               onToggleCollapse={() => setIsMobileOpen(false)}
               title={sidebarTitle}
-              onLogout={() => {
-                setIsMobileOpen(false)
-                onLogout?.()
-              }}
+              onLogout={
+                onLogout
+                  ? () => {
+                      setIsMobileOpen(false)
+                      onLogout()
+                    }
+                  : undefined
+              }
               isLoggingOut={isLoggingOut}
               isMobile
               onCloseMobile={() => setIsMobileOpen(false)}

@@ -1,21 +1,7 @@
 import { ApiError } from '../../../api/client';
 
 export const normalizePhoneNumber = (raw: string): string => {
-  const cleaned = raw.replace(/[\s\-()]/g, '');
-  if (!cleaned) return '';
-  if (cleaned.startsWith('+')) {
-    return cleaned;
-  }
-  if (cleaned.startsWith('00')) {
-    return `+${cleaned.slice(2)}`;
-  }
-  if (/^\d{9}$/.test(cleaned)) {
-    return `+48${cleaned}`;
-  }
-  if (/^48\d{9}$/.test(cleaned)) {
-    return `+${cleaned}`;
-  }
-  return `+${cleaned}`;
+  return raw.trim().replace(/[\s\-()]/g, '');
 };
 
 export const isValidPhoneNumber = (phone: string): boolean => {

@@ -44,7 +44,7 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({ onSubmit, isLoading,
     if (!phoneNumber.trim()) {
       errors.phoneNumber = 'Numer telefonu jest wymagany';
     } else if (!isValidPhoneNumber(normalizedPhone)) {
-      errors.phoneNumber = 'Wprowadź poprawny numer telefonu (np. +48123456789)';
+      errors.phoneNumber = 'Podaj numer telefonu z kodem kraju (np. +48123456789)';
     }
 
     if (!password) {
@@ -116,7 +116,7 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({ onSubmit, isLoading,
           onChange={(e) => setPhoneNumber(e.target.value)}
           leftIcon={<Phone className="w-5 h-5" />}
           errorText={fieldErrors.phoneNumber}
-          helperText="Wymagany format międzynarodowy z prefiksem kraju (np. +48)"
+          helperText="Wymagany format z kodem kraju (np. +48123456789)"
           required
         />
 

@@ -86,7 +86,7 @@ export const ProfilePersonalDataCard: React.FC<ProfilePersonalDataCardProps> = (
     if (!phoneNumber.trim()) {
       nextErrors.phoneNumber = 'Numer telefonu jest wymagany';
     } else if (!isValidPhoneNumber(normalizedPhone)) {
-      nextErrors.phoneNumber = 'Podaj poprawny numer telefonu (np. +48123456789)';
+      nextErrors.phoneNumber = 'Podaj numer telefonu z kodem kraju (np. +48123456789)';
     }
 
     if (!trimmedEmail) {
@@ -156,7 +156,7 @@ export const ProfilePersonalDataCard: React.FC<ProfilePersonalDataCardProps> = (
           <Input
             label="Numer telefonu"
             type="tel"
-            placeholder="+48123456789"
+            placeholder="np. +48 123 456 789"
             value={phoneNumber}
             onChange={(e) => {
               setPhoneNumber(e.target.value);
@@ -164,11 +164,9 @@ export const ProfilePersonalDataCard: React.FC<ProfilePersonalDataCardProps> = (
                 setErrors((prev) => ({ ...prev, phoneNumber: undefined }));
               }
             }}
-            helperText={
-              phoneVerified
-                ? 'Status: zweryfikowany'
-                : 'Status: niezweryfikowany'
-            }
+            helperText={`Wymagany format z kodem kraju (np. +48123456789) · Status: ${
+              phoneVerified ? 'zweryfikowany' : 'niezweryfikowany'
+            }`}
             errorText={errors.phoneNumber}
             disabled={isSaving}
             required

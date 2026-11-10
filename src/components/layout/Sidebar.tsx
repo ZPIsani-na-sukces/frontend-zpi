@@ -40,12 +40,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
   const handleLogout = () => {
     if (onLogout) {
+      onItemClick?.()
       onLogout()
       return
     }
 
     logoutMutation.mutate(undefined, {
       onSettled: () => {
+        onItemClick?.()
         navigate('/login', { replace: true })
       },
     })
@@ -141,10 +143,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       <div className="border-t border-black/10 p-3">
         <SidebarLogoutButton
           isCollapsed={isMobile ? false : isCollapsed}
-          onClick={() => {
-            onItemClick?.()
-            handleLogout()
-          }}
+          onClick={handleLogout}
           isLoading={isLogoutPending}
         />
       </div>

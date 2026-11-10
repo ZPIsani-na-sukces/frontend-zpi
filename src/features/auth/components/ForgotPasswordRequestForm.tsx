@@ -37,7 +37,7 @@ export const ForgotPasswordRequestForm: React.FC<ForgotPasswordRequestFormProps>
     if (channel === 'sms') {
       const normalized = normalizePhoneNumber(trimmed);
       if (!isValidPhoneNumber(normalized)) {
-        setValidationError('Wprowadź poprawny numer telefonu (np. +48123456789)');
+        setValidationError('Podaj numer telefonu z kodem kraju (np. +48123456789)');
         return;
       }
       setValidationError('');
@@ -93,7 +93,7 @@ export const ForgotPasswordRequestForm: React.FC<ForgotPasswordRequestFormProps>
             label="Numer telefonu"
             type="tel"
             placeholder="np. +48 123 456 789"
-            helperText="Wyślemy jednorazowy kod weryfikacyjny SMS"
+            helperText="Wymagany format z kodem kraju (np. +48123456789). Wyślemy kod SMS."
             value={identifier}
             onChange={(e) => {
               setIdentifier(e.target.value);

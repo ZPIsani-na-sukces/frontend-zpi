@@ -2,6 +2,10 @@ import { useState } from 'react';
 import { Modal } from '../../../components/ui/Modal';
 import { Input } from '../../../components/ui/Input';
 import { Button } from '../../../components/ui/Button';
+import {
+  isValidPhoneNumber,
+  normalizePhoneNumber,
+} from '../../auth/utils/authUtils';
 import type { ContactDto, SaveContactRequest } from '../../../types/contacts.types';
 
 interface ContactModalProps {
@@ -25,17 +29,26 @@ function ContactForm({ contact, onClose, onSave, isLoading }: ContactFormProps) 
   const [lastName, setLastName] = useState(contact?.lastName ?? '');
   const [phoneNumber, setPhoneNumber] = useState(contact?.phoneNumber ?? '');
   const [relationshipLabel, setRelationshipLabel] = useState(contact?.relationshipLabel ?? '');
+  const [phoneError, setPhoneError] = useState<string | undefined>(undefined);
 
   const canSave = Boolean(displayName.trim() && phoneNumber.trim());
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!canSave) return;
+
+    const normalizedPhone = normalizePhoneNumber(phoneNumber);
+    if (!isValidPhoneNumber(normalizedPhone)) {
+      setPhoneError('Podaj numer telefonu z kodem kraju (np. +48123456789)');
+      return;
+    }
+
+    setPhoneError(undefined);
     onSave({
       displayName: displayName.trim(),
       firstName: firstName.trim() || null,
       lastName: lastName.trim() || null,
-      phoneNumber: phoneNumber.trim(),
+      phoneNumber: normalizedPhone,
       relationshipLabel: relationshipLabel.trim() || null,
       isActive: contact ? contact.isActive : true,
     });
@@ -61,8 +74,17 @@ function ContactForm({ contact, onClose, onSave, isLoading }: ContactFormProps) 
       />
       <Input
         label="Numer telefonu"
+        type="tel"
+        placeholder="np. +48 123 456 789"
+        helperText="Wymagany format z kodem kraju (np. +48123456789)"
+        errorText={phoneError}
         value={phoneNumber}
-        onChange={(e) => setPhoneNumber(e.target.value)}
+        onChange={(e) => {
+          setPhoneNumber(e.target.value);
+          if (phoneError) {
+            setPhoneError(undefined);
+          }
+        }}
         required
       />
       <Input
