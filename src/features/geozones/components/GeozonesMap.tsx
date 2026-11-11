@@ -93,7 +93,7 @@ export const GeozonesMap: React.FC<GeozonesMapProps> = ({
             Brak zdefiniowanych stref. Kliknij „Dodaj geostrefę", aby utworzyć pierwszą.
           </p>
         ) : (
-          <div className="grid gap-2.5 sm:gap-3 grid-cols-1 md:grid-cols-2">
+          <ul className="grid gap-2.5 sm:gap-3 grid-cols-1 md:grid-cols-2">
             {geozones.map((zone) => (
               <GeozoneListItem
                 key={zone.zoneId}
@@ -102,7 +102,7 @@ export const GeozonesMap: React.FC<GeozonesMapProps> = ({
                 onDelete={onDelete}
               />
             ))}
-          </div>
+          </ul>
         )}
       </CardContent>
     </Card>
