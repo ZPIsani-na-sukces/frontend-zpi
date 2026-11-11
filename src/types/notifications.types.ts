@@ -3,6 +3,7 @@ import type { PageDto, UUID, Instant } from './care.types';
 export type NotificationType =
   | 'sos'
   | 'geofenceExit'
+  | 'geofenceEntry'
   | 'lowBattery'
   | 'routineReminder'
   | 'careInvitation';
@@ -24,6 +25,10 @@ export interface NotificationDeliveryDto {
 }
 
 export type NotificationTargetDto =
+  | {
+      kind: 'geoZone';
+      zoneId: UUID;
+    }
   | {
       kind: 'incident';
       incidentId: UUID;

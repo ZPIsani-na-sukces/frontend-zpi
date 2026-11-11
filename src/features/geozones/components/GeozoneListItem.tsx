@@ -35,7 +35,7 @@ export const GeozoneListItem: React.FC<GeozoneListItemProps> = ({ zone, onEdit, 
                 <span className="text-gray-300">|</span>
                 <span className="inline-flex items-center gap-1 text-gray-600">
                   <MessageSquare className="w-3.5 h-3.5 shrink-0" />
-                  <span>Powiadomienia SMS</span>
+                  <span>SMS przy wejściu i wyjściu</span>
                 </span>
               </>
             )}

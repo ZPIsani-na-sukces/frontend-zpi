@@ -38,7 +38,8 @@ interface NotificationsTableProps {
 
 const typeLabels: Record<NotificationType, string> = {
   sos: 'SOS',
-  geofenceExit: 'Geostrefa',
+  geofenceExit: 'Geostrefa — wyjście',
+  geofenceEntry: 'Geostrefa — wejście',
   lowBattery: 'Bateria',
   routineReminder: 'Zadanie',
   careInvitation: 'Zaproszenie',

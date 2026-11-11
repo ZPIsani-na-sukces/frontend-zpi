@@ -59,7 +59,8 @@ export const NotificationFilters: React.FC<NotificationFiltersProps> = ({
   const typeOptions = [
     { value: '', label: 'Wszystkie kategorie' },
     { value: 'sos', label: 'Alerty SOS' },
-    { value: 'geofenceExit', label: 'Bezpieczne geostrefy' },
+    { value: 'geofenceExit', label: 'Geostrefy — wyjście' },
+    { value: 'geofenceEntry', label: 'Geostrefy — wejście' },
     { value: 'lowBattery', label: 'Poziom baterii' },
     { value: 'routineReminder', label: 'Zadania i leki' },
     { value: 'careInvitation', label: 'Zaproszenia do opieki' },

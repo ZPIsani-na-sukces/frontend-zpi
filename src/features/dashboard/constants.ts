@@ -25,7 +25,8 @@ export const LOW_BATTERY_THRESHOLD_PERCENT = 20;
 
 export const NOTIFICATION_TYPE_LABELS: Record<NotificationType, string> = {
   sos: 'SOS',
-  geofenceExit: 'Geostrefa',
+  geofenceExit: 'Geostrefa — wyjście',
+  geofenceEntry: 'Geostrefa — wejście',
   lowBattery: 'Bateria',
   routineReminder: 'Zadanie',
   careInvitation: 'Zaproszenie',

@@ -139,7 +139,7 @@ const GeozoneModalContent: React.FC<GeozoneModalProps> = ({
             </p>
 
             <Checkbox
-              label="Wysyłaj powiadomienia SMS po opuszczeniu tej strefy"
+              label="Wysyłaj SMS przy wejściu do bezpiecznego obszaru i wyjściu z niego"
               name="smsOnExitEnabled"
               checked={formData.smsOnExitEnabled}
               onChange={handleChange}
