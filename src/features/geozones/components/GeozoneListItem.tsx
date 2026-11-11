@@ -14,7 +14,7 @@ export const GeozoneListItem: React.FC<GeozoneListItemProps> = ({ zone, onEdit, 
   const dotColor = zone.isActive ? MAP_COLORS.activeZone.stroke : MAP_COLORS.inactiveZone.stroke;
 
   return (
-    <div className="flex items-center justify-between p-3 sm:p-3.5 border border-black/10 rounded-lg bg-surface hover:bg-surface-variant/30 transition-colors gap-3">
+    <li className="flex items-center justify-between p-3 sm:p-3.5 border border-black/10 rounded-lg bg-surface hover:bg-surface-variant/30 transition-colors gap-3">
       <div className="flex items-center gap-3 min-w-0 flex-1">
         <span
           className="w-3 h-3 rounded-full shrink-0"
@@ -49,13 +49,13 @@ export const GeozoneListItem: React.FC<GeozoneListItemProps> = ({ zone, onEdit, 
         </div>
       </div>
       <div className="flex items-center gap-1 shrink-0">
-        <Button variant="text" size="sm" onClick={() => onEdit(zone)} className="p-2" title="Edytuj">
+        <Button variant="text" size="sm" onClick={() => onEdit(zone)} className="p-2" title="Edytuj" aria-label="Edytuj">
           <Edit className="w-4 h-4" />
         </Button>
-        <Button variant="text" size="sm" onClick={() => onDelete(zone.zoneId)} className="text-error p-2" title="Usuń">
+        <Button variant="text" size="sm" onClick={() => onDelete(zone.zoneId)} className="text-error p-2" title="Usuń" aria-label="Usuń">
           <Trash2 className="w-4 h-4" />
         </Button>
       </div>
-    </div>
+    </li>
   );
 };
