@@ -62,7 +62,7 @@ export class GeozonesPage {
     if (geozone.smsOnExitEnabled !== undefined) {
       await this.setCheckbox(
         dialog,
-        'Wysyłaj powiadomienia SMS po opuszczeniu tej strefy',
+        'Wysyłaj SMS przy wejściu do bezpiecznego obszaru i wyjściu z niego',
         geozone.smsOnExitEnabled
       )
     }

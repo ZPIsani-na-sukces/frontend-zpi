@@ -13,7 +13,7 @@ test.describe('Geostrefy', () => {
     const geozone = buildGeozone({ radiusMeters: 350, smsOnExitEnabled: true })
     await geozonesPage.create(geozone)
     await expect(geozonesPage.row(geozone.name)).toContainText(`Promień: ${geozone.radiusMeters} m`)
-    await expect(geozonesPage.row(geozone.name)).toContainText('Powiadomienia SMS')
+    await expect(geozonesPage.row(geozone.name)).toContainText('SMS przy wejściu i wyjściu')
 
     const updated = buildGeozone({
       radiusMeters: 750,
