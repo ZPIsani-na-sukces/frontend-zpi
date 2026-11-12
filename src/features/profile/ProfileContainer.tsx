@@ -367,7 +367,7 @@ export function ProfileContainer() {
       </div>
 
       <PhoneVerificationModal
-        key={phoneChallenge?.resendAfter ?? 'closed'}
+        key={phoneChallenge ? `phone-${phoneChallenge.resendAfter}` : 'phone-closed'}
         isOpen={Boolean(phoneChallenge)}
         phoneNumber={pendingPhoneNumber}
         resendAfter={phoneChallenge?.resendAfter}
@@ -383,7 +383,7 @@ export function ProfileContainer() {
       />
 
       <EmailVerificationModal
-        key={emailChallenge?.resendAfter ?? 'closed'}
+        key={emailChallenge ? `email-${emailChallenge.resendAfter}` : 'email-closed'}
         isOpen={Boolean(emailChallenge)}
         email={pendingEmail ?? account.email}
         resendAfter={emailChallenge?.resendAfter}
@@ -407,7 +407,7 @@ export function ProfileContainer() {
       />
 
       <DeleteAccountModal
-        key={isDeleteModalOpen ? 'open' : 'closed'}
+        key={isDeleteModalOpen ? 'delete-open' : 'delete-closed'}
         isOpen={isDeleteModalOpen}
         isDeleting={deleteAccount.isPending}
         errorMessage={deleteError}
