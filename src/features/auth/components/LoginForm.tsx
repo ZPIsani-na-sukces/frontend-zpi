@@ -51,7 +51,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onSubmit, isLoading, error
           onChange={(e) => setIdentifier(e.target.value)}
           leftIcon={<Mail className="w-5 h-5" />}
           errorText={validationErrors.identifier}
-          placeholder="np. jan@example.com lub +48 123 456 789"
+          placeholder="np. jan@example.com"
           helperText="Numer telefonu podaj z kodem kraju (np. +48123456789)"
           required
         />
