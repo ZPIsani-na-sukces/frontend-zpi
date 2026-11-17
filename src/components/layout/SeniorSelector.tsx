@@ -196,6 +196,7 @@ export const SeniorSelector: React.FC<SeniorSelectorProps> = ({ isCollapsed, onI
             <input
               ref={searchInputRef}
               type="text"
+              aria-label="Szukaj podopiecznego"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Szukaj podopiecznego..."

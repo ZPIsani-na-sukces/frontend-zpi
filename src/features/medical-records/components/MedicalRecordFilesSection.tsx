@@ -95,6 +95,7 @@ export const MedicalRecordFilesSection: React.FC<MedicalRecordFilesSectionProps>
           <input
             type="file"
             accept=".pdf,image/jpeg,image/png"
+            aria-label="Wgraj nowy plik"
             className="hidden"
             ref={fileInputRef}
             onChange={onUpload}

@@ -1,9 +1,10 @@
 import { expect, test } from '@playwright/test'
-import { buildRoutineTask } from '../data/routines.data'
+import { buildLiveOccurrencesScenario, buildRoutineTask } from '../data/routines.data'
 import { RoutinesPage } from '../pages/routines.page'
 import { login } from '../support/auth'
 
 test.describe('Zadania', () => {
+  //KFO5
   test('tworzy, edytuje i usuwa zadanie', async ({ page }) => {
     await login(page)
 
@@ -27,5 +28,43 @@ test.describe('Zadania', () => {
 
     await routinesPage.remove(updated.title)
     await expect(routinesPage.row(updated.title)).toHaveCount(0)
+  })
+
+  //KFO5
+  test('prezentuje na żywo statusy potwierdzenia dzisiejszych zadań (leki, posiłki, nawodnienie) i filtruje po typie', async ({
+    page,
+  }) => {
+    await login(page)
+
+    const routinesPage = new RoutinesPage(page)
+    await routinesPage.openLiveOccurrences()
+
+    const scenario = buildLiveOccurrencesScenario()
+
+    await expect(routinesPage.row(scenario.confirmedMedicationTitle)).toContainText('Leki')
+    await expect(routinesPage.row(scenario.confirmedMedicationTitle)).toContainText('Wykonano')
+
+    await expect(routinesPage.row(scenario.pendingMealTitle)).toContainText('Posiłek')
+    await expect(routinesPage.row(scenario.pendingMealTitle)).toContainText('Oczekuje')
+
+    await expect(routinesPage.row(scenario.skippedHydrationTitle)).toContainText('Nawodnienie')
+    await expect(routinesPage.row(scenario.skippedHydrationTitle)).toContainText('Pominięto')
+
+    await routinesPage.filterByTab('Leki')
+    await expect(routinesPage.row(scenario.confirmedMedicationTitle)).toBeVisible()
+    await expect(routinesPage.row(scenario.pendingMealTitle)).toHaveCount(0)
+
+    await routinesPage.filterByTab('Posiłki')
+    await expect(routinesPage.row(scenario.pendingMealTitle)).toBeVisible()
+    await expect(routinesPage.row(scenario.confirmedMedicationTitle)).toHaveCount(0)
+
+    await routinesPage.filterByTab('Nawodnienie')
+    await expect(routinesPage.row(scenario.skippedHydrationTitle)).toBeVisible()
+    await expect(routinesPage.row(scenario.pendingMealTitle)).toHaveCount(0)
+
+    await routinesPage.filterByTab('Wszystkie')
+    await expect(routinesPage.row(scenario.confirmedMedicationTitle)).toBeVisible()
+    await expect(routinesPage.row(scenario.pendingMealTitle)).toBeVisible()
+    await expect(routinesPage.row(scenario.skippedHydrationTitle)).toBeVisible()
   })
 })

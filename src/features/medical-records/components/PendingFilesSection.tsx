@@ -32,6 +32,7 @@ export const PendingFilesSection: React.FC<PendingFilesSectionProps> = ({
           type="file"
           multiple
           accept=".pdf,image/jpeg,image/png"
+          aria-label="Dodaj pliki"
           className="hidden"
           ref={fileInputRef}
           onChange={onSelect}
