@@ -4,6 +4,7 @@ import { GeozonesPage } from '../pages/geozones.page'
 import { login } from '../support/auth'
 
 test.describe('Geostrefy', () => {
+  //KFO1
   test('tworzy, edytuje i usuwa geostrefę', async ({ page }) => {
     await login(page)
 
@@ -29,6 +30,7 @@ test.describe('Geostrefy', () => {
     await expect(geozonesPage.row(updated.name)).toHaveCount(0)
   })
 
+  //KFO8
   test('zapisuje i aktualizuje adres domowy', async ({ page }) => {
     await login(page)
 

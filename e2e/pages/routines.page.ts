@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page } from '@playwright/test'
-import type { RoutineTaskFormData } from '../data/routines.data'
+import type { RoutineFilterTabLabel, RoutineTaskFormData } from '../data/routines.data'
 import { confirmDialog, getDialog } from '../support/dialog'
 import { openFromSidebar } from '../support/navigation'
 
@@ -14,6 +14,17 @@ export class RoutinesPage {
     await openFromSidebar(this.page, 'Zadania')
     await expect(this.page.getByRole('heading', { name: 'Zarządzanie zadaniami', level: 1 })).toBeVisible()
     await this.page.getByRole('tab', { name: 'Zasady realizacji zadań seniora' }).click()
+  }
+
+  async openLiveOccurrences(): Promise<void> {
+    await openFromSidebar(this.page, 'Zadania')
+    await expect(this.page.getByRole('heading', { name: 'Zarządzanie zadaniami', level: 1 })).toBeVisible()
+    await this.page.getByRole('tab', { name: 'Realizacja zadań', exact: true }).click()
+    await expect(this.page.getByRole('heading', { name: 'Realizacja zadań' })).toBeVisible()
+  }
+
+  async filterByTab(tab: RoutineFilterTabLabel): Promise<void> {
+    await this.page.getByRole('button', { name: tab, exact: true }).click()
   }
 
   row(title: string): Locator {

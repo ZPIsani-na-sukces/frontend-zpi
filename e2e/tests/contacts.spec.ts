@@ -4,6 +4,7 @@ import { ContactsPage } from '../pages/contacts.page'
 import { login } from '../support/auth'
 
 test.describe('Kontakty', () => {
+  //KFO7
   test('tworzy, edytuje i usuwa kontakt', async ({ page }) => {
     await login(page)
 

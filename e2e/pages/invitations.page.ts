@@ -1,5 +1,9 @@
 import { expect, type Locator, type Page } from '@playwright/test'
+import { confirmDialog, getDialog } from '../support/dialog'
 import { openFromSidebar } from '../support/navigation'
+
+const PREVIEW_DIALOG_TITLE = 'Potwierdź połączenie'
+const REMOVE_DIALOG_TITLE = 'Usuń połączenie z podopiecznym'
 
 export class InvitationsPage {
   constructor(private readonly page: Page) {}
@@ -25,6 +29,10 @@ export class InvitationsPage {
     return this.page.getByRole('alert')
   }
 
+  previewDialog(): Locator {
+    return getDialog(this.page, PREVIEW_DIALOG_TITLE)
+  }
+
   async generateCode(): Promise<string> {
     await this.page.getByRole('tab', { name: 'Wygeneruj kod' }).click()
     await this.page.getByRole('button', { name: 'Wygeneruj kod zaproszenia' }).click()
@@ -42,5 +50,18 @@ export class InvitationsPage {
     await this.page.getByRole('tab', { name: 'Wpisz kod' }).click()
     await this.page.getByLabel('Kod zaproszenia (6 cyfr)').fill(code)
     await this.page.getByRole('button', { name: 'Sprawdź kod' }).click()
+  }
+
+  async acceptPreviewModal(): Promise<void> {
+    const dialog = this.previewDialog()
+    await expect(dialog).toBeVisible()
+    await dialog.getByRole('button', { name: 'Zatwierdź połączenie' }).click()
+    await expect(dialog).toBeHidden()
+  }
+
+  async removeSenior(seniorName: string): Promise<void> {
+    await this.page.getByRole('button', { name: `Usuń połączenie z ${seniorName}` }).click()
+    await confirmDialog(this.page, REMOVE_DIALOG_TITLE, 'Usuń połączenie')
+    await expect(getDialog(this.page, REMOVE_DIALOG_TITLE)).toBeHidden()
   }
 }

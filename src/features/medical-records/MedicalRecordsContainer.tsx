@@ -65,6 +65,7 @@ export const MedicalRecordsContainer: React.FC = () => {
         <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 flex-1">
           <Input
             placeholder="Szukaj dokumentów..."
+            aria-label="Szukaj dokumentów"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             leftIcon={<Search className="w-4 h-4 text-slate-400" />}
