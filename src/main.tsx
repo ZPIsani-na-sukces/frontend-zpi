@@ -54,8 +54,8 @@ const queryClient = new QueryClient({
   }),
   defaultOptions: {
     queries: {
-      staleTime: 1000 * 60 * 5,
-      refetchOnWindowFocus: false,
+      staleTime: 1000 * 10,
+      refetchOnWindowFocus: true,
       retry: (failureCount, error) => {
         if (isConnectionOrAuthIgnoreError(error)) return false
         return failureCount < 1
