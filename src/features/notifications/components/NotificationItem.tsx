@@ -116,7 +116,7 @@ export const NotificationItem: React.FC<NotificationItemProps> = ({
                   ? 'SMS'
                   : delivery.channel === 'push'
                     ? 'Push'
-                    : 'In-App';
+                    : 'Aplikacja Opiekun';
               const statusLabel = deliveryStatusLabels[delivery.status];
 
               return (

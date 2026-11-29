@@ -147,7 +147,7 @@ export const NotificationDetailsModal: React.FC<NotificationDetailsModalProps> =
                     ? 'SMS'
                     : delivery.channel === 'push'
                       ? 'Powiadomienie Push'
-                      : 'Aplikacja (In-App)';
+                      : 'Aplikacja Opiekun';
                 const sentTime = delivery.sentAt
                   ? new Date(delivery.sentAt).toLocaleTimeString('pl-PL', {
                       hour: '2-digit',
